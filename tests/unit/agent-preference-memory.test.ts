@@ -119,7 +119,13 @@ describe("Phase 08 · Step 8.7 — User-Approved Preference Memory & Privacy Gua
     expect(promptBlock).toContain("NEVER OVERRIDE SAFETY POLICIES");
 
     const fullSysPrompt = buildGenieSystemPrompt({
-      profile: { userId: "u_mem_87", city: "Hyderabad", diet: "veg", allergens: ["peanut"], defaultBudget: 500 },
+      profile: {
+        userId: "u_mem_87",
+        city: "Hyderabad",
+        diet: "veg",
+        allergens: ["peanut"],
+        defaultBudget: 500,
+      },
       preferenceMemory: summary,
     });
     expect(fullSysPrompt).toContain("USER-APPROVED TASTE PREFERENCE MEMORY");
@@ -128,7 +134,10 @@ describe("Phase 08 · Step 8.7 — User-Approved Preference Memory & Privacy Gua
   it("NEVER silently infers or saves health, clinical, pregnancy, allergen, or dietary data from casual chat", () => {
     const sensitiveUtterances = [
       { text: "I have diabetes so give me something light", expectedCat: "health_condition" },
-      { text: "I'm pregnant and doctor told me to eat mild food", expectedCat: "pregnancy_or_clinical" },
+      {
+        text: "I'm pregnant and doctor told me to eat mild food",
+        expectedCat: "pregnancy_or_clinical",
+      },
       { text: "I think I might be allergic to peanuts lately", expectedCat: "allergen_inference" },
       { text: "I'm doing Navratri vrat fasting today", expectedCat: "diet_inference" },
       { text: "My blood pressure is high so low sodium please", expectedCat: "health_condition" },
@@ -147,27 +156,46 @@ describe("Phase 08 · Step 8.7 — User-Approved Preference Memory & Privacy Gua
 
     // Direct write guard rejects unconfirmed writes & sensitive values
     expect(
-      validatePreferenceMemoryWrite({ category: "cuisine", value: "South Indian", confirmedByUser: false }).allowed,
+      validatePreferenceMemoryWrite({
+        category: "cuisine",
+        value: "South Indian",
+        confirmedByUser: false,
+      }).allowed,
     ).toBe(false);
     expect(
-      validatePreferenceMemoryWrite({ category: "dish", value: "Diabetic sugar-free meal", confirmedByUser: true }).allowed,
+      validatePreferenceMemoryWrite({
+        category: "dish",
+        value: "Diabetic sugar-free meal",
+        confirmedByUser: true,
+      }).allowed,
     ).toBe(false);
     expect(
-      validatePreferenceMemoryWrite({ category: "cuisine", value: "Peanut allergy safe", confirmedByUser: true }).allowed,
+      validatePreferenceMemoryWrite({
+        category: "cuisine",
+        value: "Peanut allergy safe",
+        confirmedByUser: true,
+      }).allowed,
     ).toBe(false);
     expect(
-      validatePreferenceMemoryWrite({ category: "dish", value: "Jain meal", confirmedByUser: true }).allowed,
+      validatePreferenceMemoryWrite({ category: "dish", value: "Jain meal", confirmedByUser: true })
+        .allowed,
     ).toBe(false);
   });
 
   it("proposes non-sensitive taste preferences for explicit user consent (silentAutoSavedCount === 0)", () => {
     const prop = GeniePreferenceProposeResponseSchema.parse(
-      proposePreferencesFromConversation("Remember that I love South Indian spicy food from Spice House"),
+      proposePreferencesFromConversation(
+        "Remember that I love South Indian spicy food from Spice House",
+      ),
     );
     expect(prop.silentAutoSavedCount).toBe(0);
     expect(prop.blockedSensitiveAttempts).toHaveLength(0);
-    expect(prop.proposals.some((p) => p.category === "cuisine" && p.value === "South Indian")).toBe(true);
-    expect(prop.proposals.some((p) => p.category === "spice_level" && p.value === "Spicy (4/5)")).toBe(true);
+    expect(prop.proposals.some((p) => p.category === "cuisine" && p.value === "South Indian")).toBe(
+      true,
+    );
+    expect(
+      prop.proposals.some((p) => p.category === "spice_level" && p.value === "Spicy (4/5)"),
+    ).toBe(true);
     expect(prop.proposals.every((p) => p.requiresExplicitUserConsent === true)).toBe(true);
   });
 

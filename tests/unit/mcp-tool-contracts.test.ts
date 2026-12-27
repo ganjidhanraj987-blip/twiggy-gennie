@@ -75,10 +75,16 @@ describe("Phase 07 · Step 7.3 — Formal MCP Tool Contracts (All 8 Tools × 9 D
     }
 
     // Critical security contract checks
-    expect(MCP_TOOL_CONTRACT_MAP.search_restaurants.policyValidation.untrustedCatalogFraming).toBe(true);
+    expect(MCP_TOOL_CONTRACT_MAP.search_restaurants.policyValidation.untrustedCatalogFraming).toBe(
+      true,
+    );
     expect(MCP_TOOL_CONTRACT_MAP.get_menu.policyValidation.untrustedCatalogFraming).toBe(true);
-    expect(MCP_TOOL_CONTRACT_MAP.place_order.policyValidation.requiresBackendConfirmationId).toBe(true);
-    expect(MCP_TOOL_CONTRACT_MAP.place_order.policyValidation.enforcesHighValueThresholdInr).toBe(2000);
+    expect(MCP_TOOL_CONTRACT_MAP.place_order.policyValidation.requiresBackendConfirmationId).toBe(
+      true,
+    );
+    expect(MCP_TOOL_CONTRACT_MAP.place_order.policyValidation.enforcesHighValueThresholdInr).toBe(
+      2000,
+    );
     expect(
       MCP_TOOL_CONTRACT_MAP.place_order.possibleErrors.some(
         (e) => e.code === "HIGH_VALUE_CONFIRMATION_REQUIRED",
@@ -110,8 +116,12 @@ describe("Phase 07 · Step 7.3 — Formal MCP Tool Contracts (All 8 Tools × 9 D
     expect(jsonMirror.tools.map((t) => t.toolName)).toEqual([...MCP_TOOL_CATALOG_NAMES]);
     for (const mirrorTool of jsonMirror.tools) {
       const tsContract = MCP_TOOL_CONTRACT_MAP[mirrorTool.toolName];
-      expect(mirrorTool.requiredParameters).toEqual(tsContract.requiredParameters.map((p) => p.name));
-      expect(mirrorTool.optionalParameters).toEqual(tsContract.optionalParameters.map((p) => p.name));
+      expect(mirrorTool.requiredParameters).toEqual(
+        tsContract.requiredParameters.map((p) => p.name),
+      );
+      expect(mirrorTool.optionalParameters).toEqual(
+        tsContract.optionalParameters.map((p) => p.name),
+      );
       expect(mirrorTool.possibleErrorCodes).toEqual(tsContract.possibleErrors.map((e) => e.code));
     }
   });

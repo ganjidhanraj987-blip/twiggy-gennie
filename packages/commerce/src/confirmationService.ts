@@ -89,11 +89,7 @@ export function verifyConfirmationRecord(params: VerifyConfirmationParams): void
   const now = params.now ?? new Date();
 
   if (confirmation.userId !== params.authenticatedUserId) {
-    throw new AppError(
-      ERROR_CODES.FORBIDDEN,
-      "Confirmation ID belongs to another user.",
-      403,
-    );
+    throw new AppError(ERROR_CODES.FORBIDDEN, "Confirmation ID belongs to another user.", 403);
   }
   if (confirmation.consumedAt !== null) {
     throw new AppError(
@@ -196,7 +192,8 @@ function mapConfirmationToView(
     requiresHighValueConfirm: row.requiresHighValueConfirm,
     highValueConfirmedAt: row.highValueConfirmedAt ? row.highValueConfirmedAt.toISOString() : null,
     expiresAt: row.expiresAt.toISOString(),
-    remainingSeconds: status === "ACTIVE" ? computeRemainingConfirmationSeconds(row.expiresAt, now) : 0,
+    remainingSeconds:
+      status === "ACTIVE" ? computeRemainingConfirmationSeconds(row.expiresAt, now) : 0,
     consumedAt: row.consumedAt ? row.consumedAt.toISOString() : null,
     invalidatedAt: row.invalidatedAt ? row.invalidatedAt.toISOString() : null,
     createdAt: row.createdAt.toISOString(),
@@ -230,11 +227,7 @@ export async function getConfirmationById(
     );
   }
   if (row.userId !== userId) {
-    throw new AppError(
-      ERROR_CODES.FORBIDDEN,
-      "Confirmation ID belongs to another user.",
-      403,
-    );
+    throw new AppError(ERROR_CODES.FORBIDDEN, "Confirmation ID belongs to another user.", 403);
   }
 
   const now = new Date();
@@ -328,11 +321,7 @@ export async function revokeConfirmation(
       );
     }
     if (existing.userId !== userId) {
-      throw new AppError(
-        ERROR_CODES.FORBIDDEN,
-        "Cannot revoke another user's confirmation.",
-        403,
-      );
+      throw new AppError(ERROR_CODES.FORBIDDEN, "Cannot revoke another user's confirmation.", 403);
     }
     if (existing.consumedAt !== null) {
       throw new AppError(

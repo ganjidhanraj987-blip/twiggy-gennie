@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useId } from "react";
 import { cn } from "../../lib/utils";
@@ -33,7 +33,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
       />
       <span className="leading-snug">
         <span className="block text-xs font-semibold text-twiggy-charcoal">{label}</span>
-        {description && <span className="mt-0.5 block text-[11px] text-slate-500">{description}</span>}
+        {description && (
+          <span className="mt-0.5 block text-[11px] text-slate-500">{description}</span>
+        )}
       </span>
     </label>
   );

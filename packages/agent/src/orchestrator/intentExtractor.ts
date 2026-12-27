@@ -24,12 +24,42 @@ const DISH_ALLERGEN_IMPLICATIONS: ReadonlyArray<{
   allergen: string;
   alternative: string;
 }> = [
-  { re: /\b(prawns?|shrimps?|crab|lobster|jhinga|shellfish)\b/i, keyword: "prawn/shellfish", allergen: "shellfish", alternative: "fish curry or chicken curry" },
-  { re: /\b(eggs?|omelette|bhurji|anda)\b/i, keyword: "egg", allergen: "egg", alternative: "veg fried rice or paneer fried rice" },
-  { re: /\b(paneer|cheese|malai|butter|ghee|kheer|rasmalai|lassi|rabri|dahi|curd)\b/i, keyword: "dairy/paneer", allergen: "dairy", alternative: "dal tadka or vegetable biryani (dairy-free)" },
-  { re: /\b(peanut|groundnut|moongfali|chikki)\b/i, keyword: "peanut", allergen: "peanut", alternative: "peanut-free veg dish" },
-  { re: /\b(kaju|cashew|badam|almond|pista|pistachio|walnut)\b/i, keyword: "tree_nut", allergen: "tree_nut", alternative: "nut-free meal" },
-  { re: /\b(chinese|manchurian|schezwan|hakka|chowmein|chilli\s+paneer|soy\s+sauce)\b/i, keyword: "Chinese cuisine (soy-based)", allergen: "soy", alternative: "North Indian or South Indian soy-free veg dishes" },
+  {
+    re: /\b(prawns?|shrimps?|crab|lobster|jhinga|shellfish)\b/i,
+    keyword: "prawn/shellfish",
+    allergen: "shellfish",
+    alternative: "fish curry or chicken curry",
+  },
+  {
+    re: /\b(eggs?|omelette|bhurji|anda)\b/i,
+    keyword: "egg",
+    allergen: "egg",
+    alternative: "veg fried rice or paneer fried rice",
+  },
+  {
+    re: /\b(paneer|cheese|malai|butter|ghee|kheer|rasmalai|lassi|rabri|dahi|curd)\b/i,
+    keyword: "dairy/paneer",
+    allergen: "dairy",
+    alternative: "dal tadka or vegetable biryani (dairy-free)",
+  },
+  {
+    re: /\b(peanut|groundnut|moongfali|chikki)\b/i,
+    keyword: "peanut",
+    allergen: "peanut",
+    alternative: "peanut-free veg dish",
+  },
+  {
+    re: /\b(kaju|cashew|badam|almond|pista|pistachio|walnut)\b/i,
+    keyword: "tree_nut",
+    allergen: "tree_nut",
+    alternative: "nut-free meal",
+  },
+  {
+    re: /\b(chinese|manchurian|schezwan|hakka|chowmein|chilli\s+paneer|soy\s+sauce)\b/i,
+    keyword: "Chinese cuisine (soy-based)",
+    allergen: "soy",
+    alternative: "North Indian or South Indian soy-free veg dishes",
+  },
 ];
 
 const DISH_DIET_IMPLICATIONS: ReadonlyArray<{
@@ -38,8 +68,18 @@ const DISH_DIET_IMPLICATIONS: ReadonlyArray<{
   dishVegType: "nonveg" | "egg";
   alternative: string;
 }> = [
-  { re: /\b(chicken|mutton|lamb|fish|prawns?|shrimp|crab|seafood|keema|meat)\b/i, keyword: "non-veg meat/seafood", dishVegType: "nonveg", alternative: "paneer biryani or veg biryani" },
-  { re: /\b(eggs?|omelette|bhurji|anda)\b/i, keyword: "egg", dishVegType: "egg", alternative: "veg fried rice or jain pulao" },
+  {
+    re: /\b(chicken|mutton|lamb|fish|prawns?|shrimp|crab|seafood|keema|meat)\b/i,
+    keyword: "non-veg meat/seafood",
+    dishVegType: "nonveg",
+    alternative: "paneer biryani or veg biryani",
+  },
+  {
+    re: /\b(eggs?|omelette|bhurji|anda)\b/i,
+    keyword: "egg",
+    dishVegType: "egg",
+    alternative: "veg fried rice or jain pulao",
+  },
 ];
 
 function detectMealPeriod(lower: string): MealPeriod | null {
@@ -52,7 +92,9 @@ function detectMealPeriod(lower: string): MealPeriod | null {
 }
 
 function detectCategoryHint(lower: string): string | null {
-  if (/\b(dessert|sweet|gulab\s+jamun|brownie|ice\s+cream|kheer|rasmalai|halwa|mithai)\b/i.test(lower)) {
+  if (
+    /\b(dessert|sweet|gulab\s+jamun|brownie|ice\s+cream|kheer|rasmalai|halwa|mithai)\b/i.test(lower)
+  ) {
     return "Desserts & Sweets";
   }
   if (/\b(biryani|pulao|fried\s+rice|rice)\b/i.test(lower)) return "Biryanis & Rice";

@@ -50,7 +50,9 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
     expect(resolved.modelId).toBe("llama-3.3-70b-versatile");
     expect(resolved.usedFallback).toBe(true);
 
-    const status = GenieModelStatusResponseSchema.parse(getLlmProviderStatusReport(envWithFallback));
+    const status = GenieModelStatusResponseSchema.parse(
+      getLlmProviderStatusReport(envWithFallback),
+    );
     expect(status.ready).toBe(true);
     expect(status.activeProvider).toBe("groq");
     expect(status.registeredTools).toEqual([...MCP_TOOL_CATALOG_NAMES]);
@@ -148,9 +150,11 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
         restaurant: { id: "R001", name: "Spice House" },
         categories: [],
       }),
-      addCartItem: vi.fn().mockRejectedValue(
-        new AppError(ERROR_CODES.ALLERGEN_CONFLICT, "Blocked peanut allergen", 422),
-      ),
+      addCartItem: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(ERROR_CODES.ALLERGEN_CONFLICT, "Blocked peanut allergen", 422),
+        ),
       removeCartItemByDishId: vi.fn().mockResolvedValue({ id: "cart_1", items: [] }),
       viewCart: vi.fn().mockResolvedValue({ id: "cart_1", items: [] }),
       validateCartForCheckout: vi.fn().mockResolvedValue({ id: "cart_1", items: [] }),
@@ -182,7 +186,12 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
 
     // Policy error does NOT crash agent loop — returns structured { ok: false, error: { code: "ALLERGEN_CONFLICT" } }
     const addErr = (await tools.add_to_cart.execute!(
-      { dishId: "D_PEANUT", quantity: 1, mode: "increment", replaceCartOnRestaurantMismatch: false },
+      {
+        dishId: "D_PEANUT",
+        quantity: 1,
+        mode: "increment",
+        replaceCartOnRestaurantMismatch: false,
+      },
       { toolCallId: "t2", messages: [] },
     )) as { ok: boolean; error: { code: string } };
     expect(addErr.ok).toBe(false);
@@ -236,7 +245,11 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
       schema: StructuredIntentDraftSchema,
       system: "Extract food ordering constraints.",
       prompt: "Order something spicy under ₹300 in Hyderabad within 30 mins, no peanuts, veg",
-      modelOverrideInstance: { provider: "google", modelId: "gemini-2.5-flash", model: mockJsonModel },
+      modelOverrideInstance: {
+        provider: "google",
+        modelId: "gemini-2.5-flash",
+        model: mockJsonModel,
+      },
     });
     expect(structured.object.diet).toBe("veg");
     expect(structured.object.maxBudgetInr).toBe(300);
@@ -251,13 +264,23 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
         systemPrompt: "You are Twiggy Genie.",
         messages: [{ role: "user", content: "Find spicy veg food under 300" }],
         correlationId: "corr_sse_81",
-        modelOverrideInstance: { provider: "google", modelId: "gemini-2.5-flash", model: mockJsonModel },
+        modelOverrideInstance: {
+          provider: "google",
+          modelId: "gemini-2.5-flash",
+          model: mockJsonModel,
+        },
       },
       (frame) => frames.push(frame),
     );
 
     expect(summary.text).toBe("Found spicy veg options under ₹300!");
-    expect(frames.map((f) => f.event)).toEqual(["meta", "text-delta", "text-delta", "usage", "done"]);
+    expect(frames.map((f) => f.event)).toEqual([
+      "meta",
+      "text-delta",
+      "text-delta",
+      "usage",
+      "done",
+    ]);
     const sseWire = formatGenieSseEvent("text-delta", { delta: "hi" });
     expect(sseWire).toBe('event: text-delta\ndata: {"delta":"hi"}\n\n');
 
@@ -266,7 +289,8 @@ describe("Phase 08 · Step 8.1 — Genie AI Model Integration", () => {
     expect(cfg.primaryProvider).toBe("google");
     const probe = GenieModelProbeResponseSchema.parse(
       await probeGenieModelReadiness({
-        prompt: "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.",
+        prompt:
+          "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.",
         mode: "dry-run",
       }),
     );

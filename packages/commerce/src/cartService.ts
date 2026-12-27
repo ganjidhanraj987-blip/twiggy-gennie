@@ -85,9 +85,7 @@ export function calculateCartTotals(
   const freeDeliveryApplied =
     config.freeDeliveryThresholdInr > 0 && subtotal >= config.freeDeliveryThresholdInr;
   const deliveryFee = freeDeliveryApplied ? 0 : config.baseDeliveryFeeInr;
-  const taxAmount = config.taxEnabled
-    ? Math.round((subtotal * config.taxRatePercent) / 100)
-    : 0;
+  const taxAmount = config.taxEnabled ? Math.round((subtotal * config.taxRatePercent) / 100) : 0;
   const total = subtotal + deliveryFee + taxAmount;
 
   return {
@@ -113,9 +111,7 @@ async function loadUserSafetyProfile(userId: string): Promise<{
   const city = (userProfile?.city ?? "Bengaluru") as DatasetCity;
   const origin = resolveCustomerDeliveryOrigin({
     targetCity: city,
-    userContext: userProfile
-      ? { city, lat: userProfile.lat, lng: userProfile.lng }
-      : undefined,
+    userContext: userProfile ? { city, lat: userProfile.lat, lng: userProfile.lng } : undefined,
   });
 
   return {
@@ -143,7 +139,8 @@ export function buildCartView(input: {
   userLat: number;
   userLng: number;
   userCity: DatasetCity;
-  restaurant: (PolicyRestaurant & { city: string; cuisine: string; lat: number; lng: number }) | null;
+  restaurant:
+    (PolicyRestaurant & { city: string; cuisine: string; lat: number; lng: number }) | null;
   items: ReadonlyArray<{
     id: string;
     quantity: number;
@@ -169,7 +166,9 @@ export function buildCartView(input: {
   const eta =
     input.restaurant && input.items.length > 0
       ? estimateDeliveryForCoordinates({
-          preparationMinutes: aggregatePreparationMinutes(input.items.map((i) => i.dish.prepMinutes)),
+          preparationMinutes: aggregatePreparationMinutes(
+            input.items.map((i) => i.dish.prepMinutes),
+          ),
           restaurantLat: input.restaurant.lat,
           restaurantLng: input.restaurant.lng,
           origin: {
@@ -361,7 +360,10 @@ export async function viewCart(userId: string): Promise<CartView> {
   return fetchHydratedCart(userId);
 }
 
-export async function validateCartForCheckout(userId: string, rawInput?: unknown): Promise<CartView> {
+export async function validateCartForCheckout(
+  userId: string,
+  rawInput?: unknown,
+): Promise<CartView> {
   const parsed = CartValidateRequestSchema.parse(rawInput ?? {});
   return fetchHydratedCart(userId, parsed);
 }
@@ -603,10 +605,7 @@ export async function removeCartItem(
  * Uses existing `@@unique([cartId, dishId])` index for O(1) lookup and invalidates
  * any pending OrderConfirmation records.
  */
-export async function removeCartItemByDishId(
-  userId: string,
-  dishId: string,
-): Promise<CartView> {
+export async function removeCartItemByDishId(userId: string, dishId: string): Promise<CartView> {
   await withSerializableTransaction(async (tx) => {
     const cart = await tx.cart.findUnique({
       where: { userId },

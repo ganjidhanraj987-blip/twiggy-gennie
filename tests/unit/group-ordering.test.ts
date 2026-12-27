@@ -209,7 +209,9 @@ describe("Phase 10 · Step 10.5 — Collaborative Group Ordering & Authorization
     await svc.joinGroup("guest_kabir", { inviteCode: group.inviteCode });
 
     // Non-member Eve blocked from viewing or adding (403)
-    await expect(svc.getGroup("outsider_eve", group.id)).rejects.toThrow(/not an authorized participant/i);
+    await expect(svc.getGroup("outsider_eve", group.id)).rejects.toThrow(
+      /not an authorized participant/i,
+    );
     await expect(
       svc.addItem("outsider_eve", group.id, { dishId: "D_JAIN_DAL", quantity: 1 }),
     ).rejects.toThrow(/not an authorized participant/i);
@@ -220,15 +222,22 @@ describe("Phase 10 · Step 10.5 — Collaborative Group Ordering & Authorization
     ).rejects.toThrow(/must belong to Spice House/i);
 
     // Rohan adds an item -> Kabir CANNOT delete Rohan's item (403), but Host CAN moderate
-    const withRohan = await svc.addItem("guest_rohan", group.id, { dishId: "D_JAIN_DAL", quantity: 1 });
+    const withRohan = await svc.addItem("guest_rohan", group.id, {
+      dishId: "D_JAIN_DAL",
+      quantity: 1,
+    });
     const rohanItemId = withRohan.items[0]!.id;
     await expect(svc.removeItem("guest_kabir", group.id, rohanItemId)).rejects.toThrow(
       /only modify their own items/i,
     );
 
     // Non-host participant CANNOT preview, confirm, or cancel group order (403)
-    await expect(svc.previewGroupOrder("guest_rohan", group.id)).rejects.toThrow(/Only the group order host/i);
-    await expect(svc.cancelGroupOrder("guest_kabir", group.id)).rejects.toThrow(/Only the group order host/i);
+    await expect(svc.previewGroupOrder("guest_rohan", group.id)).rejects.toThrow(
+      /Only the group order host/i,
+    );
+    await expect(svc.cancelGroupOrder("guest_kabir", group.id)).rejects.toThrow(
+      /Only the group order host/i,
+    );
 
     // High-value group order > ₹2,000 (2 × ₹1,200 platter = ₹2,400 + GST = ₹2,520)
     await svc.addItem("host_ananya", group.id, { dishId: "D_PANEER_PLATTER", quantity: 2 });

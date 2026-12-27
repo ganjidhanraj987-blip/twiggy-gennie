@@ -133,15 +133,13 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     credentials: "include",
   });
 
-  const payload = (await response.json().catch(() => null)) as
-    | {
-        error?: {
-          code?: string;
-          message?: string;
-          details?: { issues?: Array<{ path: string; message: string }> };
-        };
-      }
-    | null;
+  const payload = (await response.json().catch(() => null)) as {
+    error?: {
+      code?: string;
+      message?: string;
+      details?: { issues?: Array<{ path: string; message: string }> };
+    };
+  } | null;
 
   if (!response.ok) {
     throw new ApiClientError(
@@ -710,10 +708,9 @@ export const genieApi = {
     );
   },
   getConversation(id: string) {
-    return apiFetch<ConversationDetailView>(
-      `/api/genie/conversations/${encodeURIComponent(id)}`,
-      { method: "GET" },
-    );
+    return apiFetch<ConversationDetailView>(`/api/genie/conversations/${encodeURIComponent(id)}`, {
+      method: "GET",
+    });
   },
   getUsualOrders(query?: Partial<UsualOrderQuery>) {
     const qs = new URLSearchParams();
@@ -721,10 +718,9 @@ export const genieApi = {
     if (query?.limit) qs.set("limit", String(query.limit));
     if (query?.maxBudget) qs.set("maxBudget", String(query.maxBudget));
     const q = qs.toString();
-    return apiFetch<UsualOrderResponse>(
-      `/api/genie/memory/usual${q ? `?${q}` : ""}`,
-      { method: "GET" },
-    );
+    return apiFetch<UsualOrderResponse>(`/api/genie/memory/usual${q ? `?${q}` : ""}`, {
+      method: "GET",
+    });
   },
   async reorderUsual(payload: UsualOrderReorderRequest) {
     const res = await apiFetch<UsualOrderReorderResponse>("/api/genie/memory/usual/reorder", {
@@ -755,7 +751,9 @@ export const genieApi = {
       body: JSON.stringify(payload ?? {}),
     });
   },
-  confirmApproval(payload: Partial<GenieApprovalConfirmRequest> & { confirmationId: string; userReply: string }) {
+  confirmApproval(
+    payload: Partial<GenieApprovalConfirmRequest> & { confirmationId: string; userReply: string },
+  ) {
     return apiFetch<GenieApprovalWorkflowResponse>("/api/genie/approval/confirm", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -821,7 +819,14 @@ export const groupOrdersApi = {
       inviteCode: string;
       status: string;
       hostName: string;
-      restaurant: { id: string; name: string; city: string; cuisine: string; isOpen: boolean; estimatedMinutes: number };
+      restaurant: {
+        id: string;
+        name: string;
+        city: string;
+        cuisine: string;
+        isOpen: boolean;
+        estimatedMinutes: number;
+      };
       participantCount: number;
       maxParticipants: number;
       expiresAt: string;
@@ -875,7 +880,6 @@ export const groupOrdersApi = {
     });
   },
 };
-
 
 export const evalTokenApi = {
   mint(payload: {

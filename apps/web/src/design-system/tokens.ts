@@ -101,12 +101,12 @@ export const TWIGGY_SEMANTIC_TOKENS = {
  * 12–20px consumer-friendly border radius system (plus pill).
  */
 export const TWIGGY_RADII = {
-  sm: "12px",      // inputs, buttons, chips
-  md: "14px",      // inner wells, alerts
-  card: "16px",    // restaurant/dish/chat cards
-  lg: "18px",      // panels & preview modals
-  xl: "20px",      // hero cards & workspace shells
-  pill: "9999px",  // badges & status pills
+  sm: "12px", // inputs, buttons, chips
+  md: "14px", // inner wells, alerts
+  card: "16px", // restaurant/dish/chat cards
+  lg: "18px", // panels & preview modals
+  xl: "20px", // hero cards & workspace shells
+  pill: "9999px", // badges & status pills
 } as const;
 
 /**

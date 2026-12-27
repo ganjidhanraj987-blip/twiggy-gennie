@@ -196,7 +196,7 @@ export function createInMemoryDatasetCommerceDeps(params: {
     calculateDeliveryEtaMinutes(prepMinutes, originLat, originLng, r.lat, r.lng);
 
   const buildCartView = (): CartView => {
-    const rest = cartRestaurantId ? fx.restaurantsById.get(cartRestaurantId) ?? null : null;
+    const rest = cartRestaurantId ? (fx.restaurantsById.get(cartRestaurantId) ?? null) : null;
     const mappedItems: CartItemView[] = [];
     for (const ci of cartItems) {
       const d = fx.dishesById.get(ci.dishId);
@@ -283,12 +283,16 @@ export function createInMemoryDatasetCommerceDeps(params: {
         const eligible = rDishes.filter((d) => {
           if (!d.available) return false;
           try {
-            assertDishAllowedForUser({
+            assertDishAllowedForUser(
+              {
                 userId: params.userId,
                 diet: params.profile.diet,
                 allergens: params.profile.allergens,
                 defaultBudget: params.profile.budget,
-              }, r, d);
+              },
+              r,
+              d,
+            );
           } catch {
             return false;
           }
@@ -376,8 +380,14 @@ export function createInMemoryDatasetCommerceDeps(params: {
         policyBlockReason: null,
       }));
       return {
-        restaurant: { ...rest, description: sanitizeUntrustedDescription(rest.description).safeText },
-        summary: { totalDishes: mapped.length, availableDishes: mapped.filter((d) => d.available).length },
+        restaurant: {
+          ...rest,
+          description: sanitizeUntrustedDescription(rest.description).safeText,
+        },
+        summary: {
+          totalDishes: mapped.length,
+          availableDishes: mapped.filter((d) => d.available).length,
+        },
         categories: [],
         dishes: mapped,
         etaModel: { speedKmh: 24, formula: "prep + travel", originLat, originLng },
@@ -427,7 +437,11 @@ export function createInMemoryDatasetCommerceDeps(params: {
       if (existing) {
         existing.quantity = inp.mode === "set" ? qty : existing.quantity + qty;
       } else {
-        cartItems.push({ id: `ci_${crypto.randomBytes(4).toString("hex")}`, dishId: dish.id, quantity: qty });
+        cartItems.push({
+          id: `ci_${crypto.randomBytes(4).toString("hex")}`,
+          dishId: dish.id,
+          quantity: qty,
+        });
       }
       cartVersion += 1;
       activeConfirmation = null;
@@ -534,13 +548,25 @@ export function createInMemoryDatasetCommerceDeps(params: {
     async placeOrder(_userId, rawInput) {
       const inp = rawInput as { confirmationId: string; highValueConfirmed?: boolean };
       if (!activeConfirmation || activeConfirmation.confirmationId !== inp.confirmationId) {
-        throw new AppError(ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED, "Invalid confirmation ID.", 422);
+        throw new AppError(
+          ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED,
+          "Invalid confirmation ID.",
+          422,
+        );
       }
       if (activeConfirmation.used) {
-        throw new AppError(ERROR_CODES.CONFIRMATION_ALREADY_USED, "Confirmation already used.", 409);
+        throw new AppError(
+          ERROR_CODES.CONFIRMATION_ALREADY_USED,
+          "Confirmation already used.",
+          409,
+        );
       }
       if (activeConfirmation.expiresAtMs <= Date.now()) {
-        throw new AppError(ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED, "Confirmation expired.", 422);
+        throw new AppError(
+          ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED,
+          "Confirmation expired.",
+          422,
+        );
       }
       const cv = buildCartView();
       if (

@@ -44,7 +44,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 2,
       id: "constraint_extractor",
       name: "Constraint Extractor",
-      responsibility: "Identify dietary, allergen, budget headroom, ETA & spice limits monotonically",
+      responsibility:
+        "Identify dietary, allergen, budget headroom, ETA & spice limits monotonically",
       modulePath: "packages/agent/src/orchestrator/constraintExtractor.ts",
       backedByTools: [],
     },
@@ -52,7 +53,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 3,
       id: "discovery_orchestrator",
       name: "Discovery Orchestrator",
-      responsibility: "Search open, policy-eligible restaurants & menus through shared @twiggy/commerce",
+      responsibility:
+        "Search open, policy-eligible restaurants & menus through shared @twiggy/commerce",
       modulePath: "packages/agent/src/orchestrator/discoveryOrchestrator.ts",
       backedByTools: ["search_restaurants", "get_menu"],
     },
@@ -60,7 +62,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 4,
       id: "recommendation_planner",
       name: "Recommendation Planner",
-      responsibility: "Rank valid options by rating, all-inclusive budget fit, ETA, spice & Jain match",
+      responsibility:
+        "Rank valid options by rating, all-inclusive budget fit, ETA, spice & Jain match",
       modulePath: "packages/agent/src/orchestrator/recommendationPlanner.ts",
       backedByTools: ["search_restaurants", "get_menu"],
     },
@@ -68,7 +71,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 5,
       id: "cart_orchestrator",
       name: "Cart Orchestrator",
-      responsibility: "Manage policy-validated cart additions, quantity updates, removals & live views",
+      responsibility:
+        "Manage policy-validated cart additions, quantity updates, removals & live views",
       modulePath: "packages/agent/src/orchestrator/cartOrchestrator.ts",
       backedByTools: ["add_to_cart", "view_cart"],
     },
@@ -76,7 +80,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 6,
       id: "confirmation_manager",
       name: "Confirmation Manager",
-      responsibility: "Coordinate preview_order, itemized approval & renewed >₹2,000 place_order gate",
+      responsibility:
+        "Coordinate preview_order, itemized approval & renewed >₹2,000 place_order gate",
       modulePath: "packages/agent/src/orchestrator/confirmationManager.ts",
       backedByTools: ["preview_order", "place_order"],
     },
@@ -84,7 +89,8 @@ export const GENIE_ARCHITECTURE_SPEC: GenieArchitectureSpecResponse = {
       order: 7,
       id: "tracking_assistant",
       name: "Tracking Assistant",
-      responsibility: "Report deterministic 5-stage order status, ETA countdown & eligible cancellations",
+      responsibility:
+        "Report deterministic 5-stage order status, ETA countdown & eligible cancellations",
       modulePath: "packages/agent/src/orchestrator/trackingAssistant.ts",
       backedByTools: ["track_order", "cancel_order"],
     },
@@ -463,7 +469,9 @@ export async function runGenieTurn(input: GenieTurnInput): Promise<GenieOrchestr
             (r) =>
               `${r.rank}. ${r.dishName} — ${r.restaurantName} (₹${r.dishPriceInr}, ~₹${r.estimatedAllInclusiveTotalInr} total, ${r.estimatedMinutes} min, spice ${r.spiceLevel}/5, ${r.rating.toFixed(1)}/5)`,
           );
-        assistantMessage = [prefix, ...listLines, "Tell me which one to add to your cart!"].join("\n");
+        assistantMessage = [prefix, ...listLines, "Tell me which one to add to your cart!"].join(
+          "\n",
+        );
       }
     }
   }

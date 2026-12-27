@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -60,9 +60,7 @@ export default function OrdersPage() {
     });
   }, [subscribeToUpdates]);
 
-  const ongoingOrders = orders.filter(
-    (o) => o.status !== "DELIVERED" && o.status !== "CANCELLED",
-  );
+  const ongoingOrders = orders.filter((o) => o.status !== "DELIVERED" && o.status !== "CANCELLED");
   const completedOrders = orders.filter((o) => o.status === "DELIVERED");
   const cancelledOrders = orders.filter((o) => o.status === "CANCELLED");
 
@@ -124,7 +122,11 @@ export default function OrdersPage() {
           </div>
         </header>
 
-        {error && <Alert variant="danger" title="Orders Error">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Orders Error">
+            {error}
+          </Alert>
+        )}
 
         {/* NutriBite 2-Column Layout: Left Orders List + Right Summary & Track Lookup */}
         <div className="grid gap-6 lg:grid-cols-12">
@@ -209,7 +211,10 @@ export default function OrdersPage() {
 
                         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
                           <span className="inline-flex items-center gap-1 truncate">
-                            <MapPin className="h-3.5 w-3.5 shrink-0 text-twiggy-orange" aria-hidden="true" />
+                            <MapPin
+                              className="h-3.5 w-3.5 shrink-0 text-twiggy-orange"
+                              aria-hidden="true"
+                            />
                             <span className="truncate">{order.deliveryAddress}</span>
                           </span>
 

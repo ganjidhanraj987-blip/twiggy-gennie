@@ -4,7 +4,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["tests/unit/**/*.test.ts", "tests/integration/**/*.test.ts", "tests/security/**/*.test.ts"],
+    include: [
+      "tests/unit/**/*.test.ts",
+      "tests/integration/**/*.test.ts",
+      "tests/security/**/*.test.ts",
+    ],
     globals: false,
     clearMocks: true,
     restoreMocks: true,
@@ -17,7 +21,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@twiggy/contracts": path.resolve(__dirname, "packages/contracts/src/index.ts"),
-      "@twiggy/shared/image-library": path.resolve(__dirname, "packages/shared/src/imageLibrary/index.ts"),
+      "@twiggy/shared/image-library": path.resolve(
+        __dirname,
+        "packages/shared/src/imageLibrary/index.ts",
+      ),
       "@twiggy/shared": path.resolve(__dirname, "packages/shared/src/index.ts"),
       "@twiggy/policy-engine": path.resolve(__dirname, "packages/policy-engine/src/index.ts"),
       "@twiggy/commerce": path.resolve(__dirname, "packages/commerce/src/index.ts"),

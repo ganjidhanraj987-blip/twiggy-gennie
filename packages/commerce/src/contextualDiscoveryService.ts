@@ -16,10 +16,7 @@ import {
   validateDishAvailability,
   validateRestaurantAvailability,
 } from "@twiggy/policy-engine";
-import {
-  calculateDeliveryEtaMinutes,
-  normalizeAllergens,
-} from "@twiggy/shared";
+import { calculateDeliveryEtaMinutes, normalizeAllergens } from "@twiggy/shared";
 
 interface ContextFoodProfile {
   cuisines: readonly string[];
@@ -46,7 +43,16 @@ const TIME_PROFILES: Readonly<Record<TimeOfDaySlot, ContextFoodProfile>> = {
   },
   evening_snack: {
     cuisines: ["Street Food", "Chinese", "South Indian", "Desserts"],
-    keywords: ["pani puri", "pav bhaji", "vada pav", "bhel", "dabeli", "roll", "manchurian", "dosa"],
+    keywords: [
+      "pani puri",
+      "pav bhaji",
+      "vada pav",
+      "bhel",
+      "dabeli",
+      "roll",
+      "manchurian",
+      "dosa",
+    ],
     preferredSpiceRange: [2, 4],
     label: "Evening Cravings",
     reasonTag: "Crisp evening snack",
@@ -70,21 +76,47 @@ const TIME_PROFILES: Readonly<Record<TimeOfDaySlot, ContextFoodProfile>> = {
 const WEATHER_PROFILES: Readonly<Record<WeatherCondition, ContextFoodProfile>> = {
   rainy: {
     cuisines: ["Street Food", "Biryani", "Chinese", "North Indian"],
-    keywords: ["pav bhaji", "vada pav", "biryani", "manchurian", "noodles", "chilli", "gulab jamun", "sambar"],
+    keywords: [
+      "pav bhaji",
+      "vada pav",
+      "biryani",
+      "manchurian",
+      "noodles",
+      "chilli",
+      "gulab jamun",
+      "sambar",
+    ],
     preferredSpiceRange: [3, 5],
     label: "Rainy & Monsoon",
     reasonTag: "Hot & comforting for rainy weather",
   },
   hot: {
     cuisines: ["Healthy", "South Indian", "Desserts"],
-    keywords: ["salad", "quinoa", "custard", "rasmalai", "idli", "lemon rice", "sprouts", "khichdi"],
+    keywords: [
+      "salad",
+      "quinoa",
+      "custard",
+      "rasmalai",
+      "idli",
+      "lemon rice",
+      "sprouts",
+      "khichdi",
+    ],
     preferredSpiceRange: [0, 2],
     label: "Warm & Sunny",
     reasonTag: "Light & refreshing for hot weather",
   },
   cool: {
     cuisines: ["North Indian", "Biryani", "Desserts"],
-    keywords: ["biryani", "dal makhani", "paneer butter masala", "butter chicken", "rogan josh", "gulab jamun", "paratha"],
+    keywords: [
+      "biryani",
+      "dal makhani",
+      "paneer butter masala",
+      "butter chicken",
+      "rogan josh",
+      "gulab jamun",
+      "paratha",
+    ],
     preferredSpiceRange: [2, 4],
     label: "Cool & Breezy",
     reasonTag: "Rich & warming for cool weather",
@@ -223,8 +255,7 @@ export function buildContextualSuggestionsFromCandidates(params: {
   maxBudget: number | null;
   limit: number;
 }): ContextualSuggestionResponse {
-  const origin =
-    CITY_CENTROIDS[params.city as DatasetCity] ?? CITY_CENTROIDS.Bengaluru;
+  const origin = CITY_CENTROIDS[params.city as DatasetCity] ?? CITY_CENTROIDS.Bengaluru;
   const wProf = WEATHER_PROFILES[params.weather];
   const tProf = TIME_PROFILES[params.timeOfDay];
 
@@ -303,14 +334,19 @@ export function buildContextualSuggestionsFromCandidates(params: {
     });
   }
 
-  eligible.sort((a, b) => b.contextScore - a.contextScore || a.estimatedMinutes - b.estimatedMinutes);
+  eligible.sort(
+    (a, b) => b.contextScore - a.contextScore || a.estimatedMinutes - b.estimatedMinutes,
+  );
 
   // Deduplicate strictly by base dish name & prefer distinct kitchens (0 variant duplicates)
   const seenBaseDish = new Set<string>();
   const seenRestaurant = new Set<string>();
   const diverse: ContextualDishRecommendation[] = [];
   const stripVariant = (n: string) =>
-    n.replace(/\s*\((regular|large|combo|special)\)\s*$/i, "").trim().toLowerCase();
+    n
+      .replace(/\s*\((regular|large|combo|special)\)\s*$/i, "")
+      .trim()
+      .toLowerCase();
 
   for (const item of eligible) {
     const baseKey = stripVariant(item.dishName);
@@ -330,9 +366,10 @@ export function buildContextualSuggestionsFromCandidates(params: {
     }
   }
 
-  const recommendedCuisines = Array.from(
-    new Set([...wProf.cuisines, ...tProf.cuisines]),
-  ).slice(0, 4);
+  const recommendedCuisines = Array.from(new Set([...wProf.cuisines, ...tProf.cuisines])).slice(
+    0,
+    4,
+  );
 
   return {
     city: params.city,
@@ -342,7 +379,9 @@ export function buildContextualSuggestionsFromCandidates(params: {
     timeOfDayLabel: tProf.label,
     headline: `${tProf.label} Picks for ${wProf.label} in ${params.city}`,
     subheadline: `${wProf.reasonTag} — filtered strictly for your ${params.diet} profile${
-      params.excludedAllergens.length > 0 ? ` (excluding ${params.excludedAllergens.join(", ")})` : ""
+      params.excludedAllergens.length > 0
+        ? ` (excluding ${params.excludedAllergens.join(", ")})`
+        : ""
     }.`,
     recommendedCuisines,
     policyGuardrailsApplied: {

@@ -1,16 +1,8 @@
 export type ImageAssetCategory =
-  | "branding"
-  | "hero"
-  | "food"
-  | "restaurant"
-  | "avatar"
-  | "illustration";
+  "branding" | "hero" | "food" | "restaurant" | "avatar" | "illustration";
 
 export type ImageSourceKind =
-  | "curated_local"
-  | "unsplash_verified"
-  | "custom_svg"
-  | "original_photography";
+  "curated_local" | "unsplash_verified" | "custom_svg" | "original_photography";
 
 export type ImageApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
 

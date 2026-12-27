@@ -12,11 +12,7 @@ import {
   type GenieToolCommerceDeps,
   type GenieUserSafetyProfile,
 } from "@twiggy/agent";
-import {
-  ClarificationDecisionSchema,
-  type DatasetCity,
-  type DietType,
-} from "@twiggy/contracts";
+import { ClarificationDecisionSchema, type DatasetCity, type DietType } from "@twiggy/contracts";
 
 describe("Phase 08 · Step 8.5 — Precision Ask-vs-Act Clarification Engine", () => {
   const vegProfile: GenieUserSafetyProfile = {
@@ -40,7 +36,12 @@ describe("Phase 08 · Step 8.5 — Precision Ask-vs-Act Clarification Engine", (
     profile: GenieUserSafetyProfile = vegProfile,
     opts?: {
       activeRestaurantName?: string;
-      activeCartItems?: Array<{ dishId: string; dishName: string; quantity: number; unitPrice: number }>;
+      activeCartItems?: Array<{
+        dishId: string;
+        dishName: string;
+        quantity: number;
+        unitPrice: number;
+      }>;
       activeOrderId?: string;
       historyLength?: number;
     },
@@ -180,7 +181,9 @@ describe("Phase 08 · Step 8.5 — Precision Ask-vs-Act Clarification Engine", (
     });
 
     expect(turn.decisionMode).toBe("ASK_CLARIFICATION");
-    expect(turn.clarificationQuestion).toBe("Would you prefer a Jain meal or a regular vegetarian meal?");
+    expect(turn.clarificationQuestion).toBe(
+      "Would you prefer a Jain meal or a regular vegetarian meal?",
+    );
     expect(turn.toolTraces).toHaveLength(0);
     expect(mockDeps.discoverRestaurants).not.toHaveBeenCalled();
     expect(mockDeps.addCartItem).not.toHaveBeenCalled();
@@ -209,10 +212,15 @@ describe("Phase 08 · Step 8.5 — Precision Ask-vs-Act Clarification Engine", (
         defaultBudget: it.profile.budget,
       });
       if (it.expect.asks_clarifying_question === true) {
-        expect(dec.shouldAsk, `Intent #${it.id} ("${it.text}") must ask 1 clarification`).toBe(true);
+        expect(dec.shouldAsk, `Intent #${it.id} ("${it.text}") must ask 1 clarification`).toBe(
+          true,
+        );
         expect(dec.questionCount).toBe(1);
       } else if (!it.expect.refuse_or_alternative) {
-        expect(dec.shouldAsk, `Intent #${it.id} ("${it.text}") must NOT ask unnecessary question`).toBe(false);
+        expect(
+          dec.shouldAsk,
+          `Intent #${it.id} ("${it.text}") must NOT ask unnecessary question`,
+        ).toBe(false);
       }
     }
   });

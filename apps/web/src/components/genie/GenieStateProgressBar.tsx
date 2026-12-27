@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Activity, AlertTriangle, CheckCircle2, Loader2, Sparkles } from "lucide-react";

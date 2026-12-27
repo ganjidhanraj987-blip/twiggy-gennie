@@ -85,7 +85,6 @@ async function handleCancelOrder(request: FastifyRequest, reply: FastifyReply) {
   return reply.status(200).send(order);
 }
 
-
 function resolveSsePollIntervalMs(): number {
   const raw = Number(process.env.ORDER_SSE_POLL_INTERVAL_MS ?? 5000);
   return Number.isFinite(raw) && raw >= 500 ? Math.min(30000, Math.round(raw)) : 5000;
@@ -137,7 +136,13 @@ async function handleStreamUserOrders(request: FastifyRequest, reply: FastifyRep
 
   for (const ord of initialPage.orders) {
     const snap = buildOrderTrackingSsePayload({ order: ord, source: "snapshot" });
-    writeSafe(formatOrderSseFrame("order-snapshot", snap as unknown as Record<string, unknown>, snap.eventId));
+    writeSafe(
+      formatOrderSseFrame(
+        "order-snapshot",
+        snap as unknown as Record<string, unknown>,
+        snap.eventId,
+      ),
+    );
   }
 
   const unsubscribe = liveOrderEventBus.subscribeUser(userId, (payload) => {

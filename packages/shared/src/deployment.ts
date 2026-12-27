@@ -21,7 +21,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "Next.js 15 App Router (Edge Middleware + SSR)",
     streamingRequired: false,
     healthEndpoint: "/",
-    notes: "Communicates with Commerce API & MCP exclusively through NEXT_PUBLIC_API_URL / NEXT_PUBLIC_MCP_URL HTTPS production URLs.",
+    notes:
+      "Communicates with Commerce API & MCP exclusively through NEXT_PUBLIC_API_URL / NEXT_PUBLIC_MCP_URL HTTPS production URLs.",
   },
   {
     service: "Commerce API (@twiggy/api)",
@@ -29,7 +30,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "Node.js 22 + Fastify 5 (non-root Alpine Docker container)",
     streamingRequired: true,
     healthEndpoint: "/api/ready",
-    notes: "Supports long-lived SSE (/api/orders/stream, /api/genie/chat/stream) and unified /mcp Streamable HTTP (ADR-007).",
+    notes:
+      "Supports long-lived SSE (/api/orders/stream, /api/genie/chat/stream) and unified /mcp Streamable HTTP (ADR-007).",
   },
   {
     service: "Remote MCP Server (@twiggy/mcp-server)",
@@ -37,7 +39,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "Node.js 22 + Official @modelcontextprotocol/sdk",
     streamingRequired: true,
     healthEndpoint: "/mcp/info",
-    notes: "NEVER deployed to serverless functions; long-lived HTTP streaming timeouts tuned (keepAliveTimeout=65s, requestTimeout=0).",
+    notes:
+      "NEVER deployed to serverless functions; long-lived HTTP streaming timeouts tuned (keepAliveTimeout=65s, requestTimeout=0).",
   },
   {
     service: "PostgreSQL Database (@twiggy/database)",
@@ -45,7 +48,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "PostgreSQL 16 (PgBouncer pooled DATABASE_URL + direct DIRECT_URL)",
     streamingRequired: false,
     healthEndpoint: "/api/ready",
-    notes: "Requires sslmode=require TLS; Prisma runs migrations over DIRECT_URL and app queries over pooled DATABASE_URL.",
+    notes:
+      "Requires sslmode=require TLS; Prisma runs migrations over DIRECT_URL and app queries over pooled DATABASE_URL.",
   },
   {
     service: "Evaluation Runner (@twiggy/evaluation)",
@@ -53,7 +57,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "Node.js 22 (tsx / Vitest / Playwright)",
     streamingRequired: false,
     healthEndpoint: "CLI exit code",
-    notes: "Targets production HTTPS URLs via EVAL_TARGET_API_URL & EVAL_TARGET_MCP_URL without touching frontend cookies.",
+    notes:
+      "Targets production HTTPS URLs via EVAL_TARGET_API_URL & EVAL_TARGET_MCP_URL without touching frontend cookies.",
   },
   {
     service: "Application Logs (@twiggy/shared)",
@@ -61,7 +66,8 @@ export const TWIGGY_DEPLOYMENT_TOPOLOGY: readonly ServiceDeploymentTarget[] = [
     runtime: "Pino ISO-8601 JSON logger with secret/token redaction",
     streamingRequired: false,
     healthEndpoint: "stdout JSON",
-    notes: "Redacts Authorization headers, cookies, passwords, JWTs, and LLM API keys; correlates every request via x-correlation-id.",
+    notes:
+      "Redacts Authorization headers, cookies, passwords, JWTs, and LLM API keys; correlates every request via x-correlation-id.",
   },
 ] as const;
 
@@ -145,7 +151,10 @@ export function validateProductionUrlTopology(
     }
   }
 
-  if (!input.databaseUrl.startsWith("postgresql://") && !input.databaseUrl.startsWith("postgres://")) {
+  if (
+    !input.databaseUrl.startsWith("postgresql://") &&
+    !input.databaseUrl.startsWith("postgres://")
+  ) {
     errors.push("DATABASE_URL must be a valid PostgreSQL connection string.");
   } else if (!input.databaseUrl.includes("sslmode=require")) {
     errors.push("Production DATABASE_URL must enforce TLS via sslmode=require (Neon/Supabase).");
@@ -156,7 +165,9 @@ export function validateProductionUrlTopology(
       errors.push("Production DIRECT_URL must enforce TLS via sslmode=require.");
     }
   } else {
-    warnings.push("DIRECT_URL omitted; recommended for Prisma migrations against Neon/Supabase PgBouncer pools.");
+    warnings.push(
+      "DIRECT_URL omitted; recommended for Prisma migrations against Neon/Supabase PgBouncer pools.",
+    );
   }
 
   return {

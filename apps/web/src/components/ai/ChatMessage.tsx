@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import type { GenieToolTraceEntry } from "@twiggy/contracts";
@@ -61,7 +61,9 @@ export function ChatMessage({
         {attachmentSlot}
 
         {timestamp && (
-          <p suppressHydrationWarning className="font-mono text-[10px] text-slate-400 tabular-nums">{timestamp}</p>
+          <p suppressHydrationWarning className="font-mono text-[10px] text-slate-400 tabular-nums">
+            {timestamp}
+          </p>
         )}
       </div>
     </div>

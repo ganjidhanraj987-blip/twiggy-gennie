@@ -124,8 +124,7 @@ export function verifyServerOrderPreview(params: {
   }
 
   const cartVersionMatches =
-    !cart ||
-    (preview.cartVersion === cart.version && preview.cartHash === cart.cartHash);
+    !cart || (preview.cartVersion === cart.version && preview.cartHash === cart.cartHash);
   if (!cartVersionMatches) {
     reasons.push(
       "Cart was modified after preview generation — refresh preview to lock new cartHash.",
@@ -133,8 +132,7 @@ export function verifyServerOrderPreview(params: {
   }
 
   const requiresHighValueApproval =
-    preview.requiresHighValueConfirm ||
-    preview.pricing.total > HIGH_VALUE_ORDER_THRESHOLD_INR;
+    preview.requiresHighValueConfirm || preview.pricing.total > HIGH_VALUE_ORDER_THRESHOLD_INR;
 
   return {
     authentic: reasons.length === 0,

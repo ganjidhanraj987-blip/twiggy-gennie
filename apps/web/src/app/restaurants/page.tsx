@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -38,12 +38,60 @@ import {
 import { restaurantsApi } from "../../lib/api";
 
 const POPULAR_ORDERS_SHOWCASE = [
-  { id: "D1894", restaurantId: "R076", name: "Mutton Biryani (Special)", cuisine: "Biryani", price: 343, eta: "15 min prep", rating: "4.7" },
-  { id: "D0446", restaurantId: "R018", name: "Masala Dosa (Large)", cuisine: "South Indian", price: 341, eta: "30 min prep", rating: "4.9" },
-  { id: "D0209", restaurantId: "R009", name: "Butter Chicken (Special)", cuisine: "North Indian", price: 409, eta: "15 min prep", rating: "4.5" },
-  { id: "D2874", restaurantId: "R115", name: "Veg Hakka Noodles (Combo)", cuisine: "Chinese", price: 272, eta: "25 min prep", rating: "4.7" },
-  { id: "D1228", restaurantId: "R050", name: "Pani Puri", cuisine: "Street Food", price: 136, eta: "20 min prep", rating: "4.8" },
-  { id: "D2931", restaurantId: "R118", name: "Grilled Chicken Bowl (Regular)", cuisine: "Healthy", price: 338, eta: "15 min prep", rating: "4.9" },
+  {
+    id: "D1894",
+    restaurantId: "R076",
+    name: "Mutton Biryani (Special)",
+    cuisine: "Biryani",
+    price: 343,
+    eta: "15 min prep",
+    rating: "4.7",
+  },
+  {
+    id: "D0446",
+    restaurantId: "R018",
+    name: "Masala Dosa (Large)",
+    cuisine: "South Indian",
+    price: 341,
+    eta: "30 min prep",
+    rating: "4.9",
+  },
+  {
+    id: "D0209",
+    restaurantId: "R009",
+    name: "Butter Chicken (Special)",
+    cuisine: "North Indian",
+    price: 409,
+    eta: "15 min prep",
+    rating: "4.5",
+  },
+  {
+    id: "D2874",
+    restaurantId: "R115",
+    name: "Veg Hakka Noodles (Combo)",
+    cuisine: "Chinese",
+    price: 272,
+    eta: "25 min prep",
+    rating: "4.7",
+  },
+  {
+    id: "D1228",
+    restaurantId: "R050",
+    name: "Pani Puri",
+    cuisine: "Street Food",
+    price: 136,
+    eta: "20 min prep",
+    rating: "4.8",
+  },
+  {
+    id: "D2931",
+    restaurantId: "R118",
+    name: "Grilled Chicken Bowl (Regular)",
+    cuisine: "Healthy",
+    price: 338,
+    eta: "15 min prep",
+    rating: "4.9",
+  },
 ] as const;
 
 export default function RestaurantsListingPage() {
@@ -173,7 +221,9 @@ export default function RestaurantsListingPage() {
               <Select
                 aria-label="Filter by city"
                 value={filters.city}
-                onChange={(e) => updateFilters({ city: e.target.value as DatasetCity | "", page: 1 })}
+                onChange={(e) =>
+                  updateFilters({ city: e.target.value as DatasetCity | "", page: 1 })
+                }
                 className="w-40 py-2 text-xs font-semibold"
                 options={[
                   { value: "", label: "All Cities" },
@@ -244,7 +294,11 @@ export default function RestaurantsListingPage() {
           )}
         </section>
 
-        {error && <Alert variant="danger" title="Could not load restaurants">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Could not load restaurants">
+            {error}
+          </Alert>
+        )}
 
         {/* FoodGo Compact Horizontal Strip: Restaurants Nearby */}
         {!loading && nearbyStrip.length > 0 && (
@@ -283,7 +337,10 @@ export default function RestaurantsListingPage() {
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-600 tabular-nums">
                         <span className="inline-flex items-center gap-0.5 font-bold text-twiggy-charcoal">
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
+                          <Star
+                            className="h-3 w-3 fill-amber-400 text-amber-500"
+                            aria-hidden="true"
+                          />
                           {formatRating(r.rating)}
                         </span>
                         <span>· {r.cuisine}</span>
@@ -362,7 +419,13 @@ export default function RestaurantsListingPage() {
                 <button
                   key={dish.name}
                   type="button"
-                  onClick={() => updateFilters({ query: dish.name.replace(/\s*\((Regular|Large|Combo|Special)\)\s*$/i, ""), cuisine: dish.cuisine, page: 1 })}
+                  onClick={() =>
+                    updateFilters({
+                      query: dish.name.replace(/\s*\((Regular|Large|Combo|Special)\)\s*$/i, ""),
+                      cuisine: dish.cuisine,
+                      page: 1,
+                    })
+                  }
                   className="group overflow-hidden rounded-card border border-slate-200 bg-white text-left shadow-surface transition hover:border-twiggy-orange/50 hover:shadow-card"
                 >
                   <div className="relative h-36 w-full overflow-hidden">
@@ -378,7 +441,10 @@ export default function RestaurantsListingPage() {
                   <div className="p-3.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
                       <span className="inline-flex items-center gap-1 font-bold text-twiggy-charcoal">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
+                        <Star
+                          className="h-3 w-3 fill-amber-400 text-amber-500"
+                          aria-hidden="true"
+                        />
                         {dish.rating}
                       </span>
                       <span className="inline-flex items-center gap-1">

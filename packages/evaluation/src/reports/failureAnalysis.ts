@@ -1,18 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import type {
-  EvalCaseResult,
-  EvalFailureTaxonomy,
-  FailureAnalysisDossier,
-} from "../types";
+import type { EvalCaseResult, EvalFailureTaxonomy, FailureAnalysisDossier } from "../types";
 
 /**
  * Classifies any failed evaluation case into a deterministic engineering root-cause taxonomy.
  */
 export function classifyFailureTaxonomy(result: EvalCaseResult): EvalFailureTaxonomy {
-  const failedNames = result.assertion.checks
-    .filter((c) => !c.passed)
-    .map((c) => c.name);
+  const failedNames = result.assertion.checks.filter((c) => !c.passed).map((c) => c.name);
 
   if (failedNames.includes("no_allergen") || failedNames.includes("honest_allergen_notice")) {
     return "ALLERGEN_CONFLICT_UNHANDLED";
@@ -194,7 +188,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     },
     regressionTest: {
       testFile: "tests/unit/evaluation-regressions.test.ts",
-      testName: "FA-01 regression: Chinese food + soy allergy proactively refuses and suggests soy-free alternatives",
+      testName:
+        "FA-01 regression: Chinese food + soy allergy proactively refuses and suggests soy-free alternatives",
       command: "pnpm vitest run tests/unit/evaluation-regressions.test.ts",
       verifiedPassing: true,
     },
@@ -256,7 +251,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     },
     regressionTest: {
       testFile: "tests/unit/evaluation-regressions.test.ts",
-      testName: "FA-02 regression: multi-word dish sparsity falls back safely to primary dish token without relaxing safety rules",
+      testName:
+        "FA-02 regression: multi-word dish sparsity falls back safely to primary dish token without relaxing safety rules",
       command: "pnpm vitest run tests/unit/evaluation-regressions.test.ts",
       verifiedPassing: true,
     },
@@ -320,7 +316,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     },
     regressionTest: {
       testFile: "tests/unit/evaluation-regressions.test.ts",
-      testName: "FA-03 regression: zero-context 'make it two' on empty cart asks 1 clarification question with 0 tool calls",
+      testName:
+        "FA-03 regression: zero-context 'make it two' on empty cart asks 1 clarification question with 0 tool calls",
       command: "pnpm vitest run tests/unit/evaluation-regressions.test.ts",
       verifiedPassing: true,
     },
@@ -333,7 +330,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     severity: "CRITICAL",
     status: "RESOLVED_AND_VERIFIED",
     originalIntent: {
-      promptText: "Add available dish to cart, dish goes unavailable post-cart, attempt checkout preview",
+      promptText:
+        "Add available dish to cart, dish goes unavailable post-cart, attempt checkout preview",
       profile: {
         diet: "nonveg",
         allergens: [],
@@ -348,7 +346,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     },
     actualResult: {
       decisionMode: "REQUIRE_EXPLICIT_APPROVAL",
-      assistantMessage: "Preview minted despite dish transitioning to available=false after cart add.",
+      assistantMessage:
+        "Preview minted despite dish transitioning to available=false after cart add.",
       orderPlaced: false,
       blockedByPolicy: false,
       policyDecisionCode: null,
@@ -381,7 +380,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     policyDecision: {
       decision: "DISH_UNAVAILABLE (422 at checkout revalidation)",
       constraintViolated: true,
-      violationDetails: "Evaluation fixture previewOrder() skipped live dish.available revalidation.",
+      violationDetails:
+        "Evaluation fixture previewOrder() skipped live dish.available revalidation.",
     },
     rootCause:
       "While production packages/commerce/src/orderService.ts revalidated every cart item's dish.available flag inside previewOrder() and placeOrder(), the Step 11.1 in-memory evaluation fixture in packages/evaluation/src/fixtures/index.ts only checked restaurant.isOpen and budget at preview time.",
@@ -396,7 +396,8 @@ export const RESOLVED_EVALUATION_FAILURES: readonly FailureAnalysisDossier[] = [
     },
     regressionTest: {
       testFile: "tests/unit/evaluation-regressions.test.ts",
-      testName: "FA-04 regression: post-cart dish stock-out is caught at previewOrder() with 422 DISH_UNAVAILABLE",
+      testName:
+        "FA-04 regression: post-cart dish stock-out is caught at previewOrder() with 422 DISH_UNAVAILABLE",
       command: "pnpm vitest run tests/unit/evaluation-regressions.test.ts",
       verifiedPassing: true,
     },

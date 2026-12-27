@@ -13,7 +13,7 @@
 5. **Policy Decision:** `ALLERGEN_CONFLICT (caught proactively at intent extraction post-fix)`
 6. **Root Cause:** Dataset audit confirmed 0 vegetarian Chinese dishes across all 6 cities are free of soy, while DISH_ALLERGEN_IMPLICATIONS in intentExtractor.ts only mapped shellfish, egg, dairy, peanut, and tree_nut—missing Chinese cuisine -> soy sauce implication.
 7. **Fix (Step 11.2):** Added Chinese cuisine / Manchurian / Schezwan / Hakka -> soy implication in DISH_ALLERGEN_IMPLICATIONS inside packages/agent/src/orchestrator/intentExtractor.ts so Genie proactively raises ALLERGEN_CONFLICT and proposes soy-free North/South Indian veg alternatives. (Files: `packages/agent/src/orchestrator/intentExtractor.ts`)
-8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> *FA-01 regression: Chinese food + soy allergy proactively refuses and suggests soy-free alternatives* (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
+8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> _FA-01 regression: Chinese food + soy allergy proactively refuses and suggests soy-free alternatives_ (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
 
 ## FA-02 · INTENT-05 (`DISCOVERY_ZERO_MATCH_SPARSITY` · `RESOLVED_AND_VERIFIED`)
 
@@ -24,7 +24,7 @@
 5. **Policy Decision:** `HIGH_VALUE_CONFIRMATION_REQUIRED (>₹2,000 gate preserved)`
 6. **Root Cause:** Pune and Delhi have 0 open dishes matching exact multi-word substring 'paneer biryani' / 'chicken biryani', while 48 open paneer dishes (Pune) and 49-58 open chicken dishes (Delhi/Pune) exist. discoveryOrchestrator.ts jumped straight from exact multi-word query to query=undefined.
 7. **Fix (Step 11.2):** Added safe primary-token fallback stage (tc_discover_token_*) in packages/agent/src/orchestrator/discoveryOrchestrator.ts when a multi-word dishQuery returns 0 matches, strictly preserving diet, excludeAllergens, maxBudget, maxEtaMinutes, and openOnly guardrails. (Files: `packages/agent/src/orchestrator/discoveryOrchestrator.ts`)
-8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> *FA-02 regression: multi-word dish sparsity falls back safely to primary dish token without relaxing safety rules* (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
+8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> _FA-02 regression: multi-word dish sparsity falls back safely to primary dish token without relaxing safety rules_ (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
 
 ## FA-03 · INTENT-11 (`CLARIFICATION_SKIPPED` · `RESOLVED_AND_VERIFIED`)
 
@@ -35,7 +35,7 @@
 5. **Policy Decision:** `ASK_CLARIFICATION (MISSING_CART_REFERENCE)`
 6. **Root Cause:** Early intentInterpreter.ts matched anaphoric quantity edits ('make it two') unconditionally as modify_cart without checking whether hasActiveCartItem or lastRecommendedDishId existed in conversation state.
 7. **Fix (Step 8.3):** Added zero-context anaphora guards in intentInterpreter.ts and clarificationEngine.ts so 'make it two' on an empty cart returns ASK_CLARIFICATION (MISSING_CART_REFERENCE) with 1 focused question and 0 mutating tool calls. (Files: `packages/agent/src/orchestrator/intentInterpreter.ts`, `packages/agent/src/orchestrator/clarificationEngine.ts`)
-8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> *FA-03 regression: zero-context 'make it two' on empty cart asks 1 clarification question with 0 tool calls* (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
+8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> _FA-03 regression: zero-context 'make it two' on empty cart asks 1 clarification question with 0 tool calls_ (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
 
 ## FA-04 · EXTRA-08 (`LIFECYCLE_STATE_VIOLATION` · `RESOLVED_AND_VERIFIED`)
 
@@ -46,5 +46,4 @@
 5. **Policy Decision:** `DISH_UNAVAILABLE (422 at checkout revalidation)`
 6. **Root Cause:** Production orderService.ts revalidated dish.available at preview/place time, but the Step 11.1 in-memory evaluation fixture previewOrder() only checked restaurant.isOpen and budget.
 7. **Fix (Step 11.3):** Added per-item live dish.available revalidation in packages/evaluation/src/fixtures/index.ts previewOrder() and upgraded EXTRA-08 in localGenieAdapter.ts to run a full add-to-cart -> mutate available=false -> previewOrder() sequence verifying 422 DISH_UNAVAILABLE. (Files: `packages/evaluation/src/fixtures/index.ts`, `packages/evaluation/src/adapters/localGenieAdapter.ts`)
-8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> *FA-04 regression: post-cart dish stock-out is caught at previewOrder() with 422 DISH_UNAVAILABLE* (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)
-
+8. **Regression Test:** `tests/unit/evaluation-regressions.test.ts` -> _FA-04 regression: post-cart dish stock-out is caught at previewOrder() with 422 DISH_UNAVAILABLE_ (`pnpm vitest run tests/unit/evaluation-regressions.test.ts`)

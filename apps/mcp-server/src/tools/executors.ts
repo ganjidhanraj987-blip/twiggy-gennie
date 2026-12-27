@@ -99,7 +99,10 @@ export async function executeGetMenuTool(
 export async function executeAddToCartTool(
   rawArgs: unknown,
   ctx: McpExecutionContext,
-  deps: Pick<McpCommerceDependencies, "addCartItem" | "removeCartItemByDishId"> = DEFAULT_MCP_COMMERCE_DEPS,
+  deps: Pick<
+    McpCommerceDependencies,
+    "addCartItem" | "removeCartItemByDishId"
+  > = DEFAULT_MCP_COMMERCE_DEPS,
 ) {
   const startedAt = Date.now();
   try {
@@ -127,7 +130,10 @@ export async function executeAddToCartTool(
 export async function executeViewCartTool(
   rawArgs: unknown,
   ctx: McpExecutionContext,
-  deps: Pick<McpCommerceDependencies, "viewCart" | "validateCartForCheckout"> = DEFAULT_MCP_COMMERCE_DEPS,
+  deps: Pick<
+    McpCommerceDependencies,
+    "viewCart" | "validateCartForCheckout"
+  > = DEFAULT_MCP_COMMERCE_DEPS,
 ) {
   const startedAt = Date.now();
   try {

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
@@ -29,16 +29,8 @@ export function GenieDrawer({ open, onClose, side, title, children }: GenieDrawe
   if (!open) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      className="fixed inset-0 z-50 flex"
-    >
-      <div
-        className="fixed inset-0 bg-twiggy-charcoal/45 backdrop-blur-sm"
-        onClick={onClose}
-      />
+    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex">
+      <div className="fixed inset-0 bg-twiggy-charcoal/45 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
           "relative z-10 flex h-full w-80 max-w-[90vw] flex-col bg-white shadow-popover",

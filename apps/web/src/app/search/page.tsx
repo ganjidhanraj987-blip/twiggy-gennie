@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { Search, Sparkles } from "lucide-react";
@@ -40,7 +40,8 @@ export default function NaturalLanguageSearchPage() {
         query: ext?.extracted.dish_query ?? (ext ? undefined : query.trim()),
         city: ext?.extracted.city,
         diet: ext?.extracted.diet ?? undefined,
-        maxBudget: ext?.constraints.maxDishSubtotalForBudgetInr ?? ext?.extracted.max_budget ?? undefined,
+        maxBudget:
+          ext?.constraints.maxDishSubtotalForBudgetInr ?? ext?.extracted.max_budget ?? undefined,
         maxEtaMinutes: ext?.extracted.max_eta_minutes ?? undefined,
         openOnly: true,
         limit: 12,
@@ -58,7 +59,10 @@ export default function NaturalLanguageSearchPage() {
       <div className="space-y-6">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Natural-Language Search" }]} />
 
-        <form onSubmit={runSearch} className="rounded-twiggy-xl border border-slate-200 bg-white p-6 shadow-card">
+        <form
+          onSubmit={runSearch}
+          className="rounded-twiggy-xl border border-slate-200 bg-white p-6 shadow-card"
+        >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-twiggy-mint px-3 py-1 text-xs font-semibold text-twiggy-forest">
             <Sparkles className="h-3.5 w-3.5 text-twiggy-fresh" />
             AI-Assisted Discovery
@@ -90,7 +94,11 @@ export default function NaturalLanguageSearchPage() {
           />
         )}
 
-        {error && <Alert variant="danger" title="Search error">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Search error">
+            {error}
+          </Alert>
+        )}
 
         {results.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

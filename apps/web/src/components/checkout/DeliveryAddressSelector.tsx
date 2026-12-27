@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -52,8 +52,7 @@ export function DeliveryAddressSelector({
           {addresses.map((addr) => {
             const selected = addr.id === selectedAddressId;
             const cityMismatch =
-              Boolean(restaurantCity) &&
-              addr.city.toLowerCase() !== restaurantCity!.toLowerCase();
+              Boolean(restaurantCity) && addr.city.toLowerCase() !== restaurantCity!.toLowerCase();
 
             return (
               <button

@@ -27,11 +27,7 @@ async function handleUpdateAddress(
   request: FastifyRequest<{ Params: AddressParams }>,
   reply: FastifyReply,
 ) {
-  const result = await updateUserAddress(
-    request.authUser!.userId,
-    request.params.id,
-    request.body,
-  );
+  const result = await updateUserAddress(request.authUser!.userId, request.params.id, request.body);
   return reply.status(200).send(result);
 }
 
@@ -55,8 +51,20 @@ export async function registerAddressRoutes(app: FastifyInstance): Promise<void>
   for (const prefix of ["/api/addresses", `${API_V1_PREFIX}/addresses`]) {
     app.get(prefix, { preHandler: [requireAuth] }, handleListAddresses);
     app.post(prefix, { preHandler: [requireAuth] }, handleCreateAddress);
-    app.patch<{ Params: AddressParams }>(`${prefix}/:id`, { preHandler: [requireAuth] }, handleUpdateAddress);
-    app.post<{ Params: AddressParams }>(`${prefix}/:id/default`, { preHandler: [requireAuth] }, handleSetDefaultAddress);
-    app.delete<{ Params: AddressParams }>(`${prefix}/:id`, { preHandler: [requireAuth] }, handleDeleteAddress);
+    app.patch<{ Params: AddressParams }>(
+      `${prefix}/:id`,
+      { preHandler: [requireAuth] },
+      handleUpdateAddress,
+    );
+    app.post<{ Params: AddressParams }>(
+      `${prefix}/:id/default`,
+      { preHandler: [requireAuth] },
+      handleSetDefaultAddress,
+    );
+    app.delete<{ Params: AddressParams }>(
+      `${prefix}/:id`,
+      { preHandler: [requireAuth] },
+      handleDeleteAddress,
+    );
   }
 }

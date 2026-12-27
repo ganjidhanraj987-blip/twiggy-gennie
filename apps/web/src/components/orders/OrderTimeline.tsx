@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
 import React from "react";
 import { CheckCircle2, ChefHat, Clock, PackageCheck, Truck, XCircle } from "lucide-react";
 import type { OrderStatus, OrderStatusEventView } from "@twiggy/contracts";
 
-const STAGES: Array<{ status: OrderStatus; title: string; icon: React.ComponentType<{ className?: string }> }> = [
+const STAGES: Array<{
+  status: OrderStatus;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
   { status: "PLACED", title: "Order Placed", icon: Clock },
   { status: "ACCEPTED", title: "Restaurant Accepted", icon: CheckCircle2 },
   { status: "PREPARING", title: "Preparing Food", icon: ChefHat },
@@ -47,12 +51,17 @@ export function OrderTimeline({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className={`text-sm font-semibold ${done ? "text-zinc-900" : "text-zinc-400"}`}>
+                  <p
+                    className={`text-sm font-semibold ${done ? "text-zinc-900" : "text-zinc-400"}`}
+                  >
                     {stage.title}
                   </p>
                   {ev && (
                     <time className="text-xs text-zinc-500 tabular-nums">
-                      {new Date(ev.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      {new Date(ev.timestamp).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
                     </time>
                   )}
                 </div>

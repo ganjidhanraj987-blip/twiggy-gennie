@@ -51,12 +51,14 @@ const SENSITIVE_PATTERNS: ReadonlyArray<{
   {
     re: /\b(allerg(?:y|ic)|anaphylaxis|intoleran(?:t|ce)|epipen|hives|rash|peanuts?|shellfish|gluten\s+allergy|lactose\s+intoleran(?:t|ce)|dairy\s+allergy|nut\s+allergy|soy\s+allergy|egg\s+allergy)\b/i,
     category: "allergen_inference",
-    label: "allergen/intolerance (must be explicitly saved in Profile Safety Settings, never inferred into casual preference memory)",
+    label:
+      "allergen/intolerance (must be explicitly saved in Profile Safety Settings, never inferred into casual preference memory)",
   },
   {
     re: /\b(jain|halal|kosher|vegan|vegetarian|eggetarian|fasting|vrat|upvas|navratri|ramadan)\b/i,
     category: "diet_inference",
-    label: "dietary/religious restriction (must be explicitly updated in Profile Dietary Settings, never silently inferred from chat)",
+    label:
+      "dietary/religious restriction (must be explicitly updated in Profile Dietary Settings, never silently inferred from chat)",
   },
 ];
 
@@ -209,7 +211,9 @@ export function proposePreferencesFromConversation(
     }
 
     // Preferred spice levels
-    const spiceMatch = lower.match(/\b(extra\s+spicy|very\s+spicy|medium\s+spicy|less\s+spicy|mild|spicy)\b/i);
+    const spiceMatch = lower.match(
+      /\b(extra\s+spicy|very\s+spicy|medium\s+spicy|less\s+spicy|mild|spicy)\b/i,
+    );
     if (spiceMatch?.[1]) {
       const guard = validatePreferenceMemoryWrite({
         category: "spice_level",
@@ -233,9 +237,7 @@ export function proposePreferencesFromConversation(
     );
     if (restMatch?.[1]) {
       const candidate = restMatch[1].trim();
-      const isCuisineWord = KNOWN_CUISINES.some(
-        (c) => c.toLowerCase() === candidate.toLowerCase(),
-      );
+      const isCuisineWord = KNOWN_CUISINES.some((c) => c.toLowerCase() === candidate.toLowerCase());
       if (!isCuisineWord) {
         const guard = validatePreferenceMemoryWrite({
           category: "restaurant",

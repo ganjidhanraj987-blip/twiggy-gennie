@@ -8,7 +8,10 @@ import {
   type OrderTrackingSsePayload,
   type OrderView,
 } from "@twiggy/contracts";
-import { computeOrderLifecycleProjection, resolveOrderSimulatorConfig } from "./orderLifecycleSimulator";
+import {
+  computeOrderLifecycleProjection,
+  resolveOrderSimulatorConfig,
+} from "./orderLifecycleSimulator";
 
 export type OrderEventListener = (payload: OrderTrackingSsePayload) => void;
 

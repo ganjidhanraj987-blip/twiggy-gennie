@@ -75,9 +75,7 @@ describe("Phase 11 · Step 11.4 — Permanent Failure-Analysis Regression Suite 
 
     // Primary-token fallback ("paneer") must match Pune veg paneer dishes while preserving diet=veg & openOnly=true
     expect(discovery.restaurants.length).toBeGreaterThan(0);
-    expect(
-      discovery.restaurants.every((r) => r.city === "Pune" && r.isOpen),
-    ).toBe(true);
+    expect(discovery.restaurants.every((r) => r.city === "Pune" && r.isOpen)).toBe(true);
     expect(
       discovery.restaurants.every((r) => r.topMatchingDishes.every((d) => d.vegType === "veg")),
     ).toBe(true);

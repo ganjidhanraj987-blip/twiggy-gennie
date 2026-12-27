@@ -42,10 +42,12 @@ describe("Step 6.6 — Secure Confirmation System (Backend-Owned Authorization)"
     expect(computeRemainingConfirmationSeconds(activeRecord.expiresAt, now)).toBe(300);
 
     expect(deriveConfirmationStatus({ ...activeRecord, consumedAt: now }, now)).toBe("CONSUMED");
-    expect(deriveConfirmationStatus({ ...activeRecord, invalidatedAt: now }, now)).toBe("INVALIDATED");
-    expect(
-      deriveConfirmationStatus(activeRecord, new Date("2026-12-24T12:05:00Z")),
-    ).toBe("EXPIRED");
+    expect(deriveConfirmationStatus({ ...activeRecord, invalidatedAt: now }, now)).toBe(
+      "INVALIDATED",
+    );
+    expect(deriveConfirmationStatus(activeRecord, new Date("2026-12-24T12:05:00Z"))).toBe(
+      "EXPIRED",
+    );
     expect(
       computeRemainingConfirmationSeconds(activeRecord.expiresAt, new Date("2026-12-24T12:06:00Z")),
     ).toBe(0);

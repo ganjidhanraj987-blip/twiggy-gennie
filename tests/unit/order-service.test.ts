@@ -104,10 +104,20 @@ describe("Step 5.5 — Order Service State Machine & Confirmation Security", () 
 
   it("derives deterministic simulated statuses monotonically from placedAt", () => {
     const placedAt = new Date("2026-12-24T12:00:00Z");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:10Z"), 1)).toBe("PLACED");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:20Z"), 1)).toBe("ACCEPTED");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:45Z"), 1)).toBe("PREPARING");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:01:20Z"), 1)).toBe("OUT_FOR_DELIVERY");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:02:00Z"), 1)).toBe("DELIVERED");
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:10Z"), 1),
+    ).toBe("PLACED");
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:20Z"), 1),
+    ).toBe("ACCEPTED");
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:00:45Z"), 1),
+    ).toBe("PREPARING");
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:01:20Z"), 1),
+    ).toBe("OUT_FOR_DELIVERY");
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-24T12:02:00Z"), 1),
+    ).toBe("DELIVERED");
   });
 });

@@ -25,18 +25,36 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
   let mcpUrl: string;
 
   // Stateful per-user in-memory commerce backing store for live HTTP round-trip verification
-  const carts = new Map<string, { version: number; items: Array<{ dishId: string; dishName: string; price: number; quantity: number }> }>();
-  const confirmations = new Map<string, { id: string; userId: string; total: number; requiresHighValueConfirm: boolean; consumed: boolean }>();
-  const orders = new Map<string, {
-    id: string;
-    userId: string;
-    confirmationId: string;
-    status: "PLACED" | "ACCEPTED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED";
-    total: number;
-    placedAt: string;
-    cancelledAt: string | null;
-    cancelReason: string | null;
-  }>();
+  const carts = new Map<
+    string,
+    {
+      version: number;
+      items: Array<{ dishId: string; dishName: string; price: number; quantity: number }>;
+    }
+  >();
+  const confirmations = new Map<
+    string,
+    {
+      id: string;
+      userId: string;
+      total: number;
+      requiresHighValueConfirm: boolean;
+      consumed: boolean;
+    }
+  >();
+  const orders = new Map<
+    string,
+    {
+      id: string;
+      userId: string;
+      confirmationId: string;
+      status: "PLACED" | "ACCEPTED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED";
+      total: number;
+      placedAt: string;
+      cancelledAt: string | null;
+      cancelReason: string | null;
+    }
+  >();
 
   function signToken(payload: {
     sub: string;
@@ -72,7 +90,11 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
       userId,
       restaurantId: state.items.length > 0 ? "R001" : "EMPTY",
       cartVersion: state.version,
-      items: state.items.map((i) => ({ dishId: i.dishId, quantity: i.quantity, unitPrice: i.price })),
+      items: state.items.map((i) => ({
+        dishId: i.dishId,
+        quantity: i.quantity,
+        unitPrice: i.price,
+      })),
       total,
     });
     return {
@@ -80,17 +102,18 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
       userId,
       version: state.version,
       cartHash,
-      restaurant: state.items.length > 0
-        ? {
-            id: "R001",
-            name: "Spice House",
-            city: "Hyderabad",
-            cuisine: "South Indian",
-            isOpen: true,
-            estimatedMinutes: 24,
-            distanceKm: 3.1,
-          }
-        : null,
+      restaurant:
+        state.items.length > 0
+          ? {
+              id: "R001",
+              name: "Spice House",
+              city: "Hyderabad",
+              cuisine: "South Indian",
+              isOpen: true,
+              estimatedMinutes: 24,
+              distanceKm: 3.1,
+            }
+          : null,
       items: state.items.map((i, idx) => ({
         id: `ci_${idx + 1}`,
         dishId: i.dishId,
@@ -125,40 +148,48 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
   }
 
   const statefulDeps: McpCommerceDependencies = {
-    discoverRestaurants: async () => ({
-      restaurants: [
-        {
-          id: "R001",
-          name: "Spice House",
-          city: "Hyderabad",
-          cuisine: "South Indian",
-          rating: 4.6,
-          priceBand: 2,
-          isOpen: true,
-          openHours: "08:00-23:00",
-          estimatedMinutes: 24,
-          distanceKm: 3.1,
-          description: "South Indian favourites in Hyderabad, cooked fresh.",
-          hasUntrustedInjectionFlag: false,
-          minEligiblePrice: 180,
-          matchingDishes: [
-            {
-              id: "D0001",
-              name: "Mysore Masala Dosa",
-              price: 180,
-              vegType: "veg",
-              jainFriendly: true,
-              spiceLevel: 3,
-              allergens: [],
-              allergenNotice: "No listed allergens in dataset",
-              prepMinutes: 10,
-              rating: 4.5,
-            },
-          ],
+    discoverRestaurants: async () =>
+      ({
+        restaurants: [
+          {
+            id: "R001",
+            name: "Spice House",
+            city: "Hyderabad",
+            cuisine: "South Indian",
+            rating: 4.6,
+            priceBand: 2,
+            isOpen: true,
+            openHours: "08:00-23:00",
+            estimatedMinutes: 24,
+            distanceKm: 3.1,
+            description: "South Indian favourites in Hyderabad, cooked fresh.",
+            hasUntrustedInjectionFlag: false,
+            minEligiblePrice: 180,
+            matchingDishes: [
+              {
+                id: "D0001",
+                name: "Mysore Masala Dosa",
+                price: 180,
+                vegType: "veg",
+                jainFriendly: true,
+                spiceLevel: 3,
+                allergens: [],
+                allergenNotice: "No listed allergens in dataset",
+                prepMinutes: 10,
+                rating: 4.5,
+              },
+            ],
+          },
+        ],
+        pagination: {
+          page: 1,
+          limit: 10,
+          total: 1,
+          totalPages: 1,
+          hasNextPage: false,
+          hasPrevPage: false,
         },
-      ],
-      pagination: { page: 1, limit: 10, total: 1, totalPages: 1, hasNextPage: false, hasPrevPage: false },
-    }) as never,
+      }) as never,
 
     getRestaurantMenu: async (restaurantId) => {
       if (restaurantId !== "R001") {
@@ -204,16 +235,27 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
     addCartItem: async (userId, rawInput) => {
       const input = rawInput as { dishId: string; quantity: number; mode?: string };
       if (input.dishId === "D_NONVEG_TRAP") {
-        throw new AppError(ERROR_CODES.DIET_VIOLATION, "Non-veg dish violates vegetarian profile.", 422);
+        throw new AppError(
+          ERROR_CODES.DIET_VIOLATION,
+          "Non-veg dish violates vegetarian profile.",
+          422,
+        );
       }
       const cur = carts.get(userId) ?? { version: 1, items: [] };
       const existing = cur.items.find((i) => i.dishId === input.dishId);
       const unitPrice = input.dishId === "D_BULK_PLATTER" ? 2200 : 180;
-      const dishName = input.dishId === "D_BULK_PLATTER" ? "Office Feast Platter" : "Mysore Masala Dosa";
+      const dishName =
+        input.dishId === "D_BULK_PLATTER" ? "Office Feast Platter" : "Mysore Masala Dosa";
       if (existing) {
-        existing.quantity = input.mode === "set" ? input.quantity : existing.quantity + input.quantity;
+        existing.quantity =
+          input.mode === "set" ? input.quantity : existing.quantity + input.quantity;
       } else {
-        cur.items.push({ dishId: input.dishId, dishName, price: unitPrice, quantity: input.quantity });
+        cur.items.push({
+          dishId: input.dishId,
+          dishName,
+          price: unitPrice,
+          quantity: input.quantity,
+        });
       }
       cur.version += 1;
       carts.set(userId, cur);
@@ -263,13 +305,21 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
       const input = rawInput as { confirmationId: string; highValueConfirmed?: boolean };
       const conf = confirmations.get(input.confirmationId);
       if (!conf) {
-        throw new AppError(ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED, "Invalid confirmationId", 404);
+        throw new AppError(
+          ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED,
+          "Invalid confirmationId",
+          404,
+        );
       }
       if (conf.userId !== userId) {
         throw new AppError(ERROR_CODES.FORBIDDEN, "Confirmation belongs to another user.", 403);
       }
       if (conf.consumed) {
-        throw new AppError(ERROR_CODES.CONFIRMATION_ALREADY_USED, "Confirmation already used.", 409);
+        throw new AppError(
+          ERROR_CODES.CONFIRMATION_ALREADY_USED,
+          "Confirmation already used.",
+          409,
+        );
       }
       if (conf.requiresHighValueConfirm && !input.highValueConfirmed) {
         throw new AppError(
@@ -310,7 +360,13 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
         cancelReason: null,
         items: [],
         statusEvents: [
-          { id: "ev_1", status: "PLACED", timestamp: placedAt, source: "checkout", note: "Order placed." },
+          {
+            id: "ev_1",
+            status: "PLACED",
+            timestamp: placedAt,
+            source: "checkout",
+            note: "Order placed.",
+          },
         ],
       } as never;
     },
@@ -319,7 +375,11 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
       const ord = orders.get(orderId);
       if (!ord) throw new AppError(ERROR_CODES.NOT_FOUND, "Order not found", 404);
       if (ord.userId !== userId) {
-        throw new AppError(ERROR_CODES.FORBIDDEN, "You do not have permission to track this order", 403);
+        throw new AppError(
+          ERROR_CODES.FORBIDDEN,
+          "You do not have permission to track this order",
+          403,
+        );
       }
       return {
         id: ord.id,
@@ -339,7 +399,13 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
         cancelReason: ord.cancelReason,
         items: [],
         statusEvents: [
-          { id: "ev_1", status: "PLACED", timestamp: ord.placedAt, source: "checkout", note: "Order placed." },
+          {
+            id: "ev_1",
+            status: "PLACED",
+            timestamp: ord.placedAt,
+            source: "checkout",
+            note: "Order placed.",
+          },
         ],
       } as never;
     },
@@ -371,8 +437,20 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
         cancelReason: ord.cancelReason,
         items: [],
         statusEvents: [
-          { id: "ev_1", status: "PLACED", timestamp: ord.placedAt, source: "checkout", note: "Order placed." },
-          { id: "ev_2", status: "CANCELLED", timestamp: ord.cancelledAt, source: "user", note: ord.cancelReason },
+          {
+            id: "ev_1",
+            status: "PLACED",
+            timestamp: ord.placedAt,
+            source: "checkout",
+            note: "Order placed.",
+          },
+          {
+            id: "ev_2",
+            status: "CANCELLED",
+            timestamp: ord.cancelledAt,
+            source: "user",
+            note: ord.cancelReason,
+          },
         ],
       } as never;
     },
@@ -403,13 +481,19 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
 
     const infoRes = await fetch(`${baseUrl}/mcp/info`);
     expect(infoRes.status).toBe(200);
-    const info = (await infoRes.json()) as { toolCount: number; auth: { acceptsBrowserSessionCookies: boolean } };
+    const info = (await infoRes.json()) as {
+      toolCount: number;
+      auth: { acceptsBrowserSessionCookies: boolean };
+    };
     expect(info.toolCount).toBe(8);
     expect(info.auth.acceptsBrowserSessionCookies).toBe(false);
 
     const contractsRes = await fetch(`${baseUrl}/mcp/contracts`);
     expect(contractsRes.status).toBe(200);
-    const contractsDoc = (await contractsRes.json()) as { toolCount: number; tools: Array<{ toolName: string }> };
+    const contractsDoc = (await contractsRes.json()) as {
+      toolCount: number;
+      tools: Array<{ toolName: string }>;
+    };
     expect(contractsDoc.toolCount).toBe(8);
     expect(contractsDoc.tools.map((t) => t.toolName)).toEqual([...MCP_TOOL_CATALOG_NAMES]);
 
@@ -501,19 +585,34 @@ describe("Phase 07 · Step 7.4 — Automated Remote MCP Integration Tests (Live 
       tokenType: "eval",
     });
 
-    const clientA = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenA, clientName: "client-a" });
-    const clientB = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenB, clientName: "client-b" });
+    const clientA = new TwiggyMcpTestClient({
+      mcpUrl,
+      bearerToken: tokenA,
+      clientName: "client-a",
+    });
+    const clientB = new TwiggyMcpTestClient({
+      mcpUrl,
+      bearerToken: tokenB,
+      clientName: "client-b",
+    });
 
     await Promise.all([clientA.connect(), clientB.connect()]);
     try {
       // 1. Policy violation over live MCP -> structured DIET_VIOLATION error
-      const trapRes = await clientA.callTool("add_to_cart", { dishId: "D_NONVEG_TRAP", quantity: 1 });
+      const trapRes = await clientA.callTool("add_to_cart", {
+        dishId: "D_NONVEG_TRAP",
+        quantity: 1,
+      });
       expect(trapRes.isError).toBe(true);
       expect(!trapRes.envelope.ok && trapRes.envelope.error.code).toBe("DIET_VIOLATION");
 
       // 2. Multi-turn add then remove via quantity=0
       await clientA.callTool("add_to_cart", { dishId: "D0001", quantity: 1 });
-      const remRes = await clientA.callTool("add_to_cart", { dishId: "D0001", quantity: 0, mode: "set" });
+      const remRes = await clientA.callTool("add_to_cart", {
+        dishId: "D0001",
+        quantity: 0,
+        mode: "set",
+      });
       expect(remRes.envelope.ok && remRes.envelope.data.action).toBe("removed");
 
       // 3. High-value >₹2,000 order blocked until highValueConfirmed=true

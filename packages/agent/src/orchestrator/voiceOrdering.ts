@@ -123,10 +123,7 @@ export async function runVoiceOrderTurn(
   });
 
   const approvalPacket = (orchestration.approvalPacket ?? null) as OrderApprovalPacket | null;
-  const speechReplyText = formatSpeechFriendlyReply(
-    orchestration.assistantMessage,
-    approvalPacket,
-  );
+  const speechReplyText = formatSpeechFriendlyReply(orchestration.assistantMessage, approvalPacket);
 
   return {
     channel: "voice",

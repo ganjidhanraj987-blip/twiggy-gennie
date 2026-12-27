@@ -95,7 +95,10 @@ export const ServerEnvSchema = z
           message: `${env.APP_ENV} DATABASE_URL cannot target localhost.`,
         });
       }
-      if (!env.PUBLIC_API_URL.startsWith("https://") || !env.PUBLIC_MCP_URL.startsWith("https://")) {
+      if (
+        !env.PUBLIC_API_URL.startsWith("https://") ||
+        !env.PUBLIC_MCP_URL.startsWith("https://")
+      ) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["PUBLIC_MCP_URL"],
@@ -112,7 +115,12 @@ export const ServerEnvSchema = z
           message: "Production DATABASE_URL must be isolated from dev/test/staging databases.",
         });
       }
-      if (!env.GOOGLE_GENERATIVE_AI_API_KEY && !env.OPENAI_API_KEY && !env.GROQ_API_KEY && !env.OPENROUTER_API_KEY) {
+      if (
+        !env.GOOGLE_GENERATIVE_AI_API_KEY &&
+        !env.OPENAI_API_KEY &&
+        !env.GROQ_API_KEY &&
+        !env.OPENROUTER_API_KEY
+      ) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["GOOGLE_GENERATIVE_AI_API_KEY"],

@@ -273,7 +273,11 @@ export async function placeOrder(
       });
       const liveTxProfile = await tx.userProfile.findUnique({ where: { userId } });
       if (!liveTxCart || !liveTxCart.restaurant || liveTxCart.items.length === 0) {
-        throw new AppError(ERROR_CODES.EMPTY_CART, "Cannot place an order with an empty cart.", 422);
+        throw new AppError(
+          ERROR_CODES.EMPTY_CART,
+          "Cannot place an order with an empty cart.",
+          422,
+        );
       }
       // Step 6.6 — Recompute pricing & SHA-256 cartHash from LIVE transactional DB rows
       // so any concurrent cart mutation or menu price change immediately fails closed.
@@ -530,7 +534,11 @@ export async function getOrderById(userId: string, orderId: string): Promise<Ord
     throw new AppError(ERROR_CODES.NOT_FOUND, `Order "${orderId}" was not found`, 404);
   }
   if (existing.userId !== userId) {
-    throw new AppError(ERROR_CODES.FORBIDDEN, "You do not have permission to track this order", 403);
+    throw new AppError(
+      ERROR_CODES.FORBIDDEN,
+      "You do not have permission to track this order",
+      403,
+    );
   }
 
   const { order } = await syncOrderLifecycleInDb(orderId);
@@ -549,7 +557,11 @@ export async function getOrderLifecycle(
     throw new AppError(ERROR_CODES.NOT_FOUND, `Order "${orderId}" was not found`, 404);
   }
   if (existing.userId !== userId) {
-    throw new AppError(ERROR_CODES.FORBIDDEN, "You do not have permission to track this order", 403);
+    throw new AppError(
+      ERROR_CODES.FORBIDDEN,
+      "You do not have permission to track this order",
+      403,
+    );
   }
 
   const now = new Date();
@@ -590,7 +602,11 @@ export async function simulateAdvanceOrder(
       throw new AppError(ERROR_CODES.NOT_FOUND, `Order "${orderId}" was not found`, 404);
     }
     if (order.userId !== userId) {
-      throw new AppError(ERROR_CODES.FORBIDDEN, "You do not have permission to advance this order", 403);
+      throw new AppError(
+        ERROR_CODES.FORBIDDEN,
+        "You do not have permission to advance this order",
+        403,
+      );
     }
 
     const nextStage = resolveNextSimulatedStep(order.status, input.targetStatus);

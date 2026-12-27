@@ -7,7 +7,11 @@ import {
   MCP_TOOL_DEFINITION_MAP,
   type McpCommerceDependencies,
 } from "@twiggy/mcp-server";
-import { ERROR_CODES, McpToolErrorEnvelopeSchema, McpToolSuccessEnvelopeSchema } from "@twiggy/contracts";
+import {
+  ERROR_CODES,
+  McpToolErrorEnvelopeSchema,
+  McpToolSuccessEnvelopeSchema,
+} from "@twiggy/contracts";
 import { AppError } from "@twiggy/shared";
 
 describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
@@ -103,10 +107,14 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
       }),
       getRestaurantMenu: vi.fn().mockResolvedValue({
         restaurant: { id: "R001", name: "Spice House" },
-        categories: [{ name: "Dosas, Idli & Tiffins", dishes: [{ id: "D0001", name: "Mysore Masala Dosa" }] }],
+        categories: [
+          { name: "Dosas, Idli & Tiffins", dishes: [{ id: "D0001", name: "Mysore Masala Dosa" }] },
+        ],
       }),
       addCartItem: vi.fn().mockResolvedValue(sampleCart),
-      removeCartItemByDishId: vi.fn().mockResolvedValue({ ...sampleCart, items: [], itemCount: 0, totalUnits: 0 }),
+      removeCartItemByDishId: vi
+        .fn()
+        .mockResolvedValue({ ...sampleCart, items: [], itemCount: 0, totalUnits: 0 }),
       viewCart: vi.fn().mockResolvedValue(sampleCart),
       validateCartForCheckout: vi.fn().mockResolvedValue(sampleCart),
       previewOrder: vi.fn().mockResolvedValue({
@@ -205,7 +213,11 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
     expect(McpToolSuccessEnvelopeSchema.parse(added.structuredContent).data.action).toBe("set");
     expect(deps.addCartItem).toHaveBeenCalledWith(
       authUser.userId,
-      expect.objectContaining({ dishId: "D0001", quantity: 2, replaceCartOnRestaurantMismatch: true }),
+      expect.objectContaining({
+        dishId: "D0001",
+        quantity: 2,
+        replaceCartOnRestaurantMismatch: true,
+      }),
       ctx.correlationId,
     );
 
@@ -216,14 +228,21 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
       ctx,
       deps,
     );
-    expect(McpToolSuccessEnvelopeSchema.parse(removed.structuredContent).data.action).toBe("removed");
+    expect(McpToolSuccessEnvelopeSchema.parse(removed.structuredContent).data.action).toBe(
+      "removed",
+    );
     expect(deps.removeCartItemByDishId).toHaveBeenCalledWith(authUser.userId, "D0001");
 
     // view_cart standard vs requestedBudget live validation
     await executeMcpToolByName("view_cart", {}, ctx, deps);
     expect(deps.viewCart).toHaveBeenCalledWith(authUser.userId);
 
-    await executeMcpToolByName("view_cart", { requestedBudget: 300, requestedAllergens: ["peanut"] }, ctx, deps);
+    await executeMcpToolByName(
+      "view_cart",
+      { requestedBudget: 300, requestedAllergens: ["peanut"] },
+      ctx,
+      deps,
+    );
     expect(deps.validateCartForCheckout).toHaveBeenCalledWith(
       authUser.userId,
       expect.objectContaining({ requestedBudget: 300, requestedAllergens: ["peanut"] }),
@@ -239,7 +258,9 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
       ctx,
       deps,
     );
-    expect(McpToolSuccessEnvelopeSchema.parse(prev.structuredContent).data.confirmationId).toBe("conf_72");
+    expect(McpToolSuccessEnvelopeSchema.parse(prev.structuredContent).data.confirmationId).toBe(
+      "conf_72",
+    );
 
     const placed = await executeMcpToolByName(
       "place_order",
@@ -265,7 +286,9 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
       ctx,
       deps,
     );
-    expect(McpToolSuccessEnvelopeSchema.parse(cancelled.structuredContent).data.status).toBe("CANCELLED");
+    expect(McpToolSuccessEnvelopeSchema.parse(cancelled.structuredContent).data.status).toBe(
+      "CANCELLED",
+    );
   });
 
   it("propagates PolicyEngine & confirmation errors cleanly as structured isError envelopes", async () => {
@@ -274,10 +297,19 @@ describe("Phase 07 · Step 7.2 — All Eight Mandatory MCP Tools", () => {
       new AppError(ERROR_CODES.DIET_VIOLATION, "Non-veg dish violates Jain profile", 422),
     );
     (deps.placeOrder as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-      new AppError(ERROR_CODES.HIGH_VALUE_CONFIRMATION_REQUIRED, "Orders above ₹2,000 require renewed confirmation", 422),
+      new AppError(
+        ERROR_CODES.HIGH_VALUE_CONFIRMATION_REQUIRED,
+        "Orders above ₹2,000 require renewed confirmation",
+        422,
+      ),
     );
 
-    const dietErr = await executeMcpToolByName("add_to_cart", { dishId: "D_NV", quantity: 1 }, ctx, deps);
+    const dietErr = await executeMcpToolByName(
+      "add_to_cart",
+      { dishId: "D_NV", quantity: 1 },
+      ctx,
+      deps,
+    );
     expect(dietErr.isError).toBe(true);
     const parsedDietErr = McpToolErrorEnvelopeSchema.parse(dietErr.structuredContent);
     expect(parsedDietErr.error.code).toBe("DIET_VIOLATION");

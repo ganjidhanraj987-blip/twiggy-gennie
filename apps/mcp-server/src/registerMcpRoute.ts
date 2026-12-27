@@ -93,12 +93,7 @@ function okUntrustedCatalogTool(
   );
 }
 
-function errTool(
-  tool: McpToolName,
-  err: unknown,
-  ctx: McpExecutionContext,
-  startedAtMs: number,
-) {
+function errTool(tool: McpToolName, err: unknown, ctx: McpExecutionContext, startedAtMs: number) {
   return buildMcpToolErrorResult(tool, err, ctx, startedAtMs);
 }
 

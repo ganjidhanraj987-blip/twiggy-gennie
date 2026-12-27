@@ -1,6 +1,7 @@
 # Twiggy Genie — Phase 10 · Step 10.1: Live Order Tracking (SSE)
 
 ## Overview
+
 Implements real-time Server-Sent Events (SSE) order lifecycle streaming backed by a strictly user-scoped event bus (`packages/commerce/src/liveOrderEventBus.ts`), pushing deterministic order transitions (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` / `CANCELLED`) simultaneously into all **four required surfaces**:
 
 1. **Active Order Page (`/orders/[id]`):** Connects to `GET /api/orders/:id/stream`, shows a live SSE indicator pill, updates `OrderStatus`, `OrderTimeline`, and `OrderLifecycleSimulatorCard` instantly, displays stage transition toasts, and closes cleanly on terminal status.
@@ -9,4 +10,5 @@ Implements real-time Server-Sent Events (SSE) order lifecycle streaming backed b
 4. **Notification Interface (`Header` → `NotificationBell.tsx`):** Global header bell with live green SSE dot, unread counter badge, accessible popover feed, mark-all-read, clear, and 1-click navigation straight to `/orders/[id]`.
 
 ## Real-Time SSE Fan-Out Architecture
+
 ![Step 10.1 Live Order Tracking](assets/step_10_1_live_order_tracking.png)

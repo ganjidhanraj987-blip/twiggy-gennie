@@ -16,9 +16,10 @@ export interface ParsedOrderSseFrame {
 /**
  * Pure, chunk-safe SSE parser for `/api/orders/stream` and `/api/orders/:id/stream`.
  */
-export function parseOrderSseBuffer(
-  buffer: string,
-): { frames: ParsedOrderSseFrame[]; remainder: string } {
+export function parseOrderSseBuffer(buffer: string): {
+  frames: ParsedOrderSseFrame[];
+  remainder: string;
+} {
   const normalized = buffer.replace(/\r\n/g, "\n");
   const blocks = normalized.split("\n\n");
   const remainder = blocks.pop() ?? "";

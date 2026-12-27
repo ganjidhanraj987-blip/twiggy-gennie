@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertTriangle, CheckCircle2, Info, ShieldAlert } from "lucide-react";

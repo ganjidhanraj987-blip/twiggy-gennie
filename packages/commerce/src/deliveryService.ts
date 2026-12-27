@@ -9,11 +9,7 @@ import {
   type DeliveryOriginSource,
 } from "@twiggy/contracts";
 import { prisma } from "@twiggy/database";
-import {
-  AppError,
-  calculateDeliveryEtaMinutes,
-  formatDeliveryEtaFormula,
-} from "@twiggy/shared";
+import { AppError, calculateDeliveryEtaMinutes, formatDeliveryEtaFormula } from "@twiggy/shared";
 
 export interface DeliveryModelConfig {
   speedKmh: number;
@@ -78,9 +74,10 @@ export function getDeliveryModelConfig(): DeliveryModelConfig {
     process.env.DELIVERY_HANDLING_MINUTES ?? DEFAULT_DELIVERY_HANDLING_MINUTES,
   );
 
-  const speedKmh = Number.isFinite(rawSpeed) && rawSpeed > 0 && rawSpeed <= 80
-    ? rawSpeed
-    : DEFAULT_DELIVERY_SPEED_KMH;
+  const speedKmh =
+    Number.isFinite(rawSpeed) && rawSpeed > 0 && rawSpeed <= 80
+      ? rawSpeed
+      : DEFAULT_DELIVERY_SPEED_KMH;
   const handlingMinutes =
     Number.isFinite(rawHandling) && rawHandling >= 0 && rawHandling <= 30
       ? Math.round(rawHandling)
@@ -233,9 +230,10 @@ export async function estimateDeliveryForRestaurant(
       isOpen: true,
       openHours: true,
       dishes: {
-        where: parsed.dishIds && parsed.dishIds.length > 0
-          ? { id: { in: parsed.dishIds } }
-          : { available: true },
+        where:
+          parsed.dishIds && parsed.dishIds.length > 0
+            ? { id: { in: parsed.dishIds } }
+            : { available: true },
         orderBy: [{ prepMinutes: "asc" }, { id: "asc" }],
         select: {
           id: true,

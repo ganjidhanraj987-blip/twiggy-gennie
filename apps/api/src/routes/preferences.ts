@@ -33,6 +33,10 @@ export async function registerPreferenceRoutes(app: FastifyInstance): Promise<vo
   for (const prefix of ["/api/preferences", `${API_V1_PREFIX}/preferences`]) {
     app.get(prefix, { preHandler: [requireAuth] }, handleListPreferences);
     app.post(prefix, { preHandler: [requireAuth] }, handleSavePreference);
-    app.delete<{ Params: PreferenceParams }>(`${prefix}/:id`, { preHandler: [requireAuth] }, handleDeletePreference);
+    app.delete<{ Params: PreferenceParams }>(
+      `${prefix}/:id`,
+      { preHandler: [requireAuth] },
+      handleDeletePreference,
+    );
   }
 }

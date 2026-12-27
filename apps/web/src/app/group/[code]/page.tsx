@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
@@ -7,11 +7,7 @@ import { Alert, AppShell, Breadcrumb, GroupOrderRoom } from "../../../components
 import { useAuth } from "../../../components/auth/AuthProvider";
 import { groupOrdersApi } from "../../../lib/api";
 
-export default function GroupInviteJoinPage({
-  params,
-}: {
-  params: Promise<{ code: string }>;
-}) {
+export default function GroupInviteJoinPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
   const { user } = useAuth();
   const [group, setGroup] = useState<GroupOrderView | null>(null);
@@ -49,10 +45,13 @@ export default function GroupInviteJoinPage({
             >
               Sign in with your Twiggy account
             </Link>{" "}
-            so your personal dietary &amp; allergen guardrails protect your items in this shared cart.
+            so your personal dietary &amp; allergen guardrails protect your items in this shared
+            cart.
           </Alert>
         ) : error ? (
-          <Alert variant="danger" title="Invite unavailable">{error}</Alert>
+          <Alert variant="danger" title="Invite unavailable">
+            {error}
+          </Alert>
         ) : loading || !group ? (
           <div className="h-72 animate-pulse rounded-card border border-slate-200 bg-white" />
         ) : (

@@ -239,9 +239,11 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
       authenticated = true;
       userName = body.name;
       userEmail = body.email;
-      await page.context().addCookies([
-        { name: "twiggy_session", value: "e2e_mock_cookie", url: "http://localhost:3000" },
-      ]);
+      await page
+        .context()
+        .addCookies([
+          { name: "twiggy_session", value: "e2e_mock_cookie", url: "http://localhost:3000" },
+        ]);
       return fulfillJson(route, 201, {
         user: { id: "u_e2e_1", name: userName, email: userEmail, phone: "+91 98765 43210" },
         profileComplete: false,
@@ -250,7 +252,10 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
     }
 
     if (p === "/api/auth/me") {
-      if (!authenticated) return fulfillJson(route, 401, { error: { code: "UNAUTHORIZED", message: "Not logged in" } });
+      if (!authenticated)
+        return fulfillJson(route, 401, {
+          error: { code: "UNAUTHORIZED", message: "Not logged in" },
+        });
       return fulfillJson(route, 200, {
         user: { id: "u_e2e_1", name: userName, email: userEmail, phone: "+91 98765 43210" },
         profileComplete,
@@ -260,7 +265,13 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
     if (p === "/api/profile/onboarding" && method === "POST") {
       profileComplete = true;
       return fulfillJson(route, 200, {
-        profile: { userId: "u_e2e_1", diet: "veg", allergens: ["peanut"], city: "Bengaluru", defaultBudget: 500 },
+        profile: {
+          userId: "u_e2e_1",
+          diet: "veg",
+          allergens: ["peanut"],
+          city: "Bengaluru",
+          defaultBudget: 500,
+        },
         profileComplete: true,
       });
     }
@@ -291,7 +302,10 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
       });
     }
 
-    if ((p === "/api/restaurants/contextual" || p === "/api/genie/contextual") && method === "GET") {
+    if (
+      (p === "/api/restaurants/contextual" || p === "/api/genie/contextual") &&
+      method === "GET"
+    ) {
       return fulfillJson(route, 200, {
         city: "Bengaluru",
         weather: "rainy",
@@ -301,7 +315,12 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
         headline: "Evening Cravings Picks for Rainy & Monsoon in Bengaluru",
         subheadline: "Hot & comforting for rainy weather — filtered strictly for your veg profile.",
         recommendedCuisines: ["Street Food", "Biryani", "Chinese", "North Indian"],
-        policyGuardrailsApplied: { diet: "veg", excludedAllergens: ["peanut"], maxBudget: 300, openOnly: true },
+        policyGuardrailsApplied: {
+          diet: "veg",
+          excludedAllergens: ["peanut"],
+          maxBudget: 300,
+          openOnly: true,
+        },
         suggestions: [
           {
             dishId: "D0001",
@@ -401,11 +420,25 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
         isEligibleForUser: true,
       };
       return fulfillJson(route, 200, {
-        restaurant: { id: "R001", name: "Chaat Hub 1", city: "Bengaluru", cuisine: "South Indian", rating: 4.7, priceBand: 2, isOpen: true, estimatedMinutes: 24 },
+        restaurant: {
+          id: "R001",
+          name: "Chaat Hub 1",
+          city: "Bengaluru",
+          cuisine: "South Indian",
+          rating: 4.7,
+          priceBand: 2,
+          isOpen: true,
+          estimatedMinutes: 24,
+        },
         summary: { totalDishes: 1 },
         categories: [{ name: "Tiffins & Dosas", dishes: [dosa] }],
         dishes: [dosa],
-        etaModel: { speedKmh: 24, formula: "ETA = prep + travel", originLat: 12.97, originLng: 77.59 },
+        etaModel: {
+          speedKmh: 24,
+          formula: "ETA = prep + travel",
+          originLat: 12.97,
+          originLng: 77.59,
+        },
       });
     }
 
@@ -471,7 +504,13 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
           lineTotal: it.lineTotal,
         })),
         statusEvents: [
-          { id: "ev_1", status: "PLACED", timestamp: new Date().toISOString(), source: "checkout", note: "Order placed" },
+          {
+            id: "ev_1",
+            status: "PLACED",
+            timestamp: new Date().toISOString(),
+            source: "checkout",
+            note: "Order placed",
+          },
         ],
       };
       cartQty = 0;
@@ -479,7 +518,10 @@ export async function attachOptionalConsumerApiMock(page: Page): Promise<void> {
     }
 
     if (p === "/api/orders" && method === "GET") {
-      return fulfillJson(route, 200, { orders: placedOrder ? [placedOrder] : [], pagination: { total: placedOrder ? 1 : 0 } });
+      return fulfillJson(route, 200, {
+        orders: placedOrder ? [placedOrder] : [],
+        pagination: { total: placedOrder ? 1 : 0 },
+      });
     }
 
     if (p === "/api/orders/ord_e2e_115/lifecycle" && method === "GET") {

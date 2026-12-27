@@ -37,7 +37,10 @@ describe("Phase 09 · Step 9.2 — Reusable Component Architecture", () => {
 
     for (const group of TWIGGY_COMPONENT_GROUPS) {
       const dirAbs = path.resolve(process.cwd(), group.directory);
-      expect(fs.existsSync(path.join(dirAbs, "index.ts")), `Missing barrel in ${group.directory}`).toBe(true);
+      expect(
+        fs.existsSync(path.join(dirAbs, "index.ts")),
+        `Missing barrel in ${group.directory}`,
+      ).toBe(true);
       expect(rootBarrel).toContain(`export * from "./${group.id}";`);
 
       const groupBarrel = fs.readFileSync(path.join(dirAbs, "index.ts"), "utf-8");

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -7,9 +7,17 @@ import { resolveDishImage } from "../../design-system";
 import { TwiggyImage } from "../media/TwiggyImage";
 
 const ORBIT_DISHES = [
-  { name: "Hyderabadi Chicken Biryani", cuisine: "Biryani", pos: "-top-5 left-1/2 -translate-x-1/2" },
+  {
+    name: "Hyderabadi Chicken Biryani",
+    cuisine: "Biryani",
+    pos: "-top-5 left-1/2 -translate-x-1/2",
+  },
   { name: "Mysore Masala Dosa", cuisine: "South Indian", pos: "top-1/2 -right-5 -translate-y-1/2" },
-  { name: "Paneer Butter Masala", cuisine: "North Indian", pos: "-bottom-5 left-1/2 -translate-x-1/2" },
+  {
+    name: "Paneer Butter Masala",
+    cuisine: "North Indian",
+    pos: "-bottom-5 left-1/2 -translate-x-1/2",
+  },
   { name: "Gulab Jamun", cuisine: "Desserts", pos: "top-1/2 -left-5 -translate-y-1/2" },
 ] as const;
 

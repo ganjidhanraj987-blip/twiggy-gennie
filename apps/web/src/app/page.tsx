@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -20,13 +20,16 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { DATASET_CITIES, MCP_TOOL_CATALOG_NAMES } from "@twiggy/contracts";
-import { AppShell, ContextualCravingsBar, FutureAiShowcase, MotionCard, MotionSection, TwiggyImage } from "../components";
-import { useAuth } from "../components/auth/AuthProvider";
 import {
-  resolveDishImage,
-  resolveHeroImage,
-  resolveIllustration,
-} from "../design-system";
+  AppShell,
+  ContextualCravingsBar,
+  FutureAiShowcase,
+  MotionCard,
+  MotionSection,
+  TwiggyImage,
+} from "../components";
+import { useAuth } from "../components/auth/AuthProvider";
+import { resolveDishImage, resolveHeroImage, resolveIllustration } from "../design-system";
 
 const HERO_MOSAIC_DISHES = [
   {
@@ -210,8 +213,7 @@ export default function HomePage() {
               </span>
 
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
-                Your food. Your preferences.{" "}
-                <span className="text-orange-400">Your AI.</span>
+                Your food. Your preferences. <span className="text-orange-400">Your AI.</span>
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
@@ -315,7 +317,10 @@ export default function HomePage() {
                         imageClassName="group-hover:scale-105"
                       />
                       <span className="absolute right-2 top-2 inline-flex items-center gap-0.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-twiggy-charcoal tabular-nums">
-                        <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-500" aria-hidden="true" />
+                        <Star
+                          className="h-2.5 w-2.5 fill-amber-400 text-amber-500"
+                          aria-hidden="true"
+                        />
                         {dish.rating}
                       </span>
                     </div>
@@ -392,7 +397,10 @@ export default function HomePage() {
                           {item.cuisine} · {item.city}
                         </span>
                         <span className="inline-flex items-center gap-0.5 text-xs font-bold text-twiggy-charcoal tabular-nums">
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
+                          <Star
+                            className="h-3 w-3 fill-amber-400 text-amber-500"
+                            aria-hidden="true"
+                          />
                           {item.rating}
                         </span>
                       </div>

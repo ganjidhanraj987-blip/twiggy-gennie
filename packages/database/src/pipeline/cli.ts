@@ -9,9 +9,15 @@ const RAW_DIR = path.join(REPO_ROOT, "dataset", "raw");
 const PROCESSED_DIR = path.join(REPO_ROOT, "dataset", "processed");
 
 export function runTransformCli(): void {
-  const restaurants = JSON.parse(fs.readFileSync(path.join(RAW_DIR, "restaurants.json"), "utf8")) as unknown[];
-  const dishes = JSON.parse(fs.readFileSync(path.join(RAW_DIR, "dishes.json"), "utf8")) as unknown[];
-  const intents = JSON.parse(fs.readFileSync(path.join(RAW_DIR, "intents.json"), "utf8")) as unknown[];
+  const restaurants = JSON.parse(
+    fs.readFileSync(path.join(RAW_DIR, "restaurants.json"), "utf8"),
+  ) as unknown[];
+  const dishes = JSON.parse(
+    fs.readFileSync(path.join(RAW_DIR, "dishes.json"), "utf8"),
+  ) as unknown[];
+  const intents = JSON.parse(
+    fs.readFileSync(path.join(RAW_DIR, "intents.json"), "utf8"),
+  ) as unknown[];
 
   const result = transformRawDataset({ restaurants, dishes, intents });
   fs.mkdirSync(PROCESSED_DIR, { recursive: true });

@@ -43,7 +43,9 @@ describe("Step 3.3 — 18-Table Prisma Schema Invariants", () => {
   });
 
   it("defines all 4 dietary classifications and all 6 order lifecycle statuses", () => {
-    expect(schemaText).toMatch(/enum Diet\s*\{[\s\S]*veg[\s\S]*jain[\s\S]*eggetarian[\s\S]*nonveg[\s\S]*\}/);
+    expect(schemaText).toMatch(
+      /enum Diet\s*\{[\s\S]*veg[\s\S]*jain[\s\S]*eggetarian[\s\S]*nonveg[\s\S]*\}/,
+    );
     expect(schemaText).toMatch(
       /enum OrderStatus\s*\{[\s\S]*PLACED[\s\S]*ACCEPTED[\s\S]*PREPARING[\s\S]*OUT_FOR_DELIVERY[\s\S]*DELIVERED[\s\S]*CANCELLED[\s\S]*\}/,
     );

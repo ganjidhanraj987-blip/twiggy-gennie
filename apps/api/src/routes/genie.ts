@@ -25,7 +25,12 @@ import {
   verifyUsualOrderCandidates,
   type LiveUsualCatalogRestaurant,
 } from "@twiggy/agent";
-import { addCartItem, classifyDishCategory, getContextualFoodSuggestions, viewCart } from "@twiggy/commerce";
+import {
+  addCartItem,
+  classifyDishCategory,
+  getContextualFoodSuggestions,
+  viewCart,
+} from "@twiggy/commerce";
 import {
   API_V1_PREFIX,
   ClarificationEvaluateRequestSchema,
@@ -595,7 +600,11 @@ async function handleRunGenieVoiceTurn(request: FastifyRequest, reply: FastifyRe
     if (conv) {
       await prisma.$transaction(async (tx) => {
         await tx.message.create({
-          data: { conversationId: conv.id, role: "user", content: `[Voice ${parsed.locale}] ${result.sanitizedTranscript}` },
+          data: {
+            conversationId: conv.id,
+            role: "user",
+            content: `[Voice ${parsed.locale}] ${result.sanitizedTranscript}`,
+          },
         });
         await tx.message.create({
           data: {
@@ -821,24 +830,54 @@ export async function registerGenieRoutes(app: FastifyInstance): Promise<void> {
   for (const prefix of ["/api/genie", `${API_V1_PREFIX}/genie`]) {
     app.get(`${prefix}/model/status`, { preHandler: [optionalAuth] }, handleGetGenieModelStatus);
     app.get(`${prefix}/contextual`, { preHandler: [optionalAuth] }, async (req, reply) => {
-      const result = await getContextualFoodSuggestions(req.query, { userId: req.authUser?.userId });
+      const result = await getContextualFoodSuggestions(req.query, {
+        userId: req.authUser?.userId,
+      });
       return reply.status(200).send(result);
     });
     app.get(`${prefix}/architecture`, { preHandler: [optionalAuth] }, handleGetGenieArchitecture);
     app.post(`${prefix}/model/probe`, { preHandler: [requireAuth] }, handleProbeGenieModel);
     app.post(`${prefix}/clarify`, { preHandler: [requireAuth] }, handleEvaluateClarification);
-    app.post(`${prefix}/approval/prepare`, { preHandler: [requireAuth] }, handlePrepareOrderApproval);
-    app.post(`${prefix}/approval/confirm`, { preHandler: [requireAuth] }, handleConfirmOrderApproval);
+    app.post(
+      `${prefix}/approval/prepare`,
+      { preHandler: [requireAuth] },
+      handlePrepareOrderApproval,
+    );
+    app.post(
+      `${prefix}/approval/confirm`,
+      { preHandler: [requireAuth] },
+      handleConfirmOrderApproval,
+    );
     app.get(`${prefix}/memory`, { preHandler: [requireAuth] }, handleGetPreferenceMemory);
-    app.post(`${prefix}/memory/propose`, { preHandler: [requireAuth] }, handleProposePreferenceMemory);
-    app.post(`${prefix}/memory/confirm`, { preHandler: [requireAuth] }, handleConfirmPreferenceMemory);
+    app.post(
+      `${prefix}/memory/propose`,
+      { preHandler: [requireAuth] },
+      handleProposePreferenceMemory,
+    );
+    app.post(
+      `${prefix}/memory/confirm`,
+      { preHandler: [requireAuth] },
+      handleConfirmPreferenceMemory,
+    );
     app.get(`${prefix}/memory/usual`, { preHandler: [requireAuth] }, handleGetUsualOrders);
-    app.post(`${prefix}/memory/usual/reorder`, { preHandler: [requireAuth] }, handleReorderUsualOrder);
-    app.post(`${prefix}/multilingual/normalize`, { preHandler: [requireAuth] }, handleNormalizeMultilingual);
+    app.post(
+      `${prefix}/memory/usual/reorder`,
+      { preHandler: [requireAuth] },
+      handleReorderUsualOrder,
+    );
+    app.post(
+      `${prefix}/multilingual/normalize`,
+      { preHandler: [requireAuth] },
+      handleNormalizeMultilingual,
+    );
     app.post(`${prefix}/intent/extract`, { preHandler: [requireAuth] }, handleExtractGenieIntent);
     app.post(`${prefix}/conversations`, { preHandler: [requireAuth] }, handleCreateConversation);
     app.get(`${prefix}/conversations`, { preHandler: [requireAuth] }, handleListConversations);
-    app.get(`${prefix}/conversations/:id`, { preHandler: [requireAuth] }, handleGetConversationById);
+    app.get(
+      `${prefix}/conversations/:id`,
+      { preHandler: [requireAuth] },
+      handleGetConversationById,
+    );
     app.post(`${prefix}/voice/turn`, { preHandler: [requireAuth] }, handleRunGenieVoiceTurn);
     app.post(`${prefix}/orchestrate`, { preHandler: [requireAuth] }, handleOrchestrateGenieTurn);
     app.post(`${prefix}/chat/stream`, { preHandler: [requireAuth] }, handleStreamGenieChat);

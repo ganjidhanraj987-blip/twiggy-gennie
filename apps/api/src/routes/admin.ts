@@ -9,11 +9,7 @@ import {
   type AdminOverviewResponse,
 } from "@twiggy/contracts";
 import { prisma } from "@twiggy/database";
-import {
-  AppError,
-  TWIGGY_IMAGE_ASSETS,
-  VERIFIED_UNSPLASH_ATTRIBUTIONS,
-} from "@twiggy/shared";
+import { AppError, TWIGGY_IMAGE_ASSETS, VERIFIED_UNSPLASH_ATTRIBUTIONS } from "@twiggy/shared";
 import { optionalAuth } from "../plugins/auth";
 
 const ADMIN_AUDIT_LOG: AdminAuditEvent[] = [
@@ -28,7 +24,9 @@ const ADMIN_AUDIT_LOG: AdminAuditEvent[] = [
   },
 ];
 
-export function recordAdminAuditEvent(event: Omit<AdminAuditEvent, "id" | "timestamp">): AdminAuditEvent {
+export function recordAdminAuditEvent(
+  event: Omit<AdminAuditEvent, "id" | "timestamp">,
+): AdminAuditEvent {
   const entry: AdminAuditEvent = {
     id: `adm_${randomUUID().replace(/-/g, "").slice(0, 10)}`,
     timestamp: new Date().toISOString(),

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertTriangle, ShieldAlert, ShieldCheck, Wallet } from "lucide-react";
@@ -26,11 +26,8 @@ export function BudgetGuardrailMeter({
   const exceedsDefault = totalInr > defaultBudgetInr;
   const exceedsHard2k = totalInr > HIGH_VALUE_ORDER_THRESHOLD_INR;
 
-  const barColor = exceedsHard2k || exceedsReq
-    ? "bg-rose-600"
-    : exceedsDefault
-      ? "bg-amber-500"
-      : "bg-[#16A34A]";
+  const barColor =
+    exceedsHard2k || exceedsReq ? "bg-rose-600" : exceedsDefault ? "bg-amber-500" : "bg-[#16A34A]";
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
@@ -45,7 +42,10 @@ export function BudgetGuardrailMeter({
       </div>
 
       <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
-        <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${pct}%` }} />
+        <div
+          className={`h-full rounded-full transition-all ${barColor}`}
+          style={{ width: `${pct}%` }}
+        />
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
@@ -58,7 +58,9 @@ export function BudgetGuardrailMeter({
         <div className="rounded-xl border border-zinc-200 bg-[#FAF8F5] p-2">
           <div className="text-zinc-500">Request Cap</div>
           <div className="mt-0.5 font-semibold text-zinc-900 tabular-nums">
-            {requestedBudgetInr != null ? `₹${requestedBudgetInr.toLocaleString("en-IN")}` : "Not set"}
+            {requestedBudgetInr != null
+              ? `₹${requestedBudgetInr.toLocaleString("en-IN")}`
+              : "Not set"}
           </div>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-[#FAF8F5] p-2">

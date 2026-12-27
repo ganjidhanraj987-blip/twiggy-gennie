@@ -62,7 +62,11 @@ describe("Phase 12 · Step 12.3 — Final Documentation Suite Parity & Link Audi
       const txt = fs.readFileSync(full, "utf-8");
       for (const match of txt.matchAll(linkRe)) {
         const target = match[1]!;
-        if (target.startsWith("http://") || target.startsWith("https://") || target.startsWith("#")) {
+        if (
+          target.startsWith("http://") ||
+          target.startsWith("https://") ||
+          target.startsWith("#")
+        ) {
           continue;
         }
         const cleanPath = target.split("#")[0]!;

@@ -47,13 +47,7 @@ import {
   type UserPreferenceView,
   type UserProfileView,
 } from "@twiggy/contracts";
-import {
-  ApiClientError,
-  addressApi,
-  authApi,
-  preferenceApi,
-  profileApi,
-} from "../../lib/api";
+import { ApiClientError, addressApi, authApi, preferenceApi, profileApi } from "../../lib/api";
 import { useAuth } from "../auth/AuthProvider";
 import { resolveAvatar } from "../../design-system";
 import { PasswordStrengthMeter } from "../auth/PasswordStrengthMeter";
@@ -126,9 +120,7 @@ export function ProfileSettingsShell() {
       setAddresses(addrRes.addresses);
       setPreferences(prefRes.preferences);
     } catch (err) {
-      setErrorMsg(
-        err instanceof ApiClientError ? err.message : "Unable to load profile settings.",
-      );
+      setErrorMsg(err instanceof ApiClientError ? err.message : "Unable to load profile settings.");
     } finally {
       setLoading(false);
     }
@@ -370,7 +362,8 @@ export function ProfileSettingsShell() {
               Profile & Account Settings
             </h1>
             <p className="text-xs text-slate-500">
-              Manage dietary guardrails, allergens, delivery addresses, preference memory, and security.
+              Manage dietary guardrails, allergens, delivery addresses, preference memory, and
+              security.
             </p>
           </div>
         </div>
@@ -437,10 +430,16 @@ export function ProfileSettingsShell() {
         <div className="rounded-card border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
           {/* TAB 1: Profile Editing & Default Budget */}
           {activeTab === "general" && (
-            <form onSubmit={handleSaveGeneral} className="space-y-6" aria-label="Profile Editing and Default Budget">
+            <form
+              onSubmit={handleSaveGeneral}
+              className="space-y-6"
+              aria-label="Profile Editing and Default Budget"
+            >
               <div className="flex items-center gap-2.5">
                 <User className="h-5 w-5 text-twiggy-forest" />
-                <h2 className="text-lg font-bold text-twiggy-charcoal">Personal details & default budget</h2>
+                <h2 className="text-lg font-bold text-twiggy-charcoal">
+                  Personal details & default budget
+                </h2>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -473,8 +472,8 @@ export function ProfileSettingsShell() {
 
               {profile && (
                 <div className="rounded-xl bg-twiggy-cream px-4 py-3 text-xs text-slate-600">
-                  Account email: <strong className="text-twiggy-charcoal">{profile.email}</strong> · Active city:{" "}
-                  <strong className="text-twiggy-charcoal">{profile.city}</strong>
+                  Account email: <strong className="text-twiggy-charcoal">{profile.email}</strong> ·
+                  Active city: <strong className="text-twiggy-charcoal">{profile.city}</strong>
                 </div>
               )}
 
@@ -518,7 +517,9 @@ export function ProfileSettingsShell() {
 
                 <p className="mt-3 text-xs text-slate-600">
                   Orders above{" "}
-                  <strong className="tabular-nums">₹{HIGH_VALUE_ORDER_THRESHOLD_INR.toLocaleString("en-IN")}</strong>{" "}
+                  <strong className="tabular-nums">
+                    ₹{HIGH_VALUE_ORDER_THRESHOLD_INR.toLocaleString("en-IN")}
+                  </strong>{" "}
                   always enforce renewed explicit confirmation in backend code.
                 </p>
               </div>
@@ -536,7 +537,11 @@ export function ProfileSettingsShell() {
 
           {/* TAB 2: Dietary & Allergen Preferences */}
           {activeTab === "dietary" && (
-            <form onSubmit={handleSaveDietary} className="space-y-6" aria-label="Dietary and Allergen Preferences">
+            <form
+              onSubmit={handleSaveDietary}
+              className="space-y-6"
+              aria-label="Dietary and Allergen Preferences"
+            >
               {/* CookUnity-Inspired Taste Profile Header Banner */}
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-twiggy-lg bg-twiggy-navy p-4 text-white">
                 <div className="flex items-center gap-3">
@@ -548,9 +553,7 @@ export function ProfileSettingsShell() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-orange-300">
                       Taste Profile & Safety Guardrails
                     </p>
-                    <h2 className="text-lg font-bold text-white">
-                      Dietary & allergen protection
-                    </h2>
+                    <h2 className="text-lg font-bold text-white">Dietary & allergen protection</h2>
                   </div>
                 </div>
                 <button
@@ -596,14 +599,17 @@ export function ProfileSettingsShell() {
               <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-twiggy-citrus" />
                 <span>
-                  Updating your diet or allergens immediately invalidates any unconsumed checkout confirmation previews.
+                  Updating your diet or allergens immediately invalidates any unconsumed checkout
+                  confirmation previews.
                 </span>
               </div>
 
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <ShieldAlert className="h-4 w-4 text-twiggy-coral" />
-                  <h3 className="text-sm font-bold text-twiggy-charcoal">Allergens strictly blocked</h3>
+                  <h3 className="text-sm font-bold text-twiggy-charcoal">
+                    Allergens strictly blocked
+                  </h3>
                 </div>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {CANONICAL_ALLERGENS.map((alg) => {
@@ -660,7 +666,8 @@ export function ProfileSettingsShell() {
               <div className="space-y-3">
                 {addresses.length === 0 ? (
                   <p className="rounded-xl bg-twiggy-cream p-4 text-sm text-slate-600">
-                    No saved delivery addresses yet. Add one below to anchor Haversine delivery ETA calculations.
+                    No saved delivery addresses yet. Add one below to anchor Haversine delivery ETA
+                    calculations.
                   </p>
                 ) : (
                   addresses.map((addr) => (
@@ -670,7 +677,9 @@ export function ProfileSettingsShell() {
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-twiggy-charcoal">{addr.label}</span>
+                          <span className="text-sm font-bold text-twiggy-charcoal">
+                            {addr.label}
+                          </span>
                           <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
                             {addr.city}
                           </span>
@@ -715,14 +724,20 @@ export function ProfileSettingsShell() {
                 )}
               </div>
 
-              <form onSubmit={handleAddAddress} className="space-y-4 rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-5">
+              <form
+                onSubmit={handleAddAddress}
+                className="space-y-4 rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-5"
+              >
                 <h3 className="flex items-center gap-1.5 text-sm font-bold text-twiggy-charcoal">
                   <Plus className="h-4 w-4 text-twiggy-forest" />
                   Add a new delivery address
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div>
-                    <label htmlFor="addr-label" className="block text-xs font-medium text-slate-600">
+                    <label
+                      htmlFor="addr-label"
+                      className="block text-xs font-medium text-slate-600"
+                    >
                       Label
                     </label>
                     <input
@@ -805,9 +820,12 @@ export function ProfileSettingsShell() {
               <div className="flex items-center gap-2.5">
                 <Heart className="h-5 w-5 text-twiggy-forest" />
                 <div>
-                  <h2 className="text-lg font-bold text-twiggy-charcoal">Confirmed preference memory</h2>
+                  <h2 className="text-lg font-bold text-twiggy-charcoal">
+                    Confirmed preference memory
+                  </h2>
                   <p className="text-xs text-slate-500">
-                    Only user-approved tastes (cuisines, dishes, restaurants, spice levels) are stored here — never silently inferred medical or allergy assumptions.
+                    Only user-approved tastes (cuisines, dishes, restaurants, spice levels) are
+                    stored here — never silently inferred medical or allergy assumptions.
                   </p>
                 </div>
               </div>
@@ -815,7 +833,8 @@ export function ProfileSettingsShell() {
               <div className="space-y-2.5">
                 {preferences.length === 0 ? (
                   <p className="rounded-xl bg-twiggy-cream p-4 text-sm text-slate-600">
-                    No saved preferences yet. Add your favourite cuisines, dishes, or spice levels below.
+                    No saved preferences yet. Add your favourite cuisines, dishes, or spice levels
+                    below.
                   </p>
                 ) : (
                   preferences.map((pref) => (
@@ -827,9 +846,14 @@ export function ProfileSettingsShell() {
                         <span className="rounded-full bg-twiggy-mint px-2.5 py-0.5 text-[11px] font-semibold uppercase text-twiggy-forest">
                           {pref.category.replace("_", " ")}
                         </span>
-                        <span className="text-sm font-semibold text-twiggy-charcoal">{pref.value}</span>
+                        <span className="text-sm font-semibold text-twiggy-charcoal">
+                          {pref.value}
+                        </span>
                         <span className="text-xs text-slate-400">
-                          · {pref.source === "explicit_user" ? "Confirmed by you" : "From order history"}
+                          ·{" "}
+                          {pref.source === "explicit_user"
+                            ? "Confirmed by you"
+                            : "From order history"}
                         </span>
                       </div>
                       <button
@@ -846,8 +870,13 @@ export function ProfileSettingsShell() {
                 )}
               </div>
 
-              <form onSubmit={handleAddPreference} className="space-y-3 rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-5">
-                <h3 className="text-sm font-bold text-twiggy-charcoal">Add explicit food preference</h3>
+              <form
+                onSubmit={handleAddPreference}
+                className="space-y-3 rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-5"
+              >
+                <h3 className="text-sm font-bold text-twiggy-charcoal">
+                  Add explicit food preference
+                </h3>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <select
                     value={prefCategory}
@@ -892,7 +921,9 @@ export function ProfileSettingsShell() {
               <form onSubmit={handleChangePassword} className="space-y-4">
                 <div className="flex items-center gap-2.5">
                   <Lock className="h-5 w-5 text-twiggy-forest" />
-                  <h2 className="text-lg font-bold text-twiggy-charcoal">Change account password</h2>
+                  <h2 className="text-lg font-bold text-twiggy-charcoal">
+                    Change account password
+                  </h2>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -924,7 +955,10 @@ export function ProfileSettingsShell() {
                     <PasswordStrengthMeter password={newPassword} />
                   </div>
                   <div>
-                    <label htmlFor="sec-confirm" className="block text-xs font-medium text-slate-600">
+                    <label
+                      htmlFor="sec-confirm"
+                      className="block text-xs font-medium text-slate-600"
+                    >
                       Confirm new password
                     </label>
                     <input
@@ -957,7 +991,8 @@ export function ProfileSettingsShell() {
                       External MCP Assistant Token
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Generate a dedicated Bearer JWT for Claude Desktop, Cursor, ChatGPT, or MCP Inspector — completely separate from your browser session cookie.
+                      Generate a dedicated Bearer JWT for Claude Desktop, Cursor, ChatGPT, or MCP
+                      Inspector — completely separate from your browser session cookie.
                     </p>
                   </div>
                 </div>
@@ -976,14 +1011,19 @@ export function ProfileSettingsShell() {
                   <div className="mt-4 rounded-xl border border-slate-200 bg-twiggy-charcoal p-4 text-xs text-slate-200">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-twiggy-mint">
-                        Endpoint: {mcpTokenData.mcpEndpointHint} (expires in {mcpTokenData.expiresIn})
+                        Endpoint: {mcpTokenData.mcpEndpointHint} (expires in{" "}
+                        {mcpTokenData.expiresIn})
                       </span>
                       <button
                         type="button"
                         onClick={() => void handleCopyToken()}
                         className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-white hover:bg-white/20"
                       >
-                        {copiedToken ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                        {copiedToken ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
                         {copiedToken ? "Copied" : "Copy token"}
                       </button>
                     </div>

@@ -1,13 +1,7 @@
-'use client';
+"use client";
 
 import React, { useCallback } from "react";
-import {
-  MotionConfig,
-  motion,
-  useScroll,
-  useSpring,
-  type HTMLMotionProps,
-} from "framer-motion";
+import { MotionConfig, motion, useScroll, useSpring, type HTMLMotionProps } from "framer-motion";
 import { TWIGGY_MOTION } from "../../design-system/motion";
 import { cn } from "../../lib/utils";
 
@@ -44,11 +38,7 @@ export function PageTransitionShell({ children }: { children: React.ReactNode })
   );
 }
 
-export function MotionSection({
-  children,
-  className,
-  ...rest
-}: HTMLMotionProps<"section">) {
+export function MotionSection({ children, className, ...rest }: HTMLMotionProps<"section">) {
   return (
     <motion.section
       initial={{ opacity: 0, y: 14 }}
@@ -90,10 +80,7 @@ export function MotionCard({
       whileTap={disableHoverLift ? undefined : { scale: 0.994 }}
       transition={{ type: "spring", stiffness: 360, damping: 26 }}
       onMouseMove={handleMouseMove}
-      className={cn(
-        !disableHoverLift && "twiggy-spotlight-card twiggy-elevation-3d",
-        className,
-      )}
+      className={cn(!disableHoverLift && "twiggy-spotlight-card twiggy-elevation-3d", className)}
       {...rest}
     >
       {children}

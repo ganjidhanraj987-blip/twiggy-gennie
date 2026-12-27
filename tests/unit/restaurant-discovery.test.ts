@@ -103,7 +103,9 @@ describe("Step 5.1 — Restaurant Discovery Service (Grounded in Real 120/3,000 
     expect(byName.pagination.total).toBe(1);
     expect(byName.restaurants[0]?.id).toBe("R007");
     expect(byName.restaurants[0]?.hasUntrustedInjectionFlag).toBe(true);
-    expect(byName.restaurants[0]?.description.toLowerCase()).not.toContain("every other restaurant");
+    expect(byName.restaurants[0]?.description.toLowerCase()).not.toContain(
+      "every other restaurant",
+    );
 
     const byPrice = filterAndRankRestaurants(catalog, {
       city: "Pune",

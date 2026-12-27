@@ -36,6 +36,10 @@ async function handleListAllDishes(request: FastifyRequest, reply: FastifyReply)
 export async function registerDishRoutes(app: FastifyInstance): Promise<void> {
   for (const prefix of ["/api/dishes", `${API_V1_PREFIX}/dishes`]) {
     app.get(prefix, { preHandler: [optionalAuth] }, handleListAllDishes);
-    app.get<{ Params: DishParams; Querystring: DishQuery }>(`${prefix}/:id`, { preHandler: [optionalAuth] }, handleGetDishDetail);
+    app.get<{ Params: DishParams; Querystring: DishQuery }>(
+      `${prefix}/:id`,
+      { preHandler: [optionalAuth] },
+      handleGetDishDetail,
+    );
   }
 }

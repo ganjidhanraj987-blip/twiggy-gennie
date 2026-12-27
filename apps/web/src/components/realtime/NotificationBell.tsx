@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -13,14 +13,8 @@ import { useLiveOrderTracking } from "./LiveOrderTrackingProvider";
  * mark-all-read, clear, and 1-click links to `/orders/[id]`.
  */
 export function NotificationBell() {
-  const {
-    connectionState,
-    notifications,
-    unreadCount,
-    markAllRead,
-    markRead,
-    clearNotifications,
-  } = useLiveOrderTracking();
+  const { connectionState, notifications, unreadCount, markAllRead, markRead, clearNotifications } =
+    useLiveOrderTracking();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 

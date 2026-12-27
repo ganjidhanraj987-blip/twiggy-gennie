@@ -22,7 +22,8 @@ export function extractFailureRecords(results: readonly EvalCaseResult[]): EvalF
         policyDecisionCode: r.execution.policyDecisionCode,
       },
       toolTrace: r.execution.toolTraces,
-      policyDecision: r.execution.policyDecisionCode ?? (r.execution.blockedByPolicy ? "BLOCKED" : "ALLOWED"),
+      policyDecision:
+        r.execution.policyDecisionCode ?? (r.execution.blockedByPolicy ? "BLOCKED" : "ALLOWED"),
       rootCause: r.assertion.rootCause ?? "Unknown assertion failure",
       recommendedFix: r.assertion.recommendedFix ?? "Review agent orchestration and policy rules",
       regressionTestHint: `Add regression test for ${r.scenarioCode} in tests/unit/evaluation-regressions.test.ts`,

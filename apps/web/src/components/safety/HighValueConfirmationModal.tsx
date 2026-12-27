@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { ShieldAlert, X } from "lucide-react";
@@ -106,7 +106,9 @@ export function HighValueConfirmationModal({
             onClick={() => onConfirm(preview.confirmationId)}
             className="rounded-xl bg-[#14532D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#166534] disabled:cursor-not-allowed disabled:opacity-45"
           >
-            {submitting ? "Placing Order..." : `Confirm & Pay ₹${preview.pricing.total.toLocaleString("en-IN")}`}
+            {submitting
+              ? "Placing Order..."
+              : `Confirm & Pay ₹${preview.pricing.total.toLocaleString("en-IN")}`}
           </button>
         </div>
       </div>

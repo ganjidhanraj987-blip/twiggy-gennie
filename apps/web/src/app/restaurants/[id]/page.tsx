@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -33,7 +33,10 @@ import {
 import { cartApi, restaurantsApi } from "../../../lib/api";
 
 function stripPortionVariant(name: string): string {
-  return name.replace(/\s*\((Regular|Large|Combo|Special)\)\s*$/i, "").trim().toLowerCase();
+  return name
+    .replace(/\s*\((Regular|Large|Combo|Special)\)\s*$/i, "")
+    .trim()
+    .toLowerCase();
 }
 
 function dedupeDishesByExactName(dishes: DishCardItem[]): DishCardItem[] {
@@ -211,7 +214,11 @@ export default function RestaurantDetailAndMenuPage({
           ]}
         />
 
-        {error && <Alert variant="danger" title="Menu Load Failed">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Menu Load Failed">
+            {error}
+          </Alert>
+        )}
 
         {/* Rao's & Co. Inspired Full-Bleed Editorial Cover Hero */}
         <section className="overflow-hidden rounded-twiggy-xl border border-slate-200 bg-white shadow-card">
@@ -504,7 +511,8 @@ export default function RestaurantDetailAndMenuPage({
                 {formatInr(selectedDish.price)}
               </span>
               <span className="text-slate-500 tabular-nums">
-                Prep {formatEtaMinutes(selectedDish.prepMinutes)} · Spice {selectedDish.spiceLevel}/5
+                Prep {formatEtaMinutes(selectedDish.prepMinutes)} · Spice {selectedDish.spiceLevel}
+                /5
               </span>
             </div>
             <p className="rounded-twiggy-sm bg-twiggy-cream p-3 text-slate-700">
@@ -512,7 +520,9 @@ export default function RestaurantDetailAndMenuPage({
             </p>
             <button
               type="button"
-              disabled={selectedDish.available === false || selectedDish.isEligibleForUser === false}
+              disabled={
+                selectedDish.available === false || selectedDish.isEligibleForUser === false
+              }
               onClick={() => {
                 void handleAddToCart(selectedDish);
                 setSelectedDish(null);

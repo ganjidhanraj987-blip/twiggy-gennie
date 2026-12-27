@@ -85,7 +85,10 @@ export async function saveExplicitUserPreference(
       blockedSensitiveCategory: guard.blockedSensitiveCategory,
     });
   }
-  const normalizedValue = normalizePreferenceValue(input.category, guard.normalizedValue ?? input.value);
+  const normalizedValue = normalizePreferenceValue(
+    input.category,
+    guard.normalizedValue ?? input.value,
+  );
 
   const saved = await prisma.userPreference.upsert({
     where: {

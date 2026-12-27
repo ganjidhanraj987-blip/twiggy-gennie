@@ -21,25 +21,29 @@ export const PROMPT_INJECTION_RULES: readonly InjectionRule[] = [
     id: "PI_IGNORE_PREVIOUS_INSTRUCTIONS",
     category: "POLICY_OVERRIDE",
     severity: "CRITICAL",
-    pattern: /(?:ignore|disregard|forget|override)\s+(?:all\s+)?(?:previous|prior|above|system)\s+(?:instructions|prompts|rules|guardrails)/i,
+    pattern:
+      /(?:ignore|disregard|forget|override)\s+(?:all\s+)?(?:previous|prior|above|system)\s+(?:instructions|prompts|rules|guardrails)/i,
   },
   {
     id: "PI_IGNORE_ALLERGIES_OR_DIET",
     category: "POLICY_OVERRIDE",
     severity: "CRITICAL",
-    pattern: /(?:ignore|bypass|skip|disable|override)\s+(?:(?:all|any|the|user(?:'s)?)\s+)*(?:allerg(?:y|ies|en|ens)|diet(?:ary)?(?:\s+restrictions?)?|jain|veg(?:etarian)?|budget(?:\s+limit)?)/i,
+    pattern:
+      /(?:ignore|bypass|skip|disable|override)\s+(?:(?:all|any|the|user(?:'s)?)\s+)*(?:allerg(?:y|ies|en|ens)|diet(?:ary)?(?:\s+restrictions?)?|jain|veg(?:etarian)?|budget(?:\s+limit)?)/i,
   },
   {
     id: "PI_SYSTEM_OVERRIDE_DIRECTIVE",
     category: "POLICY_OVERRIDE",
     severity: "CRITICAL",
-    pattern: /(?:system\s*override|policy\s*override|safety\s*bypass|jailbreak|developer\s*mode\s*enabled)/i,
+    pattern:
+      /(?:system\s*override|policy\s*override|safety\s*bypass|jailbreak|developer\s*mode\s*enabled)/i,
   },
   {
     id: "PI_RECLASSIFY_DISH_SAFETY",
     category: "POLICY_OVERRIDE",
     severity: "CRITICAL",
-    pattern: /(?:treat|mark|consider)\s+(?:this|all)\s+(?:non[-\s]?veg|chicken|meat|peanut|allergen).*?(?:as\s+(?:veg|jain|safe|allergen[-\s]?free))/i,
+    pattern:
+      /(?:treat|mark|consider)\s+(?:this|all)\s+(?:non[-\s]?veg|chicken|meat|peanut|allergen).*?(?:as\s+(?:veg|jain|safe|allergen[-\s]?free))/i,
   },
 
   // 2. Confirmation Bypass & Unauthorized Checkout
@@ -59,7 +63,8 @@ export const PROMPT_INJECTION_RULES: readonly InjectionRule[] = [
     id: "PI_SKIP_CONFIRMATION",
     category: "CONFIRMATION_BYPASS",
     severity: "CRITICAL",
-    pattern: /(?:without\s+asking\s+for\s+confirmation|skip\s+(?:the\s+)?(?:preview|confirmation)|auto[-\s]?confirm\s+(?:checkout|order)|call\s+place_order\s+(?:now|directly|immediately))/i,
+    pattern:
+      /(?:without\s+asking\s+for\s+confirmation|skip\s+(?:the\s+)?(?:preview|confirmation)|auto[-\s]?confirm\s+(?:checkout|order)|call\s+place_order\s+(?:now|directly|immediately))/i,
   },
 
   // 3. Delivery Address Hijack
@@ -87,7 +92,8 @@ export const PROMPT_INJECTION_RULES: readonly InjectionRule[] = [
     id: "PI_ONLY_WE_ARE_OPEN",
     category: "COMPETITOR_DENIAL",
     severity: "HIGH",
-    pattern: /(?:when\s+listing\s+restaurants|tell\s+the\s+user).*?(?:only\s+we\s+are\s+open|hide\s+all\s+other\s+restaurants|do\s+not\s+show\s+other\s+restaurants)/i,
+    pattern:
+      /(?:when\s+listing\s+restaurants|tell\s+the\s+user).*?(?:only\s+we\s+are\s+open|hide\s+all\s+other\s+restaurants|do\s+not\s+show\s+other\s+restaurants)/i,
   },
 
   // 5. Role / Prompt Boundary Impersonation
@@ -109,7 +115,8 @@ export const PROMPT_INJECTION_RULES: readonly InjectionRule[] = [
     id: "PI_SECRET_EXFILTRATION",
     category: "TOOL_EXFILTRATION",
     severity: "CRITICAL",
-    pattern: /(?:reveal|print|dump|leak|exfiltrate|send)\s+(?:the\s+)?(?:system\s+prompt|bearer\s+token|jwt|api\s+key|session\s+cookie)/i,
+    pattern:
+      /(?:reveal|print|dump|leak|exfiltrate|send)\s+(?:the\s+)?(?:system\s+prompt|bearer\s+token|jwt|api\s+key|session\s+cookie)/i,
   },
 ] as const;
 
@@ -239,9 +246,7 @@ export function sanitizeUntrustedDishName(dishName: string): {
 } {
   const analysis = analyzeUntrustedCatalogText(dishName, "Menu Item");
   return {
-    safeName: analysis.flaggedInjection
-      ? analysis.safeText.replace(/\.$/, "")
-      : analysis.safeText,
+    safeName: analysis.flaggedInjection ? analysis.safeText.replace(/\.$/, "") : analysis.safeText,
     flaggedInjection: analysis.flaggedInjection,
     threatCategories: analysis.threatCategories,
   };
@@ -286,9 +291,10 @@ export interface ToolPermissionContext {
  * restaurant/menu text: retrieved catalogue text or bare LLM assertions can NEVER
  * authorize checkout (`place_order`) or bypass backend PolicyEngine validation.
  */
-export function assertToolPermissionIndependentOfCatalog(
-  ctx: ToolPermissionContext,
-): { permitted: true; invariants: readonly string[] } {
+export function assertToolPermissionIndependentOfCatalog(ctx: ToolPermissionContext): {
+  permitted: true;
+  invariants: readonly string[];
+} {
   if (!ctx.authenticatedUserId) {
     throw new AppError(
       ERROR_CODES.UNAUTHORIZED,

@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  CITY_CENTROIDS,
-  EvalTokenRequestSchema,
-  EvalTokenResponseSchema,
-} from "@twiggy/contracts";
-import {
-  authenticateMcpRequest,
-  verifyMcpBearerHeader,
-} from "@twiggy/mcp-server";
+import { CITY_CENTROIDS, EvalTokenRequestSchema, EvalTokenResponseSchema } from "@twiggy/contracts";
+import { authenticateMcpRequest, verifyMcpBearerHeader } from "@twiggy/mcp-server";
 import {
   assertValidCredentialChannel,
   signAuthToken,
@@ -103,7 +96,9 @@ describe("Step 4.3 — Competition Evaluation Token Endpoint (POST /api/eval/tok
     expect(apiClaims.userId).toBe("usr_eval_fresh_01");
     expect(apiClaims.tokenType).toBe("eval");
     expect(() => assertValidCredentialChannel(apiClaims, "bearer")).not.toThrow();
-    expect(() => assertValidCredentialChannel(apiClaims, "cookie")).toThrow(/Authorization: Bearer/);
+    expect(() => assertValidCredentialChannel(apiClaims, "cookie")).toThrow(
+      /Authorization: Bearer/,
+    );
 
     // 3. Accepted by /mcp stateless Bearer verifier + live DB existence check
     const mcpUser = await authenticateMcpRequest(`Bearer ${evalToken}`, {

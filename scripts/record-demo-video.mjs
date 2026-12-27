@@ -23,7 +23,9 @@ async function checkServers() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       console.log(`[ok] ${label} is reachable`);
     } catch (err) {
-      throw new Error(`${label} is not running at ${url}. Start pnpm dev:api and pnpm dev:web first. (${err.message})`);
+      throw new Error(
+        `${label} is not running at ${url}. Start pnpm dev:api and pnpm dev:web first. (${err.message})`,
+      );
     }
   }
 }
@@ -68,7 +70,9 @@ async function setBanner(page, stepNum, title, subtitle) {
 async function smoothScroll(page, deltaY, steps = 8, pauseMs = 120) {
   const step = Math.round(deltaY / steps);
   for (let i = 0; i < steps; i++) {
-    await page.evaluate((y) => window.scrollBy({ top: y, behavior: "smooth" }), step).catch(() => {});
+    await page
+      .evaluate((y) => window.scrollBy({ top: y, behavior: "smooth" }), step)
+      .catch(() => {});
     await wait(pauseMs);
   }
 }
@@ -100,7 +104,12 @@ async function main() {
     // SCENE 1: Editorial Home + Mood-to-Meal AI Studio + Weather Contextual Picks
     await page.goto(`${WEB_URL}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "01", "Editorial Home & AI Mood Studio", "120 kitchens, 3,000 real-photo dishes, Sensory Mood-to-Meal Studio & Weather Cravings.");
+    await setBanner(
+      page,
+      "01",
+      "Editorial Home & AI Mood Studio",
+      "120 kitchens, 3,000 real-photo dishes, Sensory Mood-to-Meal Studio & Weather Cravings.",
+    );
     await wait(2400);
     await smoothScroll(page, 620);
     await wait(1600);
@@ -114,7 +123,12 @@ async function main() {
     // SCENE 2: Sign Up & 6-Step Dietary/Allergen/Budget Onboarding
     await page.goto(`${WEB_URL}/register`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "02", "Account Creation & 6-Step Safety Profile", "Setting Vegetarian diet, Peanut allergy guardrail & Rs 500 default budget.");
+    await setBanner(
+      page,
+      "02",
+      "Account Creation & 6-Step Safety Profile",
+      "Setting Vegetarian diet, Peanut allergy guardrail & Rs 500 default budget.",
+    );
     await page.getByPlaceholder("Aarav Sharma").fill("Vignesh Demo");
     await page.getByPlaceholder("aarav@example.com").fill(demoEmail);
     await page.getByPlaceholder("+91 98765 43210").fill("+91 98765 43210");
@@ -124,11 +138,18 @@ async function main() {
     await page.getByRole("button", { name: /Create account/i }).click();
     await page.waitForURL(/\/onboarding/, { timeout: 30000 });
     await wait(900);
-    await setBanner(page, "02", "6-Step Dietary & Allergen Onboarding", "Saving city, address, Vegetarian profile, allergens & per-order budget.");
+    await setBanner(
+      page,
+      "02",
+      "6-Step Dietary & Allergen Onboarding",
+      "Saving city, address, Vegetarian profile, allergens & per-order budget.",
+    );
     await wait(900);
     await page.getByRole("button", { name: /Continue/i }).click();
     await wait(700);
-    await page.getByPlaceholder("Flat 402, Green Park Residency, Indiranagar").fill("Flat 402, Jubilee Hills, Hyderabad");
+    await page
+      .getByPlaceholder("Flat 402, Green Park Residency, Indiranagar")
+      .fill("Flat 402, Jubilee Hills, Hyderabad");
     await page.getByPlaceholder("560038").fill("500033");
     await page.getByRole("button", { name: /Continue/i }).click();
     await wait(700);
@@ -145,7 +166,12 @@ async function main() {
     // SCENE 3: All 3,000 Dishes Catalog with Real Photography
     await page.goto(`${WEB_URL}/dishes`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "03", "All 3,000 Dishes Live Catalog", "Real culinary photography, city/cuisine/diet/price filters & instant cart ordering.");
+    await setBanner(
+      page,
+      "03",
+      "All 3,000 Dishes Live Catalog",
+      "Real culinary photography, city/cuisine/diet/price filters & instant cart ordering.",
+    );
     await wait(2000);
     await safeAction("dishes-search", async () => {
       await page.getByPlaceholder(/Search dosa, biryani/i).fill("biryani");
@@ -157,7 +183,12 @@ async function main() {
     // SCENE 4: 120 Partner Kitchens & Grounded Menu Detail
     await page.goto(`${WEB_URL}/restaurants`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "04", "120 Partner Kitchens Across 6 Cities", "Deterministic Haversine ETA, Filter Drawer & honest allergen disclosures.");
+    await setBanner(
+      page,
+      "04",
+      "120 Partner Kitchens Across 6 Cities",
+      "Deterministic Haversine ETA, Filter Drawer & honest allergen disclosures.",
+    );
     await wait(1800);
     await safeAction("filter-drawer", async () => {
       await page.getByRole("button", { name: /Filters/i }).click();
@@ -165,19 +196,35 @@ async function main() {
       await page.getByRole("button", { name: /Show .* Restaurant/i }).click();
       await wait(900);
     });
-    await page.goto(`${WEB_URL}/restaurants/R001`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.goto(`${WEB_URL}/restaurants/R001`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60000,
+    });
     await wait(900);
-    await setBanner(page, "04", "Menu & Policy-Validated Add to Cart", "Adding an eligible dish from Chaat Hub 1 (R001) with live allergen notice.");
+    await setBanner(
+      page,
+      "04",
+      "Menu & Policy-Validated Add to Cart",
+      "Adding an eligible dish from Chaat Hub 1 (R001) with live allergen notice.",
+    );
     await wait(1500);
     await safeAction("menu-add-dish", async () => {
       await smoothScroll(page, 380);
-      await page.getByRole("button", { name: /^Add to Cart$/i }).first().click();
+      await page
+        .getByRole("button", { name: /^Add to Cart$/i })
+        .first()
+        .click();
       await wait(1500);
     });
 
     // SCENE 5: Global Ctrl+K AI Command Palette & Ambient Genie Orb
     await wait(900);
-    await setBanner(page, "05", "Global Ctrl+K AI Command Palette", "Instant natural-language search across 3,000 dishes & quick workspace jumps.");
+    await setBanner(
+      page,
+      "05",
+      "Global Ctrl+K AI Command Palette",
+      "Instant natural-language search across 3,000 dishes & quick workspace jumps.",
+    );
     await page.keyboard.press("Control+k");
     await wait(1200);
     await safeAction("cmdk-search", async () => {
@@ -190,7 +237,12 @@ async function main() {
     // SCENE 6: Flagship Genie AI Workspace & Neural Thinking Beam
     await page.goto(`${WEB_URL}/genie`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "06", "Genie AI 3-Panel Ordering Workspace", "Natural-language constraints, 5-node Neural Pipeline, Voice/Hinglish & Live Cart.");
+    await setBanner(
+      page,
+      "06",
+      "Genie AI 3-Panel Ordering Workspace",
+      "Natural-language constraints, 5-node Neural Pipeline, Voice/Hinglish & Live Cart.",
+    );
     await wait(1600);
     await safeAction("genie-turn", async () => {
       const box = page.getByLabel("Message Genie");
@@ -203,13 +255,20 @@ async function main() {
     // SCENE 7: Cart, Server Preview, Atomic Placement & Live SSE Order Tracking
     await page.goto(`${WEB_URL}/cart`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "07", "Cart, 300s Confirmation ID & Live Tracking", "Server-verified totals, single-use confirmationId & deterministic delivery simulator.");
+    await setBanner(
+      page,
+      "07",
+      "Cart, 300s Confirmation ID & Live Tracking",
+      "Server-verified totals, single-use confirmationId & deterministic delivery simulator.",
+    );
     await wait(1600);
     await safeAction("checkout-flow", async () => {
       await page.getByRole("link", { name: /Continue to Server Preview/i }).click();
       await page.waitForURL(/\/checkout/);
       await wait(1200);
-      await page.getByRole("button", { name: /Generate Server Preview & Confirmation ID/i }).click();
+      await page
+        .getByRole("button", { name: /Generate Server Preview & Confirmation ID/i })
+        .click();
       await wait(1800);
       const placeBtn = page.getByRole("button", { name: /Place Order/i });
       if (await placeBtn.isEnabled()) {
@@ -220,7 +279,12 @@ async function main() {
           await trackLink.click();
           await page.waitForURL(/\/orders\//);
           await wait(900);
-    await setBanner(page, "07", "Live SSE Order Tracking & Simulator", "Real-time PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED.");
+          await setBanner(
+            page,
+            "07",
+            "Live SSE Order Tracking & Simulator",
+            "Real-time PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED.",
+          );
           await wait(1800);
           const advBtn = page.getByRole("button", { name: /Advance/i }).first();
           if (await advBtn.isVisible()) {
@@ -234,7 +298,12 @@ async function main() {
     // SCENE 8: Dark MCP Inspector Playground (Live Bearer Auth + tools/list + search_restaurants)
     await page.goto(`${WEB_URL}/developer`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "08", "Dark MCP Inspector Playground (/mcp)", "1-click POST /api/eval/token -> live Streamable HTTP tools/list & search_restaurants.");
+    await setBanner(
+      page,
+      "08",
+      "Dark MCP Inspector Playground (/mcp)",
+      "1-click POST /api/eval/token -> live Streamable HTTP tools/list & search_restaurants.",
+    );
     await wait(1500);
     await safeAction("mcp-playground", async () => {
       await page.getByRole("button", { name: /Mint Eval Token/i }).click();
@@ -250,7 +319,12 @@ async function main() {
     // SCENE 9: Role-Gated WeEats Admin Operations Console
     await page.goto(`${WEB_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "09", "Role-Gated Admin Operations Console", "Live KPIs, SVG order performance rings, 6-city coverage, image library & audit trail.");
+    await setBanner(
+      page,
+      "09",
+      "Role-Gated Admin Operations Console",
+      "Live KPIs, SVG order performance rings, 6-city coverage, image library & audit trail.",
+    );
     await wait(2000);
     await safeAction("admin-tabs", async () => {
       await page.getByRole("button", { name: /Image Library/i }).click();
@@ -262,7 +336,12 @@ async function main() {
     // SCENE 10: Internal Evaluation Dashboard (40/40 + 15/15 + FA-01..04 + Walkthrough)
     await page.goto(`${WEB_URL}/evaluation`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await wait(900);
-    await setBanner(page, "10", "Reproducible Evaluation & Security Suite", "40/40 Official Intents, 15/15 Adversarial Traps, 0 Violations & 29/29 Walkthrough.");
+    await setBanner(
+      page,
+      "10",
+      "Reproducible Evaluation & Security Suite",
+      "40/40 Official Intents, 15/15 Adversarial Traps, 0 Violations & 29/29 Walkthrough.",
+    );
     await wait(2000);
     await safeAction("eval-tabs", async () => {
       await page.getByRole("tab", { name: /Adversarial Security/i }).click();
@@ -285,7 +364,22 @@ async function main() {
       // Convert .webm -> crisp shareable .mp4 using FFmpeg if installed
       const ff = spawnSync(
         "ffmpeg",
-        ["-y", "-i", webmDest, "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4Dest],
+        [
+          "-y",
+          "-i",
+          webmDest,
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "22",
+          "-pix_fmt",
+          "yuv420p",
+          "-movflags",
+          "+faststart",
+          mp4Dest,
+        ],
         { stdio: "inherit" },
       );
       if (ff.status === 0 && fs.existsSync(mp4Dest)) {

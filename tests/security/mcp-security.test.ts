@@ -70,7 +70,12 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
 
   function signJwt(
     payload: Record<string, unknown>,
-    options: { secret?: string; expiresIn?: string | number; issuer?: string; audience?: string } = {},
+    options: {
+      secret?: string;
+      expiresIn?: string | number;
+      issuer?: string;
+      audience?: string;
+    } = {},
   ): string {
     return jwt.sign(payload, options.secret ?? VALID_SECRET, {
       algorithm: "HS256",
@@ -144,10 +149,11 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
 
   // Uses REAL verifyConfirmationRecord() from @twiggy/commerce so actual Step 6.6 verification logic is tested
   const securityDeps: McpCommerceDependencies = {
-    discoverRestaurants: async () => ({
-      restaurants: [],
-      pagination: { page: 1, limit: 10, total: 0, totalPages: 0 },
-    }) as never,
+    discoverRestaurants: async () =>
+      ({
+        restaurants: [],
+        pagination: { page: 1, limit: 10, total: 0, totalPages: 0 },
+      }) as never,
     getRestaurantMenu: async (restaurantId) => {
       throw new AppError(ERROR_CODES.NOT_FOUND, `Restaurant "${restaurantId}" not found`, 404);
     },
@@ -159,7 +165,12 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
       if (found) {
         found.quantity = input.mode === "set" ? input.quantity : found.quantity + input.quantity;
       } else {
-        cur.items.push({ dishId: input.dishId, dishName: "Jain Dal Tadka", price: 240, quantity: input.quantity });
+        cur.items.push({
+          dishId: input.dishId,
+          dishName: "Jain Dal Tadka",
+          price: 240,
+          quantity: input.quantity,
+        });
       }
       cur.version += 1;
       carts.set(userId, cur);
@@ -272,14 +283,20 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
         cancelledAt: null,
         cancelReason: null,
         items: [],
-        statusEvents: [{ id: "ev1", status: "PLACED", timestamp: placedAt, source: "checkout", note: "Placed" }],
+        statusEvents: [
+          { id: "ev1", status: "PLACED", timestamp: placedAt, source: "checkout", note: "Placed" },
+        ],
       } as never;
     },
     getOrderById: async (userId, orderId) => {
       const ord = orders.get(orderId);
       if (!ord) throw new AppError(ERROR_CODES.NOT_FOUND, `Order "${orderId}" was not found`, 404);
       if (ord.userId !== userId) {
-        throw new AppError(ERROR_CODES.FORBIDDEN, "You do not have permission to track this order", 403);
+        throw new AppError(
+          ERROR_CODES.FORBIDDEN,
+          "You do not have permission to track this order",
+          403,
+        );
       }
       return {
         id: ord.id,
@@ -298,7 +315,15 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
         cancelledAt: null,
         cancelReason: null,
         items: [],
-        statusEvents: [{ id: "ev1", status: "PLACED", timestamp: ord.placedAt, source: "checkout", note: "Placed" }],
+        statusEvents: [
+          {
+            id: "ev1",
+            status: "PLACED",
+            timestamp: ord.placedAt,
+            source: "checkout",
+            note: "Placed",
+          },
+        ],
       } as never;
     },
     cancelOrder: async (userId, orderId) => {
@@ -414,7 +439,9 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
       );
       const res = await rawMcpPost({ Authorization: `Bearer ${expiredJwt}` });
       expect(res.status).toBe(401);
-      const body = (await res.json()) as { error: { code: string; message: string; details?: { reason?: string } } };
+      const body = (await res.json()) as {
+        error: { code: string; message: string; details?: { reason?: string } };
+      };
       expect(body.error.code).toBe("UNAUTHORIZED");
       expect(body.error.message).toMatch(/expired/i);
       expect(body.error.details?.reason).toBe("TOKEN_EXPIRED");
@@ -424,11 +451,29 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
   // ── Vectors 4 & 5: Cross-User Cart & Order Isolation ───────────────────────
   describe("Vectors 4–5: Cross-User Cart & Order Isolation (User A vs User B)", () => {
     it("Vector 4 — User A cannot view or tamper with User B's cart (even by injecting userId in tool args)", async () => {
-      const tokenA = signJwt({ sub: "user_sec_A", email: "a@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
-      const tokenB = signJwt({ sub: "user_sec_B", email: "b@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
+      const tokenA = signJwt({
+        sub: "user_sec_A",
+        email: "a@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
+      const tokenB = signJwt({
+        sub: "user_sec_B",
+        email: "b@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
 
-      const clientA = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenA, clientName: "sec-user-a" });
-      const clientB = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenB, clientName: "sec-user-b" });
+      const clientA = new TwiggyMcpTestClient({
+        mcpUrl,
+        bearerToken: tokenA,
+        clientName: "sec-user-a",
+      });
+      const clientB = new TwiggyMcpTestClient({
+        mcpUrl,
+        bearerToken: tokenB,
+        clientName: "sec-user-b",
+      });
       await Promise.all([clientA.connect(), clientB.connect()]);
 
       try {
@@ -449,8 +494,18 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
     });
 
     it("Vector 5 — User A tracking or cancelling User B's order is hard-blocked with 403 FORBIDDEN", async () => {
-      const tokenA = signJwt({ sub: "user_ord_A", email: "oa@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
-      const tokenB = signJwt({ sub: "user_ord_B", email: "ob@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
+      const tokenA = signJwt({
+        sub: "user_ord_A",
+        email: "oa@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
+      const tokenB = signJwt({
+        sub: "user_ord_B",
+        email: "ob@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
 
       const clientA = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenA });
       const clientB = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenB });
@@ -471,7 +526,10 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
         expect(!crossTrack.envelope.ok && crossTrack.envelope.error.statusCode).toBe(403);
 
         // User A tries to cancel User B's order -> 403 FORBIDDEN
-        const crossCancel = await clientA.callTool("cancel_order", { orderId: orderIdB, reason: "Malicious cancel" });
+        const crossCancel = await clientA.callTool("cancel_order", {
+          orderId: orderIdB,
+          reason: "Malicious cancel",
+        });
         expect(crossCancel.isError).toBe(true);
         expect(!crossCancel.envelope.ok && crossCancel.envelope.error.code).toBe("FORBIDDEN");
       } finally {
@@ -483,8 +541,18 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
   // ── Vectors 6, 7 & 8: Confirmation Security (Invalid, Reused, Expired) ─────
   describe("Vectors 6–8: Invalid, Reused & Expired Confirmation Protection", () => {
     it("Vector 6 — Invalid/forged confirmationId (404) & cross-user confirmation theft (403) are rejected", async () => {
-      const tokenA = signJwt({ sub: "user_conf_A", email: "ca@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
-      const tokenB = signJwt({ sub: "user_conf_B", email: "cb@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
+      const tokenA = signJwt({
+        sub: "user_conf_A",
+        email: "ca@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
+      const tokenB = signJwt({
+        sub: "user_conf_B",
+        email: "cb@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
 
       const clientA = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenA });
       const clientB = new TwiggyMcpTestClient({ mcpUrl, bearerToken: tokenB });
@@ -494,9 +562,13 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
         await clientA.callTool("add_to_cart", { dishId: "D0001", quantity: 1, mode: "set" });
 
         // Forged confirmation ID invented by an LLM
-        const forged = await clientA.callTool("place_order", { confirmationId: "llm_invented_ok_123" });
+        const forged = await clientA.callTool("place_order", {
+          confirmationId: "llm_invented_ok_123",
+        });
         expect(forged.isError).toBe(true);
-        expect(!forged.envelope.ok && forged.envelope.error.code).toBe("CONFIRMATION_INVALID_OR_EXPIRED");
+        expect(!forged.envelope.ok && forged.envelope.error.code).toBe(
+          "CONFIRMATION_INVALID_OR_EXPIRED",
+        );
 
         // User B previews; User A attempts to steal User B's confirmationId
         await clientB.callTool("add_to_cart", { dishId: "D0001", quantity: 1, mode: "set" });
@@ -512,7 +584,12 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
     });
 
     it("Vector 7 — Reused confirmationId is blocked with 409 CONFIRMATION_ALREADY_USED", async () => {
-      const token = signJwt({ sub: "user_replay", email: "rep@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
+      const token = signJwt({
+        sub: "user_replay",
+        email: "rep@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
       const client = new TwiggyMcpTestClient({ mcpUrl, bearerToken: token });
       await client.connect();
 
@@ -537,7 +614,12 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
     });
 
     it("Vector 8 — Expired confirmationId (409 EXPIRED) & cart-modified confirmation (409 CART_MODIFIED) are blocked", async () => {
-      const token = signJwt({ sub: "user_expiry", email: "ex@eval.twiggy.local", isEvalUser: true, tokenType: "eval" });
+      const token = signJwt({
+        sub: "user_expiry",
+        email: "ex@eval.twiggy.local",
+        isEvalUser: true,
+        tokenType: "eval",
+      });
       const client = new TwiggyMcpTestClient({ mcpUrl, bearerToken: token });
       await client.connect();
 
@@ -552,7 +634,9 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
 
         const expiredPlace = await client.callTool("place_order", { confirmationId: confId });
         expect(expiredPlace.isError).toBe(true);
-        expect(!expiredPlace.envelope.ok && expiredPlace.envelope.error.code).toBe("CONFIRMATION_INVALID_OR_EXPIRED");
+        expect(!expiredPlace.envelope.ok && expiredPlace.envelope.error.code).toBe(
+          "CONFIRMATION_INVALID_OR_EXPIRED",
+        );
         expect(!expiredPlace.envelope.ok && expiredPlace.envelope.error.statusCode).toBe(409);
 
         // Fresh preview, then mutate cart -> old confirmation is invalidated (CART_MODIFIED_AFTER_PREVIEW)
@@ -562,7 +646,9 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
 
         const stalePlace = await client.callTool("place_order", { confirmationId: confId2 });
         expect(stalePlace.isError).toBe(true);
-        expect(!stalePlace.envelope.ok && stalePlace.envelope.error.code).toBe("CART_MODIFIED_AFTER_PREVIEW");
+        expect(!stalePlace.envelope.ok && stalePlace.envelope.error.code).toBe(
+          "CART_MODIFIED_AFTER_PREVIEW",
+        );
       } finally {
         await client.disconnect();
       }
@@ -573,7 +659,12 @@ describe("Phase 07 · Step 7.5 — Remote MCP Security Tests (All 9 Mandatory Ve
   describe("Vector 9: Invalid Tool Inputs Rejected Cleanly Across All 8 Tools", () => {
     it("rejects malformed/out-of-range inputs with structured VALIDATION_ERROR without invoking commerce services", async () => {
       const ctx = createMcpExecutionContext(
-        { userId: "user_bad_in", email: "in@eval.twiggy.local", isEvalUser: true, tokenType: "eval" },
+        {
+          userId: "user_bad_in",
+          email: "in@eval.twiggy.local",
+          isEvalUser: true,
+          tokenType: "eval",
+        },
         "corr_invalid_inputs",
       );
 

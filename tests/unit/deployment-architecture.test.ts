@@ -25,7 +25,8 @@ describe("Phase 12 · Step 12.1 — Production Deployment Architecture & URL Top
       apiUrl: "https://twiggy-api.up.railway.app",
       mcpUrl: "https://twiggy-api.up.railway.app/mcp",
       corsOrigins: ["https://twiggy-genie.vercel.app"],
-      databaseUrl: "postgresql://owner:secret@ep-prod-pooler.aws.neon.tech/twiggy_prod?sslmode=require",
+      databaseUrl:
+        "postgresql://owner:secret@ep-prod-pooler.aws.neon.tech/twiggy_prod?sslmode=require",
       directUrl: "postgresql://owner:secret@ep-prod.aws.neon.tech/twiggy_prod?sslmode=require",
     });
 

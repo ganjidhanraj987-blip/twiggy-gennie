@@ -64,9 +64,7 @@ export async function orchestrateCartAction(params: {
       stepIndex: params.toolTraces.length,
       toolCallId: `tc_view_cart_${t0}`,
       toolName: "view_cart",
-      args: hasOverrides
-        ? { requestedBudget: params.constraints.requestedBudgetInr }
-        : {},
+      args: hasOverrides ? { requestedBudget: params.constraints.requestedBudgetInr } : {},
       ok: true,
       errorCode: null,
       durationMs: Math.max(0, Date.now() - t0),
@@ -83,8 +81,7 @@ export async function orchestrateCartAction(params: {
 
   const isRemove =
     params.interpretation.cartMutationKind === "remove" || params.constraints.quantity === 0;
-  const mode =
-    params.interpretation.cartMutationKind === "set_quantity" ? "set" : "increment";
+  const mode = params.interpretation.cartMutationKind === "set_quantity" ? "set" : "increment";
   const quantity = isRemove ? 0 : Math.max(1, params.constraints.quantity ?? 1);
   const t0 = Date.now();
 

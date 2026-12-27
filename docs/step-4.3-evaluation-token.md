@@ -4,11 +4,12 @@
 **Track:** India AI Open · Round 2 · AI Engineer (Build)  
 **Roadmap Position:** Phase 04 (Authentication & User Management) → Step 4.3  
 **Machine-Readable Contract:** `contracts/eval-token.contract.json`  
-**Visual Architecture:** `docs/assets/step_4_3_eval_token_flow.png`  
+**Visual Architecture:** `docs/assets/step_4_3_eval_token_flow.png`
 
 ---
 
 ## 1. Objective & Detailed Requirements (Element 1)
+
 Implement the exact mandatory competition evaluation contract required by the evaluator's 15 hidden ordering tasks and automated MCP test harness:
 
 ```http
@@ -27,6 +28,7 @@ Response (`200 OK`):
 Every call must atomically provision a brand-new isolated user (`isEvalUser = true`), profile, delivery anchor, and empty cart, and issue a Bearer token accepted directly by the remote `/mcp` Streamable HTTP server and protected `/api/*` endpoints.
 
 ## 2. Technical Architecture (Element 2)
+
 - **Isolated User Provisioning (`apps/api/src/services/evalTokenService.ts`):**
   - `prepareEvalUserProvisioning()` parses the payload through `EvalTokenRequestSchema`, normalizes allergen aliases (`"peanuts"` → `"peanut"`), defaults omitted/null budget to `₹500` (matching 39/40 sample intents), resolves deterministic `CITY_CENTROIDS[city]` coordinates, and creates a collision-free synthetic email (`eval_<hex>@eval.twiggy.local`).
   - `issueEvaluationToken()` atomically inserts `User` (`isEvalUser: true`, non-login password sentinel) + `UserProfile` (`onboardingCompleted: true`) + `UserAddress` + `Cart` (`version: 1`) inside `withTransaction()`, then signs a 24-hour HS256 JWT with `tokenType: "eval"`.
@@ -35,6 +37,7 @@ Every call must atomically provision a brand-new isolated user (`isEvalUser = tr
   - Accepts `"eval"` and `"bearer"` tokens while rejecting missing/invalid/expired tokens, deleted users, and browser cookie `"session"` tokens before calling `reply.hijack()`.
 
 ## 3. File & Folder Structure Added/Updated in Step 4.3 (Element 3)
+
 - Shared contracts:
   - Cleaned & hardened `packages/contracts/src/schemas.ts` (deduplicated type exports + resilient `EvalTokenRequestSchema` normalization)
 - Backend API (`apps/api`):
@@ -48,6 +51,7 @@ Every call must atomically provision a brand-new isolated user (`isEvalUser = tr
   - `tests/unit/eval-token.test.ts`, `contracts/eval-token.contract.json`, `docs/assets/step_4_3_eval_token_flow.png`, `docs/step-4.3-evaluation-token.md`, `scripts/validate_eval_token.py`
 
 ## 4. Security & Isolation Guarantees (Element 8)
+
 - **Strict Per-Task Isolation:** Calling `POST /api/eval/token` twice with identical parameters always creates two distinct PostgreSQL `users` and two separate `carts` — eliminating cross-test state contamination.
 - **Channel Separation:** `tokenType: "eval"` tokens work on `Authorization: Bearer` for `/mcp` and `/api/*`, are rejected if placed inside a browser cookie (`twiggy_session`), and eval accounts are blocked from `/api/auth/login`.
 - **No Browser Session Leakage into `/mcp`:** `verifyMcpBearerHeader()` explicitly rejects `tokenType: "session"` tokens so MCP clients must authenticate with dedicated Bearer or eval tokens.
@@ -75,4 +79,5 @@ Invoke-RestMethod -Method Get -Uri "http://localhost:4000/api/profile" `
 ```
 
 ## 6. Next-Step Dependencies (Element 10)
+
 - **Next Step (Step 4.4 — User Profile Settings & Phase 04 Sign-Off):** Build the full `/profile` settings experience covering profile editing, dietary/allergen updates, multi-address management (`GET`/`POST`/`PATCH`/`DELETE /api/addresses`), default budget, confirmed preference history (`GET`/`POST`/`DELETE /api/preferences`), and account password/security controls.

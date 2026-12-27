@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Inbox } from "lucide-react";
@@ -28,7 +28,9 @@ export function EmptyState({
         {icon ?? <Inbox className="h-5 w-5" />}
       </div>
       <h3 className="mt-3 text-sm font-bold text-twiggy-charcoal">{title}</h3>
-      {description && <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-600">{description}</p>}
+      {description && (
+        <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-600">{description}</p>
+      )}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );

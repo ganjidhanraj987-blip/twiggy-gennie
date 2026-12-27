@@ -121,7 +121,10 @@ describe("Step 5.3 — Deterministic Delivery Estimation & Cross-Surface ETA Par
     for (const item of discovered.restaurants) {
       const sourceRest = catalog.find((r) => r.id === item.id)!;
       const menu = buildRestaurantMenu(sourceRest, {}, userCtx, cfg);
-      const origin = resolveCustomerDeliveryOrigin({ targetCity: "Bengaluru", userContext: userCtx });
+      const origin = resolveCustomerDeliveryOrigin({
+        targetCity: "Bengaluru",
+        userContext: userCtx,
+      });
       const direct = estimateDeliveryForCoordinates({
         preparationMinutes: item.minPrepMinutes,
         origin,

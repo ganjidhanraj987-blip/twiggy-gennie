@@ -24,7 +24,8 @@ export const DATASET_CUISINES = [
 
 export type DatasetCuisine = (typeof DATASET_CUISINES)[number];
 
-export type DiscoverySortOption = "rating_desc" | "eta_asc" | "price_asc" | "price_desc" | "name_asc";
+export type DiscoverySortOption =
+  "rating_desc" | "eta_asc" | "price_asc" | "price_desc" | "name_asc";
 export type DiscoverySpiceFilter = "any" | "mild" | "medium" | "spicy";
 
 export interface DiscoveryFilterState {
@@ -241,7 +242,10 @@ export function parseDiscoveryFiltersFromSearchParams(
 
   const rawSort = params.get("sort");
   const sortBy: DiscoverySortOption =
-    rawSort === "eta_asc" || rawSort === "price_asc" || rawSort === "price_desc" || rawSort === "name_asc"
+    rawSort === "eta_asc" ||
+    rawSort === "price_asc" ||
+    rawSort === "price_desc" ||
+    rawSort === "name_asc"
       ? rawSort
       : "rating_desc";
 

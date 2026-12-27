@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -7,12 +7,7 @@ import { cn } from "../../lib/utils";
 
 export function Footer({ className }: { className?: string }) {
   return (
-    <footer
-      className={cn(
-        "border-t border-slate-200 bg-white text-xs text-slate-600",
-        className,
-      )}
-    >
+    <footer className={cn("border-t border-slate-200 bg-white text-xs text-slate-600", className)}>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-twiggy-forest text-white">

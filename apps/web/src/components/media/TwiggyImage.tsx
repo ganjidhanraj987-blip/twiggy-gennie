@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -75,7 +75,10 @@ export function TwiggyImage({
           onError={() => {
             if (src !== visual.fallbackSrc) setSrc(visual.fallbackSrc);
           }}
-          className={cn("h-full w-full object-cover transition-transform duration-300", imageClassName)}
+          className={cn(
+            "h-full w-full object-cover transition-transform duration-300",
+            imageClassName,
+          )}
         />
       )}
 

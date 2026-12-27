@@ -66,7 +66,10 @@ export interface DatabaseBackupPolicy {
 }
 
 export const DATABASE_BACKUP_STRATEGY: DatabaseBackupPolicy = {
-  providerTargets: ["Neon PostgreSQL 16 (branching + PITR)", "Supabase PostgreSQL 16 (daily + PITR)"],
+  providerTargets: [
+    "Neon PostgreSQL 16 (branching + PITR)",
+    "Supabase PostgreSQL 16 (daily + PITR)",
+  ],
   pitrWindowDays: 7,
   logicalDumpScheduleCron: "0 2 * * *",
   logicalDumpRetentionDays: 14,
@@ -97,7 +100,9 @@ export function resolveCorsOrigins(
     }
     for (const origin of entries) {
       if (origin === "*") {
-        throw new Error(`${appEnv} CORS_ORIGIN cannot contain wildcard '*' with credentials enabled.`);
+        throw new Error(
+          `${appEnv} CORS_ORIGIN cannot contain wildcard '*' with credentials enabled.`,
+        );
       }
       if (!origin.startsWith("https://")) {
         throw new Error(`${appEnv} CORS_ORIGIN entry "${origin}" must use https://.`);
@@ -174,7 +179,8 @@ export function evaluateProductionReadinessConfig(
     });
   }
 
-  const appEnv: AppEnv = parsedEnv?.APP_ENV ?? ((rawEnv.APP_ENV ?? rawEnv.NODE_ENV ?? "development") as AppEnv);
+  const appEnv: AppEnv =
+    parsedEnv?.APP_ENV ?? ((rawEnv.APP_ENV ?? rawEnv.NODE_ENV ?? "development") as AppEnv);
 
   // 2. Database credentials (TLS + non-localhost + DIRECT_URL recommended)
   const dbUrl = rawEnv.DATABASE_URL ?? "";
@@ -185,15 +191,21 @@ export function evaluateProductionReadinessConfig(
     !/localhost|127\.0\.0\.1/i.test(dbUrl) &&
     !WEAK_PLACEHOLDER_RE.test(dbUrl);
   if (!dbOk) {
-    errors.push("Database credentials must use a non-local TLS PostgreSQL URL (sslmode=require) with real password.");
+    errors.push(
+      "Database credentials must use a non-local TLS PostgreSQL URL (sslmode=require) with real password.",
+    );
   }
   if (!directUrl || !directUrl.includes("sslmode=require")) {
-    warnings.push("DIRECT_URL with sslmode=require is recommended for Prisma migrations & pg_dump backups.");
+    warnings.push(
+      "DIRECT_URL with sslmode=require is recommended for Prisma migrations & pg_dump backups.",
+    );
   }
   checks.push({
     control: "database_credentials",
     passed: dbOk,
-    detail: dbOk ? "TLS-enforced remote PostgreSQL credentials configured" : "Invalid or non-TLS DATABASE_URL",
+    detail: dbOk
+      ? "TLS-enforced remote PostgreSQL credentials configured"
+      : "Invalid or non-TLS DATABASE_URL",
   });
 
   // 3. AI API key
@@ -205,7 +217,9 @@ export function evaluateProductionReadinessConfig(
   ].filter((k): k is string => Boolean(k && k.trim().length >= 16 && !WEAK_PLACEHOLDER_RE.test(k)));
   const aiOk = llmKeys.length > 0;
   if (!aiOk) {
-    errors.push("At least one valid non-placeholder LLM provider API key must be configured in production.");
+    errors.push(
+      "At least one valid non-placeholder LLM provider API key must be configured in production.",
+    );
   }
   checks.push({
     control: "ai_api_key",
@@ -214,20 +228,27 @@ export function evaluateProductionReadinessConfig(
   });
 
   // 4. Session secrets (COOKIE_SECRET)
-  const cookieOk = isStrongSecret(rawEnv.COOKIE_SECRET) && rawEnv.COOKIE_SECRET !== rawEnv.JWT_SECRET;
+  const cookieOk =
+    isStrongSecret(rawEnv.COOKIE_SECRET) && rawEnv.COOKIE_SECRET !== rawEnv.JWT_SECRET;
   if (!cookieOk) {
-    errors.push("COOKIE_SECRET must be >= 32 high-entropy characters, non-placeholder, and distinct from JWT_SECRET.");
+    errors.push(
+      "COOKIE_SECRET must be >= 32 high-entropy characters, non-placeholder, and distinct from JWT_SECRET.",
+    );
   }
   checks.push({
     control: "session_secrets",
     passed: cookieOk,
-    detail: cookieOk ? "High-entropy COOKIE_SECRET distinct from JWT_SECRET" : "Weak or colliding COOKIE_SECRET",
+    detail: cookieOk
+      ? "High-entropy COOKIE_SECRET distinct from JWT_SECRET"
+      : "Weak or colliding COOKIE_SECRET",
   });
 
   // 5. Token signing secrets (JWT_SECRET)
   const jwtOk = isStrongSecret(rawEnv.JWT_SECRET) && rawEnv.JWT_SECRET !== rawEnv.COOKIE_SECRET;
   if (!jwtOk) {
-    errors.push("JWT_SECRET must be >= 32 high-entropy characters, non-placeholder, and distinct from COOKIE_SECRET.");
+    errors.push(
+      "JWT_SECRET must be >= 32 high-entropy characters, non-placeholder, and distinct from COOKIE_SECRET.",
+    );
   }
   checks.push({
     control: "token_signing_secrets",
@@ -247,7 +268,9 @@ export function evaluateProductionReadinessConfig(
   checks.push({
     control: "cors",
     passed: corsOk,
-    detail: corsOk ? `Strict HTTPS CORS allowlist (${corsOrigins.join(", ")})` : "Invalid production CORS_ORIGIN",
+    detail: corsOk
+      ? `Strict HTTPS CORS allowlist (${corsOrigins.join(", ")})`
+      : "Invalid production CORS_ORIGIN",
   });
 
   // 7. MCP authentication & persistent Streamable HTTP URL

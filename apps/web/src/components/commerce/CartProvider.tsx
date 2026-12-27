@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, {
   createContext,
@@ -10,11 +10,7 @@ import React, {
   useState,
 } from "react";
 import type { CartView } from "@twiggy/contracts";
-import {
-  CART_UPDATED_EVENT,
-  cartApi,
-  type CartUpdatedEventDetail,
-} from "../../lib/api";
+import { CART_UPDATED_EVENT, cartApi, type CartUpdatedEventDetail } from "../../lib/api";
 import { useAuth } from "../auth/AuthProvider";
 
 export interface CartContextValue {

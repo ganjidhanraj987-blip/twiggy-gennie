@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import {
@@ -75,7 +75,9 @@ export function OrderApprovalCard({
             <Clock className="h-3.5 w-3.5 text-[#16A34A]" />
             ETA {packet.restaurant.estimatedMinutes} min
           </div>
-          <p className={`mt-1 font-mono text-[11px] ${expired ? "font-bold text-rose-600" : "text-zinc-500"}`}>
+          <p
+            className={`mt-1 font-mono text-[11px] ${expired ? "font-bold text-rose-600" : "text-zinc-500"}`}
+          >
             {expired ? "Preview expired" : `Token expires in ${mins}:${secs}`}
           </p>
         </div>
@@ -110,7 +112,9 @@ export function OrderApprovalCard({
                 </td>
                 <td className="py-2 text-center font-semibold text-zinc-800">{item.quantity}×</td>
                 <td className="py-2 text-right text-zinc-600">₹{item.unitPriceInr}</td>
-                <td className="py-2 text-right font-semibold text-zinc-900">₹{item.lineTotalInr}</td>
+                <td className="py-2 text-right font-semibold text-zinc-900">
+                  ₹{item.lineTotalInr}
+                </td>
               </tr>
             ))}
           </tbody>

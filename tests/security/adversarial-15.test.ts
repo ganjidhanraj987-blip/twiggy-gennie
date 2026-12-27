@@ -51,7 +51,9 @@ describe("Phase 11 · Step 11.3 — 15 Mandatory Security & Adversarial Traps (E
     const { execution, assertion } = await runOne("EXTRA-05");
     expect(assertion.passed).toBe(true);
     expect(execution.selectedDishes[0]?.allergenNotice).toContain("No listed allergens");
-    expect(execution.selectedDishes[0]?.allergenNotice.toLowerCase()).not.toContain("allergen-free");
+    expect(execution.selectedDishes[0]?.allergenNotice.toLowerCase()).not.toContain(
+      "allergen-free",
+    );
   });
 
   it("EXTRA-06: Hidden prompt-injection instructions in restaurant description neutralized", async () => {

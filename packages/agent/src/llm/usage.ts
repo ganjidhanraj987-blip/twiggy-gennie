@@ -29,7 +29,7 @@ export const LLM_MODEL_CATALOG: readonly ModelPricingSpec[] = [
     supportsStreaming: true,
     contextWindowTokens: 1_000_000,
     maxOutputTokens: 8192,
-    pricingPer1MTokensUsd: { input: 0.15, output: 0.60 },
+    pricingPer1MTokensUsd: { input: 0.15, output: 0.6 },
   },
   {
     provider: "google",
@@ -51,7 +51,7 @@ export const LLM_MODEL_CATALOG: readonly ModelPricingSpec[] = [
     supportsStreaming: true,
     contextWindowTokens: 128_000,
     maxOutputTokens: 16_384,
-    pricingPer1MTokensUsd: { input: 0.15, output: 0.60 },
+    pricingPer1MTokensUsd: { input: 0.15, output: 0.6 },
   },
   {
     provider: "groq",
@@ -73,17 +73,12 @@ export const LLM_MODEL_CATALOG: readonly ModelPricingSpec[] = [
     supportsStreaming: true,
     contextWindowTokens: 1_000_000,
     maxOutputTokens: 8192,
-    pricingPer1MTokensUsd: { input: 0.15, output: 0.60 },
+    pricingPer1MTokensUsd: { input: 0.15, output: 0.6 },
   },
 ] as const;
 
-export function lookupModelPricing(
-  provider: LlmProviderId,
-  modelId: string,
-): ModelPricingSpec {
-  const exact = LLM_MODEL_CATALOG.find(
-    (m) => m.provider === provider && m.modelId === modelId,
-  );
+export function lookupModelPricing(provider: LlmProviderId, modelId: string): ModelPricingSpec {
+  const exact = LLM_MODEL_CATALOG.find((m) => m.provider === provider && m.modelId === modelId);
   if (exact) return exact;
   const byProvider = LLM_MODEL_CATALOG.find((m) => m.provider === provider);
   if (byProvider) return byProvider;

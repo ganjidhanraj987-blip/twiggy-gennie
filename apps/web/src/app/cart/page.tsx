@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -138,14 +138,15 @@ export default function CartPage() {
 
         <CheckoutStepper activeStage={activeStage} />
 
-        {error && <Alert variant="danger" title="Cart Notice">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Cart Notice">
+            {error}
+          </Alert>
+        )}
 
         {!cart || cart.items.length === 0 ? (
           <section className="flex flex-col items-center rounded-twiggy-xl border border-slate-200 bg-white px-6 py-12 text-center shadow-card">
-            <TwiggyImage
-              visual={emptyCartIllustration}
-              className="h-40 w-60 rounded-twiggy-lg"
-            />
+            <TwiggyImage visual={emptyCartIllustration} className="h-40 w-60 rounded-twiggy-lg" />
             <h2 className="mt-4 text-lg font-bold text-twiggy-charcoal">Your cart is empty</h2>
             <p className="mt-1 max-w-md text-xs text-slate-600">
               Ask Genie AI to curate a safe meal within your budget and ETA, or browse 120 verified

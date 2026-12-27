@@ -1,14 +1,7 @@
-'use client';
+"use client";
 
 import React from "react";
-import {
-  Clock,
-  History,
-  RotateCcw,
-  ShieldAlert,
-  ShieldCheck,
-  Store,
-} from "lucide-react";
+import { Clock, History, RotateCcw, ShieldAlert, ShieldCheck, Store } from "lucide-react";
 import type { UsualOrderSuggestion } from "@twiggy/contracts";
 import { formatEtaMinutes, formatInr } from "../../design-system";
 import { FoodBadge } from "../food/FoodBadge";
@@ -42,9 +35,7 @@ export function UsualOrderCard({
             <History className="h-3 w-3 text-twiggy-fresh" />
             Preference Memory · Ordered {suggestion.orderCount}×
           </span>
-          <h3 className="mt-1.5 text-sm font-bold text-twiggy-charcoal">
-            {suggestion.promptText}
-          </h3>
+          <h3 className="mt-1.5 text-sm font-bold text-twiggy-charcoal">{suggestion.promptText}</h3>
           <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-600 tabular-nums">
             <Store className="h-3.5 w-3.5 text-twiggy-fresh" />
             <span>
@@ -71,10 +62,7 @@ export function UsualOrderCard({
           const blocked = item.status === "BLOCKED_BY_SAFETY_POLICY";
           const unavailable = item.status === "UNAVAILABLE";
           return (
-            <li
-              key={item.dishId}
-              className="flex flex-wrap items-start justify-between gap-2 py-2"
-            >
+            <li key={item.dishId} className="flex flex-wrap items-start justify-between gap-2 py-2">
               <div className="min-w-0 flex-1">
                 <p
                   className={

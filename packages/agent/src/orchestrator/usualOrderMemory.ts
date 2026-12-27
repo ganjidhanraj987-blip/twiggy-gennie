@@ -226,8 +226,7 @@ export function verifyUsualOrderCandidates(params: {
           allergens: [...liveDish.allergens],
           allergenNotice: liveDish.allergenNotice,
           policyViolationCode: dishAvail.code ?? "DISH_UNAVAILABLE",
-          policyViolationReason:
-            dishAvail.reason ?? `${liveDish.name} is currently unavailable.`,
+          policyViolationReason: dishAvail.reason ?? `${liveDish.name} is currently unavailable.`,
         });
         continue;
       }
@@ -374,9 +373,7 @@ export function verifyUsualOrderCandidates(params: {
 /**
  * Formats a concise conversational Genie reply for a usual-order query.
  */
-export function formatUsualOrderAssistantReply(
-  response: UsualOrderResponse,
-): string {
+export function formatUsualOrderAssistantReply(response: UsualOrderResponse): string {
   if (response.suggestions.length === 0) {
     return response.matchedQuery
       ? `I couldn't find any past confirmed orders from "${response.matchedQuery}". Tell me what you'd like to eat and I'll search live restaurants for you!`

@@ -195,7 +195,11 @@ export async function setDefaultUserAddress(
 export async function deleteUserAddress(
   userId: string,
   addressId: string,
-): Promise<{ deletedId: string; promotedDefaultId: string | null; invalidatedConfirmations: number }> {
+): Promise<{
+  deletedId: string;
+  promotedDefaultId: string | null;
+  invalidatedConfirmations: number;
+}> {
   return withTransaction(async (tx) => {
     const existing = await tx.userAddress.findFirst({
       where: { id: addressId, userId },

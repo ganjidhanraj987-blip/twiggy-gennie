@@ -23,8 +23,10 @@ export const EVALUATOR_Q2_ASK_VS_ACT_GUIDE = {
 const JAIN_VS_VEG_AMBIGUITY_RE =
   /(?:\b(?:jain\s+or\s+(?:regular\s+)?veg|veg(?:etarian)?\s+or\s+jain|pure\s+veg|sattvic|satvik|no\s+onion(?:\s+(?:and|or|\/)\s+garlic)?|without\s+onion(?:\s+(?:and|or|\/)\s+garlic)?|bina\s+pyaaz)\b)/i;
 
-const EXPLICIT_JAIN_CHOICE_RE = /\b(strict\s+jain|jain\s+(?:meal|food|lunch|dinner|only|thali|dal|biryani|pulao))\b/i;
-const EXPLICIT_REGULAR_VEG_CHOICE_RE = /\b(regular\s+veg(?:etarian)?|normal\s+veg(?:etarian)?|standard\s+veg(?:etarian)?)\b/i;
+const EXPLICIT_JAIN_CHOICE_RE =
+  /\b(strict\s+jain|jain\s+(?:meal|food|lunch|dinner|only|thali|dal|biryani|pulao))\b/i;
+const EXPLICIT_REGULAR_VEG_CHOICE_RE =
+  /\b(regular\s+veg(?:etarian)?|normal\s+veg(?:etarian)?|standard\s+veg(?:etarian)?)\b/i;
 
 /**
  * Enforces the strict single-question invariant: never returns two chained questions.
@@ -110,7 +112,8 @@ export function evaluateClarificationNeed(params: {
         interpretation.intent === "cancel_order"
           ? "Which order ID would you like me to cancel?"
           : "Which order ID would you like me to track?",
-      rationale: "Tracking or cancelling requires a concrete orderId (none found in message or conversation memory).",
+      rationale:
+        "Tracking or cancelling requires a concrete orderId (none found in message or conversation memory).",
       missingDimensions: ["orderId"],
       options: [],
     });
@@ -121,11 +124,22 @@ export function evaluateClarificationNeed(params: {
     return makeAskDecision({
       trigger: "MISSING_CART_REFERENCE",
       question: "Your cart is currently empty — which dish would you like to order two of?",
-      rationale: "Quantity adjustment requested without an active cart item or prior recommended dish.",
+      rationale:
+        "Quantity adjustment requested without an active cart item or prior recommended dish.",
       missingDimensions: ["targetDish"],
       options: [
-        { id: "opt_biryani", label: "2× Veg Biryani", value: "veg biryani", replyText: "Order 2 veg biryanis" },
-        { id: "opt_dosa", label: "2× Masala Dosa", value: "masala dosa", replyText: "Order 2 masala dosas" },
+        {
+          id: "opt_biryani",
+          label: "2× Veg Biryani",
+          value: "veg biryani",
+          replyText: "Order 2 veg biryanis",
+        },
+        {
+          id: "opt_dosa",
+          label: "2× Masala Dosa",
+          value: "masala dosa",
+          replyText: "Order 2 masala dosas",
+        },
       ],
     });
   }
@@ -171,16 +185,43 @@ export function evaluateClarificationNeed(params: {
         : "What cuisine or dish are you in the mood for today?",
       rationale:
         "Request contains no actionable dish, cuisine, restaurant, spice, or budget signal; asking one crisp question prevents irrelevant tool calls.",
-      missingDimensions: isVegProfile ? ["diet_strictness", "cuisine_or_dish"] : ["cuisine_or_dish"],
+      missingDimensions: isVegProfile
+        ? ["diet_strictness", "cuisine_or_dish"]
+        : ["cuisine_or_dish"],
       options: isVegProfile
         ? [
-            { id: "opt_jain", label: "Jain meal", value: "jain", replyText: "Get me a strict Jain meal" },
-            { id: "opt_veg", label: "Regular vegetarian meal", value: "veg", replyText: "Get me a regular vegetarian meal under ₹350" },
+            {
+              id: "opt_jain",
+              label: "Jain meal",
+              value: "jain",
+              replyText: "Get me a strict Jain meal",
+            },
+            {
+              id: "opt_veg",
+              label: "Regular vegetarian meal",
+              value: "veg",
+              replyText: "Get me a regular vegetarian meal under ₹350",
+            },
           ]
         : [
-            { id: "opt_biryani", label: "Biryani", value: "biryani", replyText: "Show me top biryani options" },
-            { id: "opt_south_indian", label: "South Indian", value: "South Indian", replyText: "Show me South Indian food under ₹300" },
-            { id: "opt_north_indian", label: "North Indian", value: "North Indian", replyText: "Show me North Indian food under ₹400" },
+            {
+              id: "opt_biryani",
+              label: "Biryani",
+              value: "biryani",
+              replyText: "Show me top biryani options",
+            },
+            {
+              id: "opt_south_indian",
+              label: "South Indian",
+              value: "South Indian",
+              replyText: "Show me South Indian food under ₹300",
+            },
+            {
+              id: "opt_north_indian",
+              label: "North Indian",
+              value: "North Indian",
+              replyText: "Show me North Indian food under ₹400",
+            },
           ],
     });
   }
@@ -197,7 +238,8 @@ export function evaluateClarificationNeed(params: {
     return makeAskDecision({
       trigger: "RESTAURANT_SWITCH_CONFLICT",
       question: `Your cart currently has items from ${state.activeRestaurantName} — should I replace your cart to order from ${constraints.restaurantNameHint}?`,
-      rationale: "Single-restaurant cart policy prevents mixing items across two restaurants without explicit user confirmation.",
+      rationale:
+        "Single-restaurant cart policy prevents mixing items across two restaurants without explicit user confirmation.",
       missingDimensions: ["replaceCartOnRestaurantMismatch"],
       options: [
         {
@@ -232,7 +274,8 @@ export function evaluateClarificationNeed(params: {
     return makeAskDecision({
       trigger: "DISH_SAFETY_ALTERNATIVE_CHOICE",
       question: `${blockingConflict.reason} Would you like me to search for ${blockingConflict.suggestedAlternativeQuery} instead?`,
-      rationale: "Requested dish directly violates saved dietary/allergen guardrails; offering a safe alternative in one question.",
+      rationale:
+        "Requested dish directly violates saved dietary/allergen guardrails; offering a safe alternative in one question.",
       missingDimensions: ["safe_alternative_confirmation"],
       options: [
         {
@@ -254,13 +297,13 @@ export function evaluateClarificationNeed(params: {
   // 7. Sufficient information provided — ACT immediately with ZERO unnecessary questions!
   const hasActionableFoodDetail = Boolean(
     constraints.dishQuery ||
-      constraints.cuisine ||
-      constraints.restaurantNameHint ||
-      constraints.requestedBudgetInr !== null ||
-      constraints.maxEtaMinutes !== null ||
-      constraints.spicePreference !== null ||
-      constraints.requestedDiet !== null ||
-      constraints.requestedAllergens.length > 0,
+    constraints.cuisine ||
+    constraints.restaurantNameHint ||
+    constraints.requestedBudgetInr !== null ||
+    constraints.maxEtaMinutes !== null ||
+    constraints.spicePreference !== null ||
+    constraints.requestedDiet !== null ||
+    constraints.requestedAllergens.length > 0,
   );
 
   return makeActDecision(

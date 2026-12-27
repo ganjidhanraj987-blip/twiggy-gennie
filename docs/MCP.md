@@ -7,6 +7,7 @@
 ---
 
 ## 1. Authentication & Per-User Isolation
+
 External MCP clients (Claude Desktop, Cursor, ChatGPT, Gemini, MCP Inspector, or the competition evaluation runner) authenticate independently of the Genie web frontend using **Bearer JWT tokens only**:
 
 1. **Evaluation Runner:** `POST /api/eval/token` with `{ "diet", "allergens", "city", "budget" }` → returns `{ "token": "<HS256 JWT>" }` bound to a freshly provisioned isolated user.
@@ -16,21 +17,24 @@ External MCP clients (Claude Desktop, Cursor, ChatGPT, Gemini, MCP Inspector, or
 ---
 
 ## 2. Registered MCP Tools (All 8 Wired to Shared `@twiggy/commerce` + `@twiggy/policy-engine`)
-| # | Tool Name | Purpose | Policy / Trust Guardrails |
-| :---: | :--- | :--- | :--- |
-| `01` | `search_restaurants` | Discover restaurants by city, cuisine, budget, rating, spice, diet, allergen & ETA | Anti-relaxation diet & allergen filters, sanitized descriptions + `_security` untrusted framing |
-| `02` | `get_menu` | Retrieve categorized restaurant menu, badges, honest allergen notices & spice | Policy eligibility per user + `_security` untrusted catalog framing |
-| `03` | `add_to_cart` | Add or update a dish in the authenticated user's cart | Enforces `assertDishAllowedForUser()` (open restaurant, available dish, veg/Jain/egg, allergens) |
-| `04` | `view_cart` | Inspect user's live cart, server-calculated totals, Haversine ETA & validation issues | Strict owner isolation (`authUser.userId`) |
-| `05` | `preview_order` | Revalidate cart & issue backend-owned, 300s expiring single-use `confirmationId` | Enforces `requestedBudget`, `budgetOverrideConfirmed`, diet, allergens & `>₹2,000` flag |
-| `06` | `place_order` | Atomically place order using valid `confirmationId` inside Serializable TX | Timing-safe SHA-256 `cartHash`, live DB pricing/policy revalidation, `highValueConfirmed` above `₹2,000` |
-| `07` | `track_order` | Track order status, price snapshots & persistent lifecycle events | Owner-only (`403` cross-user) + deterministic multi-hop catch-up sync |
-| `08` | `cancel_order` | Cancel an eligible order with audit reason | Owner-only (`403` cross-user); allowed strictly in `PLACED` / `ACCEPTED` |
+
+|  #   | Tool Name            | Purpose                                                                               | Policy / Trust Guardrails                                                                                |
+| :--: | :------------------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------- |
+| `01` | `search_restaurants` | Discover restaurants by city, cuisine, budget, rating, spice, diet, allergen & ETA    | Anti-relaxation diet & allergen filters, sanitized descriptions + `_security` untrusted framing          |
+| `02` | `get_menu`           | Retrieve categorized restaurant menu, badges, honest allergen notices & spice         | Policy eligibility per user + `_security` untrusted catalog framing                                      |
+| `03` | `add_to_cart`        | Add or update a dish in the authenticated user's cart                                 | Enforces `assertDishAllowedForUser()` (open restaurant, available dish, veg/Jain/egg, allergens)         |
+| `04` | `view_cart`          | Inspect user's live cart, server-calculated totals, Haversine ETA & validation issues | Strict owner isolation (`authUser.userId`)                                                               |
+| `05` | `preview_order`      | Revalidate cart & issue backend-owned, 300s expiring single-use `confirmationId`      | Enforces `requestedBudget`, `budgetOverrideConfirmed`, diet, allergens & `>₹2,000` flag                  |
+| `06` | `place_order`        | Atomically place order using valid `confirmationId` inside Serializable TX            | Timing-safe SHA-256 `cartHash`, live DB pricing/policy revalidation, `highValueConfirmed` above `₹2,000` |
+| `07` | `track_order`        | Track order status, price snapshots & persistent lifecycle events                     | Owner-only (`403` cross-user) + deterministic multi-hop catch-up sync                                    |
+| `08` | `cancel_order`       | Cancel an eligible order with audit reason                                            | Owner-only (`403` cross-user); allowed strictly in `PLACED` / `ACCEPTED`                                 |
 
 ---
 
 ## 3. Structured Outputs & Error Handling
+
 Every tool returns **both** universal `content: [{ type: "text", text: "<JSON>" }]` and MCP 2025-03-26 `structuredContent`:
+
 - **Success:** `{ "ok": true, "tool": "...", "data": { ... }, "_security"?: { ... }, "meta": { "requestId", "userId", "tokenType", "durationMs", "serverName", "serverVersion", "protocolVersion", "timestamp" } }`
 - **Error (`isError: true`):** `{ "ok": false, "tool": "...", "error": { "code", "message", "statusCode", "correlationId", "details" }, "meta": { ... } }`
 - **HTTP Transport Guards:** `401` with `WWW-Authenticate`, `405` with `Allow: POST, GET, DELETE, OPTIONS` + JSON-RPC `-32005`, safe post-hijack `-32603` fallback, and automatic `transport.close()` / `server.close()` cleanup on socket `close`/`finish`.
@@ -38,6 +42,7 @@ Every tool returns **both** universal `content: [{ type: "text", text: "<JSON>" 
 ---
 
 ## 4. Client Connection Example (Claude Desktop / Cursor / MCP Inspector)
+
 ```json
 {
   "mcpServers": {
@@ -55,7 +60,9 @@ Every tool returns **both** universal `content: [{ type: "text", text: "<JSON>" 
 ---
 
 ## 5. Step 7.2 — Modular Tool Architecture, Annotations & Parity Guarantees
+
 All 8 MCP tools live in `apps/mcp-server/src/tools/` (`types.ts`, `catalog.ts`, `executors.ts`, `index.ts`) and are registered onto `McpServer` in `registerMcpRoute.ts` with MCP `2025-03-26` behavioral annotations:
+
 - **Read-Only & Idempotent (`readOnlyHint: true`, `destructiveHint: false`):** `search_restaurants`, `get_menu`, `view_cart`, `track_order`.
 - **Stateful Non-Destructive (`readOnlyHint: false`, `destructiveHint: false`):** `add_to_cart` (supports `increment`, `set`, `replaceCartOnRestaurantMismatch`, and `quantity: 0` removal via `removeCartItemByDishId()`), `preview_order`.
 - **Destructive / Irreversible (`destructiveHint: true`):** `place_order`, `cancel_order`.
@@ -64,7 +71,9 @@ All 8 MCP tools live in `apps/mcp-server/src/tools/` (`types.ts`, `catalog.ts`, 
 ---
 
 ## 6. Step 7.3 — Formal Tool Contracts Discovery (`GET /mcp/contracts`)
+
 Complete machine-readable contracts for all 8 tools — covering **tool name, description, JSON Schema input schema, required/optional parameters, typed output schema, possible errors with HTTP status & recovery hints, Bearer authorization scope, and backend PolicyEngine validators** — are defined in `packages/contracts/src/mcpToolContracts.ts` and mirrored in `contracts/mcp-tool-contracts.json`:
+
 - `GET /mcp/contracts` — returns the complete 8-tool `McpToolContractsDocument` (`schemaVersion: "2026-01"`).
 - `GET /mcp/contracts/:toolName` — returns a single `McpToolContract` (or `404 NOT_FOUND` for unknown tool names).
 - See `docs/step-7.3-mcp-tool-contracts.md` for the full human-readable contract specification across all 9 dimensions.
@@ -72,7 +81,9 @@ Complete machine-readable contracts for all 8 tools — covering **tool name, de
 ---
 
 ## 7. Step 7.4 — Multi-Channel MCP Testing (Independent of Genie Web Auth)
+
 External clients authenticate strictly via `Authorization: Bearer <token>` (minted via `POST /api/eval/token` or `POST /api/auth/mcp-token`) and never rely on Genie browser cookies:
+
 1. **MCP Inspector:** `docs/mcp-clients/mcp-inspector.config.json` · `pnpm mcp:inspector`
 2. **Claude Desktop:** `docs/mcp-clients/claude-desktop.config.json`
 3. **Cursor IDE:** `docs/mcp-clients/cursor.mcp.json`
@@ -82,7 +93,9 @@ External clients authenticate strictly via `Authorization: Bearer <token>` (mint
 ---
 
 ## 8. Step 7.5 — Adversarial MCP Security Tests & Phase 07 Sign-Off
+
 All 9 mandatory MCP security attack vectors are automated over real localhost Streamable HTTP sockets (`tests/security/mcp-security.test.ts` · `pnpm test:security`) and runnable against live deployments (`scripts/mcp-security-audit.ts` · `pnpm mcp:security-audit`):
+
 1. Missing token → `401 UNAUTHORIZED` + `WWW-Authenticate: Bearer`
 2. Invalid / tampered / wrong-secret / `alg=none` / cookie-only / session-JWT token → `401 UNAUTHORIZED`
 3. Expired token → `401 UNAUTHORIZED` (`TOKEN_EXPIRED`)
@@ -98,6 +111,7 @@ All 9 mandatory MCP security attack vectors are automated over real localhost St
 ---
 
 ## 9. Production Connection & Verification Checklist (Phase 12)
+
 1. **Verify Endpoint Health:** `curl https://<your-persistent-node-host>/mcp/info` → confirms `protocolVersion: "2025-03-26"`, `transport: "streamable-http"`, and all `8` tools.
 2. **Mint a Fresh Bearer Token:** `POST https://<your-persistent-node-host>/api/eval/token` → returns `{ "token": "..." }`.
 3. **Connect External Client:** Paste the config from [`docs/mcp-clients/claude-desktop.config.json`](mcp-clients/claude-desktop.config.json) or [`docs/mcp-clients/cursor.mcp.json`](mcp-clients/cursor.mcp.json) with your production `https://<host>/mcp` URL and Bearer token.

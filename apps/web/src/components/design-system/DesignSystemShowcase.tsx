@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import {
@@ -49,9 +49,9 @@ export function DesignSystemShowcase() {
           Twiggy Genie Design Direction
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Warm, appetizing consumer food commerce paired with disciplined AI SaaS clarity — built
-          on 8 core brand tokens, Geist / Inter typography with tabular numerals, 12–20px border
-          radii, restrained shadows, WCAG 2.1 AA contrast, and reduced-motion-safe transitions.
+          Warm, appetizing consumer food commerce paired with disciplined AI SaaS clarity — built on
+          8 core brand tokens, Geist / Inter typography with tabular numerals, 12–20px border radii,
+          restrained shadows, WCAG 2.1 AA contrast, and reduced-motion-safe transitions.
         </p>
       </header>
 
@@ -59,9 +59,7 @@ export function DesignSystemShowcase() {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Palette className="h-5 w-5 text-twiggy-forest" />
-          <h2 className="text-xl font-bold text-twiggy-charcoal">
-            8 Core Brand Colors
-          </h2>
+          <h2 className="text-xl font-bold text-twiggy-charcoal">8 Core Brand Colors</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {swatches.map((swatch) => (
@@ -154,9 +152,7 @@ export function DesignSystemShowcase() {
             <div className="mt-4 grid grid-cols-3 gap-3 tabular-nums">
               <div className="rounded-twiggy-sm bg-twiggy-cream p-3 text-center">
                 <p className="text-[11px] text-slate-500">Order Total</p>
-                <p className="mt-0.5 text-base font-bold text-twiggy-charcoal">
-                  {formatInr(2450)}
-                </p>
+                <p className="mt-0.5 text-base font-bold text-twiggy-charcoal">{formatInr(2450)}</p>
               </div>
               <div className="rounded-twiggy-md bg-twiggy-cream p-3 text-center">
                 <p className="text-[11px] text-slate-500">Delivery ETA</p>

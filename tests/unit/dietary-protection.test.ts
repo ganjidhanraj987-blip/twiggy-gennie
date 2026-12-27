@@ -156,7 +156,11 @@ describe("Step 6.2 — Strict Backend Dietary Protection", () => {
     expect(dishes).toHaveLength(3000);
     expect(dishes.filter((d) => validateDietaryCompatibility("jain", d).allowed)).toHaveLength(768);
     expect(dishes.filter((d) => validateDietaryCompatibility("veg", d).allowed)).toHaveLength(2032);
-    expect(dishes.filter((d) => validateDietaryCompatibility("eggetarian", d).allowed)).toHaveLength(2225);
-    expect(dishes.filter((d) => validateDietaryCompatibility("nonveg", d).allowed)).toHaveLength(3000);
+    expect(
+      dishes.filter((d) => validateDietaryCompatibility("eggetarian", d).allowed),
+    ).toHaveLength(2225);
+    expect(dishes.filter((d) => validateDietaryCompatibility("nonveg", d).allowed)).toHaveLength(
+      3000,
+    );
   });
 });

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -26,7 +26,9 @@ export function Breadcrumb({
           const isLast = idx === items.length - 1;
           return (
             <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5">
-              {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />}
+              {idx > 0 && (
+                <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              )}
               {item.href && !isLast ? (
                 <Link
                   href={item.href}

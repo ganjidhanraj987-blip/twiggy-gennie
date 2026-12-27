@@ -1,15 +1,8 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
-import {
-  History,
-  LogOut,
-  MessageSquarePlus,
-  Package,
-  ShieldCheck,
-  UserCheck,
-} from "lucide-react";
+import { History, LogOut, MessageSquarePlus, Package, ShieldCheck, UserCheck } from "lucide-react";
 import type { ConversationSummaryView, OrderView, UserProfileView } from "@twiggy/contracts";
 import { formatInr } from "../../design-system";
 import { cn } from "../../lib/utils";
@@ -47,10 +40,7 @@ export function GenieLeftPanel({
   onLogout,
 }: GenieLeftPanelProps) {
   return (
-    <aside
-      aria-label="Genie conversations and shortcuts"
-      className="flex h-full flex-col bg-white"
-    >
+    <aside aria-label="Genie conversations and shortcuts" className="flex h-full flex-col bg-white">
       {/* New Conversation CTA */}
       <div className="border-b border-slate-100 p-3.5">
         <button

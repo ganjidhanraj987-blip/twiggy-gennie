@@ -133,11 +133,7 @@ export function buildJsonRpcErrorPayload(params: {
 /**
  * Writes an RFC 6750 compliant 401 Bearer error response before hijacking the Fastify reply.
  */
-export function sendMcpHttpAuthError(
-  reply: FastifyReply,
-  err: unknown,
-  correlationId?: string,
-) {
+export function sendMcpHttpAuthError(reply: FastifyReply, err: unknown, correlationId?: string) {
   const normalized = normalizeUnknownError(err, correlationId);
   if (normalized.statusCode === 401) {
     reply.header(
@@ -151,7 +147,11 @@ export function sendMcpHttpAuthError(
   return reply.code(normalized.statusCode).send(normalized.body);
 }
 
-export function sendMcpMethodNotAllowed(reply: FastifyReply, method: string, correlationId?: string) {
+export function sendMcpMethodNotAllowed(
+  reply: FastifyReply,
+  method: string,
+  correlationId?: string,
+) {
   reply.header("Allow", MCP_ALLOWED_HTTP_METHODS.join(", "));
   if (correlationId) {
     reply.header("x-correlation-id", correlationId);

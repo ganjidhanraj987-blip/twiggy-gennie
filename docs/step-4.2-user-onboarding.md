@@ -4,12 +4,14 @@
 **Track:** India AI Open · Round 2 · AI Engineer (Build)  
 **Roadmap Position:** Phase 04 (Authentication & User Management) → Step 4.2  
 **Machine-Readable Contract:** `contracts/onboarding.contract.json`  
-**Visual Architecture:** `docs/assets/step_4_2_onboarding_wizard.png`  
+**Visual Architecture:** `docs/assets/step_4_2_onboarding_wizard.png`
 
 ---
 
 ## 1. Objective & Detailed Requirements (Element 1)
+
 Build the complete 6-step user onboarding experience (`/onboarding`) backed by transactional profile APIs (`GET /api/profile`, `PATCH /api/profile`, `POST /api/profile/onboarding`):
+
 1. **Personal information:** Full name, optional phone number, verified signed-in account context
 2. **Location:** Selection from the 6 dataset cities + street address, label (`Home`/`Work`/`Hostel`/`Other`), PIN code, and deterministic city-centroid geo anchor
 3. **Dietary preference:** Vegetarian, Jain, Eggetarian, or Non-vegetarian with explicit Veg-vs-Jain policy distinction
@@ -18,6 +20,7 @@ Build the complete 6-step user onboarding experience (`/onboarding`) backed by t
 6. **Completion:** Review summary -> atomic save -> sync `AuthProvider` -> redirect directly into `/genie`
 
 ## 2. Technical Architecture (Element 2)
+
 - **Single Transaction Persistence (`apps/api/src/services/profileService.ts`):**
   - `updateUserProfile()` executes inside `withTransaction()`, updating `users` (name/phone), upserting 1:1 `user_profiles`, synchronizing the user's `isDefault = true` `user_addresses` row, and invalidating all unconsumed `order_confirmations` whenever diet, allergens, city, address, coordinates, or budget change.
 - **Deterministic Normalization (`resolveProfileUpdatePatch`):**
@@ -25,6 +28,7 @@ Build the complete 6-step user onboarding experience (`/onboarding`) backed by t
   - Automatically resolves `CITY_CENTROIDS[city]` whenever a user switches city without providing explicit `lat`/`lng`.
 
 ## 3. File & Folder Structure Added/Updated in Step 4.2 (Element 3)
+
 - Shared contracts:
   - Updated `packages/contracts/src/constants.ts` (`ONBOARDING_STEPS`, `BUDGET_PRESETS_INR`, `DIET_DESCRIPTIONS`, `ALLERGEN_LABELS`)
   - Updated `packages/contracts/src/schemas.ts` (`UpdateProfileRequestSchema`, `OnboardingPayloadSchema`, `UserProfileViewSchema`, `UpdateProfileResponseSchema`)
@@ -42,13 +46,14 @@ Build the complete 6-step user onboarding experience (`/onboarding`) backed by t
 
 ## 4. API Contracts (Element 6)
 
-| Method & Path | Auth | Request Body | Response (`200`) |
-| :--- | :---: | :--- | :--- |
-| `GET /api/profile` | `requireAuth` | — | `UserProfileView` (`userId, name, email, phone, diet, allergens, city, address, lat, lng, defaultBudget, onboardingCompleted`) |
-| `PATCH /api/profile` | `requireAuth` | Partial `UpdateProfileRequest` | `{ profile: UserProfileView, invalidatedConfirmations: number }` |
-| `POST /api/profile/onboarding` | `requireAuth` | Full `OnboardingPayload` | `{ profile: UserProfileView (onboardingCompleted: true), invalidatedConfirmations }` |
+| Method & Path                  |     Auth      | Request Body                   | Response (`200`)                                                                                                               |
+| :----------------------------- | :-----------: | :----------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/profile`             | `requireAuth` | —                              | `UserProfileView` (`userId, name, email, phone, diet, allergens, city, address, lat, lng, defaultBudget, onboardingCompleted`) |
+| `PATCH /api/profile`           | `requireAuth` | Partial `UpdateProfileRequest` | `{ profile: UserProfileView, invalidatedConfirmations: number }`                                                               |
+| `POST /api/profile/onboarding` | `requireAuth` | Full `OnboardingPayload`       | `{ profile: UserProfileView (onboardingCompleted: true), invalidatedConfirmations }`                                           |
 
 ## 5. Security & Edge Cases Handled (Element 8)
+
 - Partial coordinate spoofing (`lat` without `lng`) rejected by Zod `.refine(...)`.
 - Changing diet, allergens, city, address, coordinates, or default budget immediately invalidates active unconsumed `OrderConfirmation` rows (`invalidatedAt = now()`) so a stale checkout preview cannot bypass updated dietary/allergen protection.
 - Route `/onboarding` is protected by both Next.js Edge middleware (`twiggy_session` cookie) and Fastify `requireAuth`.
@@ -69,4 +74,5 @@ pnpm dev
 ```
 
 ## 7. Next-Step Dependencies (Element 10)
+
 - **Next Step (Step 4.3 — Evaluation Token Endpoint):** Implement the exact mandatory competition endpoint `POST /api/eval/token` (`{ diet, allergens, city, budget? } -> { token }`) creating a fresh isolated eval user + profile + cart and issuing a `tokenType: "eval"` Bearer JWT accepted by both `/api/*` and the remote `/mcp` server.

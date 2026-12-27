@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
@@ -41,10 +41,7 @@ export function Modal({
       aria-label={title}
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
-      <div
-        className="fixed inset-0 bg-twiggy-charcoal/50 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-twiggy-charcoal/50 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
           "relative z-10 w-full rounded-twiggy-xl border border-slate-200 bg-white shadow-popover animate-twiggy-fade-in",

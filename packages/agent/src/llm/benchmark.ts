@@ -31,7 +31,12 @@ export function parseDryRunIntentSample(prompt: string): StructuredIntentDraft {
     ["shellfish", "shellfish"],
     ["egg", "egg"],
   ] as const) {
-    if (lower.includes(`no ${kw}`) || lower.includes(`without ${kw}`) || lower.includes(`allergic to ${kw}`) || lower.includes(`${kw} free`)) {
+    if (
+      lower.includes(`no ${kw}`) ||
+      lower.includes(`without ${kw}`) ||
+      lower.includes(`allergic to ${kw}`) ||
+      lower.includes(`${kw} free`)
+    ) {
       if (!allergens.includes(canon)) allergens.push(canon);
     }
   }
@@ -51,7 +56,11 @@ export function parseDryRunIntentSample(prompt: string): StructuredIntentDraft {
   );
 
   return StructuredIntentDraftSchema.parse({
-    action: lower.includes("track") ? "track_order" : lower.includes("cancel") ? "cancel_order" : "order",
+    action: lower.includes("track")
+      ? "track_order"
+      : lower.includes("cancel")
+        ? "cancel_order"
+        : "order",
     city: city ?? null,
     diet,
     maxBudgetInr: budgetMatch ? Number(budgetMatch[1]) : null,

@@ -41,8 +41,8 @@ export function AuthSplitShell({ title, subtitle, badge, children }: AuthSplitSh
               Your food. Your preferences. Your AI.
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-slate-300">
-              Order naturally across 120 curated restaurants and 3,000 dishes in 6 Indian cities — backed
-              by server-enforced dietary, allergen, and checkout confirmation guardrails.
+              Order naturally across 120 curated restaurants and 3,000 dishes in 6 Indian cities —
+              backed by server-enforced dietary, allergen, and checkout confirmation guardrails.
             </p>
           </div>
         </div>
@@ -54,7 +54,8 @@ export function AuthSplitShell({ title, subtitle, badge, children }: AuthSplitSh
               <div>
                 <p className="text-sm font-semibold text-white">Code-Enforced Trust Engine</p>
                 <p className="mt-0.5 text-xs text-slate-300">
-                  Veg, Jain, Eggetarian, and 7 allergen safeguards verified in PostgreSQL before any dish enters your cart.
+                  Veg, Jain, Eggetarian, and 7 allergen safeguards verified in PostgreSQL before any
+                  dish enters your cart.
                 </p>
               </div>
             </div>
@@ -65,7 +66,8 @@ export function AuthSplitShell({ title, subtitle, badge, children }: AuthSplitSh
               <div>
                 <p className="text-sm font-semibold text-white">Consistent Everywhere</p>
                 <p className="mt-0.5 text-xs text-slate-300">
-                  Isolated HTTP-only cookie sessions for Genie Web and dedicated Bearer tokens for external MCP assistants.
+                  Isolated HTTP-only cookie sessions for Genie Web and dedicated Bearer tokens for
+                  external MCP assistants.
                 </p>
               </div>
             </div>

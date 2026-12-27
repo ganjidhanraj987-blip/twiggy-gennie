@@ -1,7 +1,4 @@
-import {
-  DEFAULT_DELIVERY_HANDLING_MINUTES,
-  DEFAULT_DELIVERY_SPEED_KMH,
-} from "@twiggy/contracts";
+import { DEFAULT_DELIVERY_HANDLING_MINUTES, DEFAULT_DELIVERY_SPEED_KMH } from "@twiggy/contracts";
 
 const EARTH_RADIUS_KM = 6371.0;
 

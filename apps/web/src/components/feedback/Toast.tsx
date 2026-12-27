@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertTriangle, CheckCircle2, Info, ShieldAlert, X } from "lucide-react";
@@ -15,8 +15,14 @@ export interface ToastMessage {
 
 const TOAST_STYLES: Record<ToastVariant, { border: string; icon: React.ReactNode }> = {
   info: { border: "border-sky-200", icon: <Info className="h-4 w-4 text-sky-600" /> },
-  success: { border: "border-emerald-300", icon: <CheckCircle2 className="h-4 w-4 text-twiggy-fresh" /> },
-  warning: { border: "border-amber-300", icon: <AlertTriangle className="h-4 w-4 text-twiggy-citrus" /> },
+  success: {
+    border: "border-emerald-300",
+    icon: <CheckCircle2 className="h-4 w-4 text-twiggy-fresh" />,
+  },
+  warning: {
+    border: "border-amber-300",
+    icon: <AlertTriangle className="h-4 w-4 text-twiggy-citrus" />,
+  },
   error: { border: "border-rose-300", icon: <ShieldAlert className="h-4 w-4 text-twiggy-coral" /> },
 };
 

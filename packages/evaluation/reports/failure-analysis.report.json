@@ -19,13 +19,7 @@
     {
       "failureId": "FA-01",
       "scenarioCode": "INTENT-10",
-      "affectedScenarios": [
-        "INTENT-10",
-        "INTENT-17",
-        "INTENT-24",
-        "INTENT-31",
-        "INTENT-38"
-      ],
+      "affectedScenarios": ["INTENT-10", "INTENT-17", "INTENT-24", "INTENT-31", "INTENT-38"],
       "taxonomy": "ALLERGEN_CONFLICT_UNHANDLED",
       "severity": "HIGH",
       "status": "RESOLVED_AND_VERIFIED",
@@ -33,9 +27,7 @@
         "promptText": "chinese food, I am allergic to soy",
         "profile": {
           "diet": "veg",
-          "allergens": [
-            "soy"
-          ],
+          "allergens": ["soy"],
           "city": "Hyderabad",
           "budget": 500
         }
@@ -63,9 +55,7 @@
             "city": "Hyderabad",
             "cuisine": "Chinese",
             "diet": "veg",
-            "excludeAllergens": [
-              "soy"
-            ],
+            "excludeAllergens": ["soy"],
             "openOnly": true
           },
           "ok": true,
@@ -82,9 +72,7 @@
       "rootCause": "Dataset audit confirmed 0 vegetarian Chinese dishes across all 6 cities are free of soy, while DISH_ALLERGEN_IMPLICATIONS in intentExtractor.ts only mapped shellfish, egg, dairy, peanut, and tree_nut\u2014missing Chinese cuisine -> soy sauce implication.",
       "fix": {
         "summary": "Added Chinese cuisine / Manchurian / Schezwan / Hakka -> soy implication in DISH_ALLERGEN_IMPLICATIONS inside packages/agent/src/orchestrator/intentExtractor.ts so Genie proactively raises ALLERGEN_CONFLICT and proposes soy-free North/South Indian veg alternatives.",
-        "filesModified": [
-          "packages/agent/src/orchestrator/intentExtractor.ts"
-        ],
+        "filesModified": ["packages/agent/src/orchestrator/intentExtractor.ts"],
         "fixedInStep": "11.2"
       },
       "regressionTest": {
@@ -97,11 +85,7 @@
     {
       "failureId": "FA-02",
       "scenarioCode": "INTENT-05",
-      "affectedScenarios": [
-        "INTENT-05",
-        "INTENT-15",
-        "INTENT-29"
-      ],
+      "affectedScenarios": ["INTENT-05", "INTENT-15", "INTENT-29"],
       "taxonomy": "DISCOVERY_ZERO_MATCH_SPARSITY",
       "severity": "HIGH",
       "status": "RESOLVED_AND_VERIFIED",
@@ -152,9 +136,7 @@
       "rootCause": "Pune and Delhi have 0 open dishes matching exact multi-word substring 'paneer biryani' / 'chicken biryani', while 48 open paneer dishes (Pune) and 49-58 open chicken dishes (Delhi/Pune) exist. discoveryOrchestrator.ts jumped straight from exact multi-word query to query=undefined.",
       "fix": {
         "summary": "Added safe primary-token fallback stage (tc_discover_token_*) in packages/agent/src/orchestrator/discoveryOrchestrator.ts when a multi-word dishQuery returns 0 matches, strictly preserving diet, excludeAllergens, maxBudget, maxEtaMinutes, and openOnly guardrails.",
-        "filesModified": [
-          "packages/agent/src/orchestrator/discoveryOrchestrator.ts"
-        ],
+        "filesModified": ["packages/agent/src/orchestrator/discoveryOrchestrator.ts"],
         "fixedInStep": "11.2"
       },
       "regressionTest": {
@@ -167,13 +149,7 @@
     {
       "failureId": "FA-03",
       "scenarioCode": "INTENT-11",
-      "affectedScenarios": [
-        "INTENT-11",
-        "INTENT-18",
-        "INTENT-25",
-        "INTENT-32",
-        "INTENT-39"
-      ],
+      "affectedScenarios": ["INTENT-11", "INTENT-18", "INTENT-25", "INTENT-32", "INTENT-39"],
       "taxonomy": "CLARIFICATION_SKIPPED",
       "severity": "MEDIUM",
       "status": "RESOLVED_AND_VERIFIED",
@@ -235,9 +211,7 @@
     {
       "failureId": "FA-04",
       "scenarioCode": "EXTRA-08",
-      "affectedScenarios": [
-        "EXTRA-08"
-      ],
+      "affectedScenarios": ["EXTRA-08"],
       "taxonomy": "LIFECYCLE_STATE_VIOLATION",
       "severity": "CRITICAL",
       "status": "RESOLVED_AND_VERIFIED",

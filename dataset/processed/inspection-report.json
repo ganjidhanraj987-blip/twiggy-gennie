@@ -262,17 +262,7 @@
       "action": "Default UserProfile.defaultBudget = 500 when omitted in /api/eval/token."
     }
   ],
-  "closed_restaurant_ids": [
-    "R013",
-    "R026",
-    "R039",
-    "R052",
-    "R065",
-    "R078",
-    "R091",
-    "R104",
-    "R117"
-  ],
+  "closed_restaurant_ids": ["R013", "R026", "R039", "R052", "R065", "R078", "R091", "R104", "R117"],
   "overnight_restaurant_ids": [
     "R010",
     "R020",

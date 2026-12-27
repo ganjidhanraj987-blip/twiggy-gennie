@@ -27,8 +27,10 @@
 
   /* Restrained Shadows */
   --twiggy-shadow-surface: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --twiggy-shadow-card: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
-  --twiggy-shadow-elevated: 0 10px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --twiggy-shadow-card:
+    0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+  --twiggy-shadow-elevated:
+    0 10px 24px -8px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
 
   /* Motion */
   --twiggy-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -146,9 +148,10 @@
 .twiggy-elevation-3d {
   box-shadow:
     0 4px 12px -2px rgba(15, 23, 42, 0.07),
-    0 12px 28px -8px rgba(15, 23, 42, 0.10),
+    0 12px 28px -8px rgba(15, 23, 42, 0.1),
     0 1px 0 rgba(255, 255, 255, 0.8) inset;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -159,13 +162,22 @@
 }
 
 @keyframes twiggy-orb-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 @keyframes twiggy-beam-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 .animate-twiggy-orb {
@@ -179,18 +191,30 @@
 }
 
 @keyframes twiggy-orbit-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes twiggy-orbit-reverse {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes twiggy-shimmer-sweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .animate-twiggy-orbit {

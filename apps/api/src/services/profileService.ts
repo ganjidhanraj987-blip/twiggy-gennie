@@ -228,7 +228,9 @@ export async function updateUserProfile(
       const existingDefault = user.addresses[0];
       defaultAddressLabel = input.addressLabel ?? existingDefault?.label ?? "Home";
       defaultPostalCode =
-        input.postalCode !== undefined ? input.postalCode || null : (existingDefault?.postalCode ?? null);
+        input.postalCode !== undefined
+          ? input.postalCode || null
+          : (existingDefault?.postalCode ?? null);
 
       if (existingDefault) {
         await tx.userAddress.update({

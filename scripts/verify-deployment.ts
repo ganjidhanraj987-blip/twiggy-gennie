@@ -14,7 +14,10 @@ import { validateProductionUrlTopology } from "@twiggy/shared";
 
 const WEB_URL = (process.env.WEB_URL ?? process.env.CORS_ORIGIN ?? "").replace(/\/$/, "");
 const API_URL = (process.env.API_URL ?? process.env.PUBLIC_API_URL ?? "").replace(/\/$/, "");
-const MCP_URL = (process.env.MCP_URL ?? process.env.PUBLIC_MCP_URL ?? `${API_URL}/mcp`).replace(/\/$/, "");
+const MCP_URL = (process.env.MCP_URL ?? process.env.PUBLIC_MCP_URL ?? `${API_URL}/mcp`).replace(
+  /\/$/,
+  "",
+);
 const ALLOW_HTTP = process.env.ALLOW_HTTP_LOCAL === "1";
 
 async function assertStep(label: string, fn: () => Promise<void>) {
@@ -35,7 +38,8 @@ async function main() {
       apiUrl: API_URL,
       mcpUrl: MCP_URL,
       corsOrigins: [WEB_URL],
-      databaseUrl: process.env.DATABASE_URL ?? "postgresql://user:pass@ep-pooler.neon.tech/db?sslmode=require",
+      databaseUrl:
+        process.env.DATABASE_URL ?? "postgresql://user:pass@ep-pooler.neon.tech/db?sslmode=require",
       directUrl: process.env.DIRECT_URL ?? "postgresql://user:pass@ep.neon.tech/db?sslmode=require",
     });
     if (!topo.valid) {
@@ -74,7 +78,10 @@ async function main() {
   await assertStep(`Remote MCP unauthenticated POST ${MCP_URL} -> 401`, async () => {
     const res = await fetch(MCP_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
     });
     if (res.status !== 401) throw new Error(`Expected 401, got ${res.status}`);

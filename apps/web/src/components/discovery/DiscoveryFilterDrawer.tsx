@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect } from "react";
 import { Clock, Flame, ShieldAlert, SlidersHorizontal, Star, X } from "lucide-react";
@@ -65,10 +65,7 @@ export function DiscoveryFilterDrawer({
       aria-label="Restaurant and food filters"
       className="fixed inset-0 z-50 flex justify-end"
     >
-      <div
-        className="fixed inset-0 bg-twiggy-charcoal/45 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-twiggy-charcoal/45 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-popover animate-twiggy-fade-in">
         {/* Header */}
@@ -259,8 +256,8 @@ export function DiscoveryFilterDrawer({
               ))}
             </div>
             <p className="rounded-twiggy-sm bg-twiggy-cream px-3 py-2 text-[11px] text-slate-600">
-              Dishes without listed allergens in the dataset display an honest disclosure rather than
-              claiming absence of trace allergens.
+              Dishes without listed allergens in the dataset display an honest disclosure rather
+              than claiming absence of trace allergens.
             </p>
           </section>
 

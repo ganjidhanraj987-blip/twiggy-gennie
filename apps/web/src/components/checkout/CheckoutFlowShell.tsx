@@ -1,15 +1,8 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-} from "lucide-react";
+import { CheckCircle2, RefreshCw, ShieldAlert, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
 import type {
   CartView,
   OrderPreviewView,
@@ -332,9 +325,8 @@ export function CheckoutFlowShell() {
                 </Alert>
               ) : (
                 <Alert variant="success" title="Backend Policy Validation Passed">
-                  All {cart.totalUnits} item(s) from{" "}
-                  <strong>{cart.restaurant?.name}</strong> comply with your saved diet, allergen,
-                  and availability rules.
+                  All {cart.totalUnits} item(s) from <strong>{cart.restaurant?.name}</strong> comply
+                  with your saved diet, allergen, and availability rules.
                 </Alert>
               )}
 
@@ -444,7 +436,9 @@ export function CheckoutFlowShell() {
                     className="mt-4 flex w-full items-center justify-center gap-2 rounded-twiggy-sm bg-twiggy-forest px-5 py-3 text-xs font-semibold text-white shadow-surface transition hover:bg-twiggy-forest-hover disabled:cursor-not-allowed disabled:bg-slate-300"
                   >
                     <CheckCircle2 className="h-4 w-4" />
-                    {busy ? "Generating Server Preview..." : "Generate Server Preview & Confirmation ID"}
+                    {busy
+                      ? "Generating Server Preview..."
+                      : "Generate Server Preview & Confirmation ID"}
                   </button>
                 </section>
               )}

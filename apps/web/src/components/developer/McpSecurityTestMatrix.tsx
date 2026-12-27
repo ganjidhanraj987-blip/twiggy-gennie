@@ -1,18 +1,63 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Lock, ShieldAlert, ShieldCheck, Terminal } from "lucide-react";
 
 const SECURITY_VECTORS = [
-  { id: "01", name: "Missing Token", status: "401 UNAUTHORIZED", defense: "RFC 6750 WWW-Authenticate: Bearer before reply.hijack()" },
-  { id: "02", name: "Invalid / Tampered / Cookie Token", status: "401 UNAUTHORIZED", defense: "HS256 verify + alg lock + rejects session cookies & wrong aud/iss" },
-  { id: "03", name: "Expired Token", status: "401 TOKEN_EXPIRED", defense: "Strict JWT exp verification via jwt.TokenExpiredError" },
-  { id: "04", name: "User A Accessing User B's Cart", status: "Isolated (0 leak)", defense: "Per-request McpServer bound solely to authUser.userId; spoofed userId ignored" },
-  { id: "05", name: "User A Tracking / Cancelling User B's Order", status: "403 FORBIDDEN", defense: "Strict owner check in getOrderById() & cancelOrder()" },
-  { id: "06", name: "Invalid / Forged Confirmation", status: "404 / 403", defense: "Backend PostgreSQL OrderConfirmation lookup + user ownership check" },
-  { id: "07", name: "Reused Confirmation Replay", status: "409 ALREADY_USED", defense: "Atomic conditional updateMany + Order.confirmationId @unique lock" },
-  { id: "08", name: "Expired / Stale Confirmation", status: "409 EXPIRED / MODIFIED", defense: "300s TTL check + cartVersion & timing-safe SHA-256 cartHash lock" },
-  { id: "09", name: "Invalid Tool Inputs (All 8 Tools)", status: "400 VALIDATION_ERROR", defense: "Shared Zod schemas parse & reject before commerce execution" },
+  {
+    id: "01",
+    name: "Missing Token",
+    status: "401 UNAUTHORIZED",
+    defense: "RFC 6750 WWW-Authenticate: Bearer before reply.hijack()",
+  },
+  {
+    id: "02",
+    name: "Invalid / Tampered / Cookie Token",
+    status: "401 UNAUTHORIZED",
+    defense: "HS256 verify + alg lock + rejects session cookies & wrong aud/iss",
+  },
+  {
+    id: "03",
+    name: "Expired Token",
+    status: "401 TOKEN_EXPIRED",
+    defense: "Strict JWT exp verification via jwt.TokenExpiredError",
+  },
+  {
+    id: "04",
+    name: "User A Accessing User B's Cart",
+    status: "Isolated (0 leak)",
+    defense: "Per-request McpServer bound solely to authUser.userId; spoofed userId ignored",
+  },
+  {
+    id: "05",
+    name: "User A Tracking / Cancelling User B's Order",
+    status: "403 FORBIDDEN",
+    defense: "Strict owner check in getOrderById() & cancelOrder()",
+  },
+  {
+    id: "06",
+    name: "Invalid / Forged Confirmation",
+    status: "404 / 403",
+    defense: "Backend PostgreSQL OrderConfirmation lookup + user ownership check",
+  },
+  {
+    id: "07",
+    name: "Reused Confirmation Replay",
+    status: "409 ALREADY_USED",
+    defense: "Atomic conditional updateMany + Order.confirmationId @unique lock",
+  },
+  {
+    id: "08",
+    name: "Expired / Stale Confirmation",
+    status: "409 EXPIRED / MODIFIED",
+    defense: "300s TTL check + cartVersion & timing-safe SHA-256 cartHash lock",
+  },
+  {
+    id: "09",
+    name: "Invalid Tool Inputs (All 8 Tools)",
+    status: "400 VALIDATION_ERROR",
+    defense: "Shared Zod schemas parse & reject before commerce execution",
+  },
 ] as const;
 
 export function McpSecurityTestMatrix() {

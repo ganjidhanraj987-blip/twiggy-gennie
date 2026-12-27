@@ -109,8 +109,16 @@ export const INDIAN_CURRENCY_WORD_MAP: ReadonlyArray<{
   { re: /\b(?:sawa\s+sau)\b/gi, amountInr: 125, label: "sawa sau (₹125)" },
   { re: /\b(?:dedh\s+sau|derh\s+sau)\b/gi, amountInr: 150, label: "dedh sau (₹150)" },
   { re: /\b(?:dhai\s+sau|adhai\s+sau)\b/gi, amountInr: 250, label: "dhai sau (₹250)" },
-  { re: /\b(?:sadhe\s+teen\s+sau|saade\s+teen\s+sau)\b/gi, amountInr: 350, label: "sadhe teen sau (₹350)" },
-  { re: /\b(?:sadhe\s+char\s+sau|saade\s+char\s+sau)\b/gi, amountInr: 450, label: "sadhe char sau (₹450)" },
+  {
+    re: /\b(?:sadhe\s+teen\s+sau|saade\s+teen\s+sau)\b/gi,
+    amountInr: 350,
+    label: "sadhe teen sau (₹350)",
+  },
+  {
+    re: /\b(?:sadhe\s+char\s+sau|saade\s+char\s+sau)\b/gi,
+    amountInr: 450,
+    label: "sadhe char sau (₹450)",
+  },
   { re: /\b(?:do\s+sau)\b/gi, amountInr: 200, label: "do sau (₹200)" },
   { re: /\b(?:teen\s+sau)\b/gi, amountInr: 300, label: "teen sau (₹300)" },
   { re: /\b(?:char\s+sau|chaar\s+sau)\b/gi, amountInr: 400, label: "char sau (₹400)" },
@@ -133,22 +141,58 @@ export const REGIONAL_FOOD_GLOSSARY: ReadonlyArray<{
   inferredCuisine: string;
 }> = [
   // Street Food
-  { re: /\b(golgappe|gol\s+gappe|puchka|phuchka|pani\s+puri)\b/i, canonicalDish: "chaat", inferredCuisine: "Street Food" },
-  { re: /\b(pav\s+bhaji|vada\s+pav|bhel\s+puri|sev\s+puri|dahi\s+puri|ragda\s+pattice|aloo\s+tikki|kachori)\b/i, canonicalDish: "chaat", inferredCuisine: "Street Food" },
+  {
+    re: /\b(golgappe|gol\s+gappe|puchka|phuchka|pani\s+puri)\b/i,
+    canonicalDish: "chaat",
+    inferredCuisine: "Street Food",
+  },
+  {
+    re: /\b(pav\s+bhaji|vada\s+pav|bhel\s+puri|sev\s+puri|dahi\s+puri|ragda\s+pattice|aloo\s+tikki|kachori)\b/i,
+    canonicalDish: "chaat",
+    inferredCuisine: "Street Food",
+  },
   // South Indian
-  { re: /\b(mysore\s+dosa|rava\s+dosa|ghee\s+roast|set\s+dosa|pesarattu|uttapam|medu\s+vada|idli\s+sambar|pongal|appam|bisi\s+bele\s+bath|tiffin)\b/i, canonicalDish: "dosa", inferredCuisine: "South Indian" },
+  {
+    re: /\b(mysore\s+dosa|rava\s+dosa|ghee\s+roast|set\s+dosa|pesarattu|uttapam|medu\s+vada|idli\s+sambar|pongal|appam|bisi\s+bele\s+bath|tiffin)\b/i,
+    canonicalDish: "dosa",
+    inferredCuisine: "South Indian",
+  },
   // North Indian
-  { re: /\b(chole\s+bhature|rajma\s+chawal|dal\s+makhani|dal\s+tadka|kadhai\s+paneer|shahi\s+paneer|palak\s+paneer|paneer\s+butter\s+masala|butter\s+naan|lachha\s+paratha|aloo\s+paratha)\b/i, canonicalDish: "paneer", inferredCuisine: "North Indian" },
+  {
+    re: /\b(chole\s+bhature|rajma\s+chawal|dal\s+makhani|dal\s+tadka|kadhai\s+paneer|shahi\s+paneer|palak\s+paneer|paneer\s+butter\s+masala|butter\s+naan|lachha\s+paratha|aloo\s+paratha)\b/i,
+    canonicalDish: "paneer",
+    inferredCuisine: "North Indian",
+  },
   // Biryani
-  { re: /\b(hyderabadi\s+biryani|dum\s+biryani|lucknowi\s+biryani|awadhi\s+biryani|tahari|tehri)\b/i, canonicalDish: "biryani", inferredCuisine: "Biryani" },
+  {
+    re: /\b(hyderabadi\s+biryani|dum\s+biryani|lucknowi\s+biryani|awadhi\s+biryani|tahari|tehri)\b/i,
+    canonicalDish: "biryani",
+    inferredCuisine: "Biryani",
+  },
   // Desserts
-  { re: /\b(mithai|meetha|rasmalai|rasgulla|jalebi|gajar\s+halwa|kulfi|payasam|kheer|mysore\s+pak|ladoo|laddu)\b/i, canonicalDish: "dessert", inferredCuisine: "Desserts" },
+  {
+    re: /\b(mithai|meetha|rasmalai|rasgulla|jalebi|gajar\s+halwa|kulfi|payasam|kheer|mysore\s+pak|ladoo|laddu)\b/i,
+    canonicalDish: "dessert",
+    inferredCuisine: "Desserts",
+  },
   // Chinese / Indo-Chinese
-  { re: /\b(gobi\s+manchurian|veg\s+manchurian|hakka\s+noodles|schezwan\s+noodles|chilli\s+paneer|momos|spring\s+roll)\b/i, canonicalDish: "noodles", inferredCuisine: "Chinese" },
+  {
+    re: /\b(gobi\s+manchurian|veg\s+manchurian|hakka\s+noodles|schezwan\s+noodles|chilli\s+paneer|momos|spring\s+roll)\b/i,
+    canonicalDish: "noodles",
+    inferredCuisine: "Chinese",
+  },
   // Seafood
-  { re: /\b(jhinga|surmai|pomfret|malabar\s+fish|machli|fish\s+fry|prawn\s+curry)\b/i, canonicalDish: "curry", inferredCuisine: "Seafood" },
+  {
+    re: /\b(jhinga|surmai|pomfret|malabar\s+fish|machli|fish\s+fry|prawn\s+curry)\b/i,
+    canonicalDish: "curry",
+    inferredCuisine: "Seafood",
+  },
   // Healthy
-  { re: /\b(khichdi|daliya|millet\s+bowl|sprout\s+salad|sattvic\s+bowl)\b/i, canonicalDish: "salad", inferredCuisine: "Healthy" },
+  {
+    re: /\b(khichdi|daliya|millet\s+bowl|sprout\s+salad|sattvic\s+bowl)\b/i,
+    canonicalDish: "salad",
+    inferredCuisine: "Healthy",
+  },
 ];
 
 /**
@@ -265,14 +309,22 @@ export function normalizeMultilingualFoodQuery(
 
   // 4. Normalize Hinglish time expressions
   const hinglishTimeRules: ReadonlyArray<readonly [RegExp, string, string]> = [
-    [/\b(?:aadhe\s+ghante(?:\s+mein)?|adha\s+ghanta)\b/gi, "in 30 minutes", "time:aadhe_ghante->30m"],
+    [
+      /\b(?:aadhe\s+ghante(?:\s+mein)?|adha\s+ghanta)\b/gi,
+      "in 30 minutes",
+      "time:aadhe_ghante->30m",
+    ],
     [/\b(?:pauna\s+ghanta|paune\s+ghante)\b/gi, "in 45 minutes", "time:pauna_ghanta->45m"],
     [/\b(?:ek\s+ghante(?:\s+mein)?)\b/gi, "in 60 minutes", "time:ek_ghante->60m"],
     [/\b(?:pandra\s+min(?:ute|s)?)\b/gi, "in 15 minutes", "time:pandra_min->15m"],
     [/\b(?:bees\s+min(?:ute|s)?)\b/gi, "in 20 minutes", "time:bees_min->20m"],
     [/\b(?:pachis\s+min(?:ute|s)?)\b/gi, "in 25 minutes", "time:pachis_min->25m"],
     [/\b(?:tees\s+min(?:ute|s)?)\b/gi, "in 30 minutes", "time:tees_min->30m"],
-    [/\b(\d{1,3})\s*(?:min|mins|minutes)\s*(?:mein|me|ke\s+andar)\b/gi, "in $1 minutes", "time:N_min_mein"],
+    [
+      /\b(\d{1,3})\s*(?:min|mins|minutes)\s*(?:mein|me|ke\s+andar)\b/gi,
+      "in $1 minutes",
+      "time:N_min_mein",
+    ],
   ];
   for (const [re, repl, tag] of hinglishTimeRules) {
     if (re.test(normalized)) {
@@ -283,12 +335,28 @@ export function normalizeMultilingualFoodQuery(
 
   // 5. Normalize Hinglish dietary, spice & allergen postpositions ("moongfali nahi" -> "no peanut")
   const hinglishSafetyRules: ReadonlyArray<readonly [RegExp, string, string]> = [
-    [/\b(?:moongfali|mungfali|shengdana)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no peanut", "allergen:moongfali_nahi"],
-    [/\b(?:kaju|badam|pista)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no tree nut", "allergen:kaju_nahi"],
-    [/\b(?:doodh|dahi|paneer)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no dairy", "allergen:doodh_nahi"],
+    [
+      /\b(?:moongfali|mungfali|shengdana)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi,
+      "no peanut",
+      "allergen:moongfali_nahi",
+    ],
+    [
+      /\b(?:kaju|badam|pista)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi,
+      "no tree nut",
+      "allergen:kaju_nahi",
+    ],
+    [
+      /\b(?:doodh|dahi|paneer)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi,
+      "no dairy",
+      "allergen:doodh_nahi",
+    ],
     [/\b(?:anda|egg)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no egg", "allergen:anda_nahi"],
     [/\b(?:soya|soy)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no soy", "allergen:soya_nahi"],
-    [/\b(?:jhinga|prawns?)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi, "no shellfish", "allergen:jhinga_nahi"],
+    [
+      /\b(?:jhinga|prawns?)\s+(?:nahi|mat\s+dalna|ke\s+bina)\b/gi,
+      "no shellfish",
+      "allergen:jhinga_nahi",
+    ],
     [/\b(?:shuddh\s+shakahari|shakahari)\b/gi, "vegetarian", "diet:shakahari"],
     [/\b(?:bahut\s+teekha|zyada\s+teekha)\b/gi, "extra spicy", "spice:bahut_teekha"],
     [/\b(?:kam\s+teekha|halka\s+masala)\b/gi, "less spicy", "spice:kam_teekha"],
@@ -311,7 +379,9 @@ export function normalizeMultilingualFoodQuery(
         canonicalDish: entry.canonicalDish,
         inferredCuisine: entry.inferredCuisine,
       });
-      appliedRules.push(`regional:${m[0].toLowerCase()}->${entry.inferredCuisine}/${entry.canonicalDish}`);
+      appliedRules.push(
+        `regional:${m[0].toLowerCase()}->${entry.inferredCuisine}/${entry.canonicalDish}`,
+      );
     }
   }
 

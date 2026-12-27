@@ -42,7 +42,9 @@ describe("Step 5.2 — Menu Service (Category Grouping, Dish Metadata & Policy E
       portionVariant: "Signature",
     });
     expect(classifyDishCategory("Masala Dosa (Combo)", "South Indian")).toBe("Combos & Meals");
-    expect(classifyDishCategory("Hyderabadi Chicken Biryani (Large)", "Biryani")).toBe("Biryani & Rice");
+    expect(classifyDishCategory("Hyderabadi Chicken Biryani (Large)", "Biryani")).toBe(
+      "Biryani & Rice",
+    );
     expect(classifyDishCategory("Rasmalai", "Desserts")).toBe("Desserts & Sweets");
     expect(getSpiceLabel(0)).toBe("No Spice");
     expect(getSpiceLabel(5)).toBe("Extra Spicy");

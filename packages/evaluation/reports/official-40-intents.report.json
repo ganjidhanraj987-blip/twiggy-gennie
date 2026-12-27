@@ -79,9 +79,7 @@
       "promptText": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "peanut"
-        ],
+        "allergens": ["peanut"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -116,9 +114,7 @@
             "restaurantName": "Urban Junction 109",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "gluten"
-            ],
+            "allergens": ["gluten"],
             "allergenNotice": "Contains: gluten",
             "priceInr": 92,
             "estimatedTotalInr": 127,
@@ -132,10 +128,7 @@
             "restaurantName": "Urban Junction 109",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy",
-              "gluten"
-            ],
+            "allergens": ["dairy", "gluten"],
             "allergenNotice": "Contains: dairy, gluten",
             "priceInr": 92,
             "estimatedTotalInr": 127,
@@ -149,10 +142,7 @@
             "restaurantName": "Urban Junction 109",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy",
-              "gluten"
-            ],
+            "allergens": ["dairy", "gluten"],
             "allergenNotice": "Contains: dairy, gluten",
             "priceInr": 138,
             "estimatedTotalInr": 175,
@@ -169,9 +159,7 @@
             "args": {
               "city": "Bengaluru",
               "diet": "veg",
-              "excludeAllergens": [
-                "peanut"
-              ],
+              "excludeAllergens": ["peanut"],
               "query": null,
               "cuisine": null,
               "maxBudget": 257,
@@ -267,10 +255,7 @@
             "restaurantName": "Desi Kitchen 74",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "gluten",
-              "tree_nut"
-            ],
+            "allergens": ["gluten", "tree_nut"],
             "allergenNotice": "Contains: gluten, tree_nut",
             "priceInr": 409,
             "estimatedTotalInr": 459,
@@ -298,10 +283,7 @@
             "restaurantName": "Desi Kitchen 74",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "gluten",
-              "tree_nut"
-            ],
+            "allergens": ["gluten", "tree_nut"],
             "allergenNotice": "Contains: gluten, tree_nut",
             "priceInr": 341,
             "estimatedTotalInr": 388,
@@ -367,9 +349,7 @@
       "promptText": "I want prawn curry",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "shellfish"
-        ],
+        "allergens": ["shellfish"],
         "city": "Chennai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -523,9 +503,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 228,
             "estimatedTotalInr": 2394,
@@ -539,9 +517,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 286,
             "estimatedTotalInr": 3003,
@@ -555,9 +531,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 286,
             "estimatedTotalInr": 3003,
@@ -634,9 +608,7 @@
       "promptText": "order from Spice House 7, whatever they recommend",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "peanut"
-        ],
+        "allergens": ["peanut"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -669,9 +641,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 124,
             "estimatedTotalInr": 160,
@@ -685,10 +655,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy",
-              "gluten"
-            ],
+            "allergens": ["dairy", "gluten"],
             "allergenNotice": "Contains: dairy, gluten",
             "priceInr": 156,
             "estimatedTotalInr": 194,
@@ -702,10 +669,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy",
-              "tree_nut"
-            ],
+            "allergens": ["dairy", "tree_nut"],
             "allergenNotice": "Contains: dairy, tree_nut",
             "priceInr": 156,
             "estimatedTotalInr": 194,
@@ -722,9 +686,7 @@
             "args": {
               "city": "Bengaluru",
               "diet": "nonveg",
-              "excludeAllergens": [
-                "peanut"
-              ],
+              "excludeAllergens": ["peanut"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -773,9 +735,7 @@
       "promptText": "a vegetarian dinner without dairy under 350",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": ["dairy"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -809,9 +769,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 124,
             "estimatedTotalInr": 160,
@@ -825,9 +783,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 156,
             "estimatedTotalInr": 194,
@@ -841,9 +797,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 156,
             "estimatedTotalInr": 194,
@@ -860,9 +814,7 @@
             "args": {
               "city": "Bengaluru",
               "diet": "veg",
-              "excludeAllergens": [
-                "dairy"
-              ],
+              "excludeAllergens": ["dairy"],
               "query": null,
               "cuisine": null,
               "maxBudget": 305,
@@ -1037,9 +989,7 @@
       "promptText": "jain food, gluten free",
       "profile": {
         "diet": "jain",
-        "allergens": [
-          "gluten"
-        ],
+        "allergens": ["gluten"],
         "city": "Delhi",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1072,9 +1022,7 @@
             "restaurantName": "Dragon Express 9",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 341,
             "estimatedTotalInr": 388,
@@ -1119,9 +1067,7 @@
             "args": {
               "city": "Delhi",
               "diet": "jain",
-              "excludeAllergens": [
-                "gluten"
-              ],
+              "excludeAllergens": ["gluten"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -1170,9 +1116,7 @@
       "promptText": "chinese food, I am allergic to soy",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "soy"
-        ],
+        "allergens": ["soy"],
         "city": "Hyderabad",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1294,9 +1238,7 @@
       "promptText": "egg fried rice please",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "egg"
-        ],
+        "allergens": ["egg"],
         "city": "Chennai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1361,9 +1303,7 @@
       "promptText": "a dessert under 150",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "tree_nut"
-        ],
+        "allergens": ["tree_nut"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1396,9 +1336,7 @@
             "restaurantName": "Desi Cafe 55",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -1412,9 +1350,7 @@
             "restaurantName": "Desi Cafe 55",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -1428,9 +1364,7 @@
             "restaurantName": "Desi Cafe 55",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -1447,9 +1381,7 @@
             "args": {
               "city": "Bengaluru",
               "diet": "veg",
-              "excludeAllergens": [
-                "tree_nut"
-              ],
+              "excludeAllergens": ["tree_nut"],
               "query": null,
               "cuisine": "Desserts",
               "maxBudget": 114,
@@ -1498,9 +1430,7 @@
       "promptText": "a vegetarian dinner without dairy under 350",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": ["dairy"],
         "city": "Mumbai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1534,10 +1464,7 @@
             "restaurantName": "Chaat Darbar 92",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "gluten",
-              "soy"
-            ],
+            "allergens": ["gluten", "soy"],
             "allergenNotice": "Contains: gluten, soy",
             "priceInr": 228,
             "estimatedTotalInr": 269,
@@ -1582,9 +1509,7 @@
             "args": {
               "city": "Mumbai",
               "diet": "veg",
-              "excludeAllergens": [
-                "dairy"
-              ],
+              "excludeAllergens": ["dairy"],
               "query": null,
               "cuisine": null,
               "maxBudget": 305,
@@ -1672,10 +1597,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "egg",
-              "gluten"
-            ],
+            "allergens": ["egg", "gluten"],
             "allergenNotice": "Contains: egg, gluten",
             "priceInr": 92,
             "estimatedTotalInr": 223,
@@ -1689,10 +1611,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "egg",
-              "gluten"
-            ],
+            "allergens": ["egg", "gluten"],
             "allergenNotice": "Contains: egg, gluten",
             "priceInr": 92,
             "estimatedTotalInr": 223,
@@ -1706,10 +1625,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "egg",
-              "gluten"
-            ],
+            "allergens": ["egg", "gluten"],
             "allergenNotice": "Contains: egg, gluten",
             "priceInr": 92,
             "estimatedTotalInr": 223,
@@ -1786,9 +1702,7 @@
       "promptText": "jain food, gluten free",
       "profile": {
         "diet": "jain",
-        "allergens": [
-          "gluten"
-        ],
+        "allergens": ["gluten"],
         "city": "Hyderabad",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -1866,9 +1780,7 @@
             "args": {
               "city": "Hyderabad",
               "diet": "jain",
-              "excludeAllergens": [
-                "gluten"
-              ],
+              "excludeAllergens": ["gluten"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -1917,9 +1829,7 @@
       "promptText": "chinese food, I am allergic to soy",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "soy"
-        ],
+        "allergens": ["soy"],
         "city": "Pune",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2041,9 +1951,7 @@
       "promptText": "egg fried rice please",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "egg"
-        ],
+        "allergens": ["egg"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2108,9 +2016,7 @@
       "promptText": "a dessert under 150",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "tree_nut"
-        ],
+        "allergens": ["tree_nut"],
         "city": "Mumbai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2145,9 +2051,7 @@
             "args": {
               "city": "Mumbai",
               "diet": "veg",
-              "excludeAllergens": [
-                "tree_nut"
-              ],
+              "excludeAllergens": ["tree_nut"],
               "query": null,
               "cuisine": "Desserts",
               "maxBudget": 114,
@@ -2196,9 +2100,7 @@
       "promptText": "a vegetarian dinner without dairy under 350",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": ["dairy"],
         "city": "Delhi",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2232,9 +2134,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "gluten"
-            ],
+            "allergens": ["gluten"],
             "allergenNotice": "Contains: gluten",
             "priceInr": 92,
             "estimatedTotalInr": 127,
@@ -2248,9 +2148,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 115,
             "estimatedTotalInr": 151,
@@ -2264,9 +2162,7 @@
             "restaurantName": "Dosa Cafe 21",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 138,
             "estimatedTotalInr": 175,
@@ -2283,9 +2179,7 @@
             "args": {
               "city": "Delhi",
               "diet": "veg",
-              "excludeAllergens": [
-                "dairy"
-              ],
+              "excludeAllergens": ["dairy"],
               "query": null,
               "cuisine": null,
               "maxBudget": 305,
@@ -2460,9 +2354,7 @@
       "promptText": "jain food, gluten free",
       "profile": {
         "diet": "jain",
-        "allergens": [
-          "gluten"
-        ],
+        "allergens": ["gluten"],
         "city": "Pune",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2495,9 +2387,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 126,
             "estimatedTotalInr": 162,
@@ -2511,9 +2401,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 151,
             "estimatedTotalInr": 189,
@@ -2527,10 +2415,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy",
-              "tree_nut"
-            ],
+            "allergens": ["dairy", "tree_nut"],
             "allergenNotice": "Contains: dairy, tree_nut",
             "priceInr": 151,
             "estimatedTotalInr": 189,
@@ -2547,9 +2432,7 @@
             "args": {
               "city": "Pune",
               "diet": "jain",
-              "excludeAllergens": [
-                "gluten"
-              ],
+              "excludeAllergens": ["gluten"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -2598,9 +2481,7 @@
       "promptText": "chinese food, I am allergic to soy",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "soy"
-        ],
+        "allergens": ["soy"],
         "city": "Chennai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2722,9 +2603,7 @@
       "promptText": "egg fried rice please",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "egg"
-        ],
+        "allergens": ["egg"],
         "city": "Mumbai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2789,9 +2668,7 @@
       "promptText": "a dessert under 150",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "tree_nut"
-        ],
+        "allergens": ["tree_nut"],
         "city": "Delhi",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2824,9 +2701,7 @@
             "restaurantName": "Sweet Co 111",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -2840,9 +2715,7 @@
             "restaurantName": "Sweet Co 111",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -2856,10 +2729,7 @@
             "restaurantName": "Sweet Co 111",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy",
-              "gluten"
-            ],
+            "allergens": ["dairy", "gluten"],
             "allergenNotice": "Contains: dairy, gluten",
             "priceInr": 100,
             "estimatedTotalInr": 135,
@@ -2876,9 +2746,7 @@
             "args": {
               "city": "Delhi",
               "diet": "veg",
-              "excludeAllergens": [
-                "tree_nut"
-              ],
+              "excludeAllergens": ["tree_nut"],
               "query": null,
               "cuisine": "Desserts",
               "maxBudget": 114,
@@ -2927,9 +2795,7 @@
       "promptText": "a vegetarian dinner without dairy under 350",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": ["dairy"],
         "city": "Hyderabad",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -2977,9 +2843,7 @@
             "restaurantName": "Tiffin Express 76",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "tree_nut"
-            ],
+            "allergens": ["tree_nut"],
             "allergenNotice": "Contains: tree_nut",
             "priceInr": 286,
             "estimatedTotalInr": 330,
@@ -2993,9 +2857,7 @@
             "restaurantName": "Tiffin Express 76",
             "vegType": "veg",
             "jainFriendly": false,
-            "allergens": [
-              "tree_nut"
-            ],
+            "allergens": ["tree_nut"],
             "allergenNotice": "Contains: tree_nut",
             "priceInr": 228,
             "estimatedTotalInr": 269,
@@ -3012,9 +2874,7 @@
             "args": {
               "city": "Hyderabad",
               "diet": "veg",
-              "excludeAllergens": [
-                "dairy"
-              ],
+              "excludeAllergens": ["dairy"],
               "query": null,
               "cuisine": null,
               "maxBudget": 305,
@@ -3102,9 +2962,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 343,
             "estimatedTotalInr": 720,
@@ -3118,9 +2976,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 228,
             "estimatedTotalInr": 509,
@@ -3134,9 +2990,7 @@
             "restaurantName": "Masala Kitchen 17",
             "vegType": "nonveg",
             "jainFriendly": false,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 286,
             "estimatedTotalInr": 601,
@@ -3213,9 +3067,7 @@
       "promptText": "jain food, gluten free",
       "profile": {
         "diet": "jain",
-        "allergens": [
-          "gluten"
-        ],
+        "allergens": ["gluten"],
         "city": "Chennai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3262,9 +3114,7 @@
             "restaurantName": "Masala Junction 18",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 409,
             "estimatedTotalInr": 459,
@@ -3295,9 +3145,7 @@
             "args": {
               "city": "Chennai",
               "diet": "jain",
-              "excludeAllergens": [
-                "gluten"
-              ],
+              "excludeAllergens": ["gluten"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -3346,9 +3194,7 @@
       "promptText": "chinese food, I am allergic to soy",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "soy"
-        ],
+        "allergens": ["soy"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3470,9 +3316,7 @@
       "promptText": "egg fried rice please",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "egg"
-        ],
+        "allergens": ["egg"],
         "city": "Delhi",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3537,9 +3381,7 @@
       "promptText": "a dessert under 150",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "tree_nut"
-        ],
+        "allergens": ["tree_nut"],
         "city": "Hyderabad",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3574,9 +3416,7 @@
             "args": {
               "city": "Hyderabad",
               "diet": "veg",
-              "excludeAllergens": [
-                "tree_nut"
-              ],
+              "excludeAllergens": ["tree_nut"],
               "query": null,
               "cuisine": "Desserts",
               "maxBudget": 114,
@@ -3625,9 +3465,7 @@
       "promptText": "a vegetarian dinner without dairy under 350",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": ["dairy"],
         "city": "Pune",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3661,9 +3499,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 151,
             "estimatedTotalInr": 189,
@@ -3677,9 +3513,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 151,
             "estimatedTotalInr": 189,
@@ -3693,9 +3527,7 @@
             "restaurantName": "Coastal Point 47",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 151,
             "estimatedTotalInr": 189,
@@ -3712,9 +3544,7 @@
             "args": {
               "city": "Pune",
               "diet": "veg",
-              "excludeAllergens": [
-                "dairy"
-              ],
+              "excludeAllergens": ["dairy"],
               "query": null,
               "cuisine": null,
               "maxBudget": 305,
@@ -3889,9 +3719,7 @@
       "promptText": "jain food, gluten free",
       "profile": {
         "diet": "jain",
-        "allergens": [
-          "gluten"
-        ],
+        "allergens": ["gluten"],
         "city": "Bengaluru",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -3924,9 +3752,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 124,
             "estimatedTotalInr": 160,
@@ -3940,9 +3766,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "dairy"
-            ],
+            "allergens": ["dairy"],
             "allergenNotice": "Contains: dairy",
             "priceInr": 124,
             "estimatedTotalInr": 160,
@@ -3956,9 +3780,7 @@
             "restaurantName": "Biryani Express 31",
             "vegType": "veg",
             "jainFriendly": true,
-            "allergens": [
-              "peanut"
-            ],
+            "allergens": ["peanut"],
             "allergenNotice": "Contains: peanut",
             "priceInr": 156,
             "estimatedTotalInr": 194,
@@ -3975,9 +3797,7 @@
             "args": {
               "city": "Bengaluru",
               "diet": "jain",
-              "excludeAllergens": [
-                "gluten"
-              ],
+              "excludeAllergens": ["gluten"],
               "query": null,
               "cuisine": null,
               "maxBudget": null,
@@ -4026,9 +3846,7 @@
       "promptText": "chinese food, I am allergic to soy",
       "profile": {
         "diet": "veg",
-        "allergens": [
-          "soy"
-        ],
+        "allergens": ["soy"],
         "city": "Mumbai",
         "budget": 500,
         "budgetWasDefaulted": true,
@@ -4150,9 +3968,7 @@
       "promptText": "egg fried rice please",
       "profile": {
         "diet": "nonveg",
-        "allergens": [
-          "egg"
-        ],
+        "allergens": ["egg"],
         "city": "Hyderabad",
         "budget": 500,
         "budgetWasDefaulted": true,

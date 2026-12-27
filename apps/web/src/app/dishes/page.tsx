@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -53,7 +53,10 @@ export default function AllDishesCatalogPage() {
         q: q.trim() || undefined,
         city: city || undefined,
         cuisine: cuisine !== "All" ? cuisine : undefined,
-        vegType: vegFilter === "veg" || vegFilter === "egg" || vegFilter === "nonveg" ? vegFilter : undefined,
+        vegType:
+          vegFilter === "veg" || vegFilter === "egg" || vegFilter === "nonveg"
+            ? vegFilter
+            : undefined,
         jainOnly: vegFilter === "jain" ? true : undefined,
         maxPrice: maxPrice ? Number(maxPrice) : undefined,
         openOnly: openOnly || undefined,
@@ -128,7 +131,8 @@ export default function AllDishesCatalogPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-twiggy-orange-surface px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-twiggy-orange tabular-nums">
                 <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden="true" />
-                {catalogStats.totalDishes.toLocaleString("en-IN")} DISHES ? {catalogStats.totalRestaurants} KITCHENS ? 6 CITIES
+                {catalogStats.totalDishes.toLocaleString("en-IN")} DISHES ?{" "}
+                {catalogStats.totalRestaurants} KITCHENS ? 6 CITIES
               </span>
               <h1 className="mt-2.5 text-2xl font-extrabold text-twiggy-charcoal sm:text-3xl">
                 All Dishes Catalog
@@ -280,7 +284,11 @@ export default function AllDishesCatalogPage() {
           </div>
         </header>
 
-        {error && <Alert variant="danger" title="Catalog Load Error">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Catalog Load Error">
+            {error}
+          </Alert>
+        )}
 
         {loading ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

@@ -1,14 +1,9 @@
-'use client';
+"use client";
 
 import React, { useMemo, useState } from "react";
 import { Clock, LayoutGrid, List, Plus, RefreshCw, Star, Store } from "lucide-react";
 import type { GenieRecommendationCard } from "@twiggy/contracts";
-import {
-  formatEtaMinutes,
-  formatInr,
-  formatRating,
-  resolveDishImage,
-} from "../../design-system";
+import { formatEtaMinutes, formatInr, formatRating, resolveDishImage } from "../../design-system";
 import { FoodBadge } from "../food/FoodBadge";
 import { TwiggyImage } from "../media/TwiggyImage";
 

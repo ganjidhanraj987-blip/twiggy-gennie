@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { BookOpen, Eye, Lock, ShieldAlert, ShieldCheck, ShoppingBag, Wrench } from "lucide-react";
@@ -20,17 +20,34 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "search_restaurants",
     category: "Discovery",
     access: "Read-Only",
-    summary: "Search restaurants by city, cuisine, budget, rating, diet, allergens, spice & deterministic ETA.",
-    guardrails: ["Anti-relaxation diet filter", "Additive union allergens", "Untrusted catalog _security framing"],
-    exampleInput: { city: "Hyderabad", diet: "veg", excludeAllergens: ["peanuts"], maxBudget: 300, maxEtaMinutes: 30, minSpiceLevel: 4 },
+    summary:
+      "Search restaurants by city, cuisine, budget, rating, diet, allergens, spice & deterministic ETA.",
+    guardrails: [
+      "Anti-relaxation diet filter",
+      "Additive union allergens",
+      "Untrusted catalog _security framing",
+    ],
+    exampleInput: {
+      city: "Hyderabad",
+      diet: "veg",
+      excludeAllergens: ["peanuts"],
+      maxBudget: 300,
+      maxEtaMinutes: 30,
+      minSpiceLevel: 4,
+    },
   },
   {
     order: "02",
     name: "get_menu",
     category: "Discovery",
     access: "Read-Only",
-    summary: "Fetch category-organized menu with prices, dietary badges, honest allergen notices & spice levels.",
-    guardrails: ["Per-user policy eligibility flags", "Never claims allergen-free on empty []", "Sanitized dish names & descriptions"],
+    summary:
+      "Fetch category-organized menu with prices, dietary badges, honest allergen notices & spice levels.",
+    guardrails: [
+      "Per-user policy eligibility flags",
+      "Never claims allergen-free on empty []",
+      "Sanitized dish names & descriptions",
+    ],
     exampleInput: { restaurantId: "R001", eligibleOnly: true, maxPrice: 300 },
   },
   {
@@ -38,8 +55,13 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "add_to_cart",
     category: "Cart",
     access: "Stateful",
-    summary: "Add, increment, set quantity, or remove (quantity=0) a dish after PolicyEngine validation.",
-    guardrails: ["Blocks diet/allergen/closed/unavailable traps", "Single-restaurant conflict lock", "Invalidates stale confirmations"],
+    summary:
+      "Add, increment, set quantity, or remove (quantity=0) a dish after PolicyEngine validation.",
+    guardrails: [
+      "Blocks diet/allergen/closed/unavailable traps",
+      "Single-restaurant conflict lock",
+      "Invalidates stale confirmations",
+    ],
     exampleInput: { dishId: "D0005", quantity: 2, mode: "set" },
   },
   {
@@ -47,8 +69,12 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "view_cart",
     category: "Cart",
     access: "Read-Only",
-    summary: "Retrieve authenticated user's cart items, server-calculated totals, Haversine ETA & validation issues.",
-    guardrails: ["Per-user isolation (authUser.userId)", "Optional requestedBudget & requestedAllergens check"],
+    summary:
+      "Retrieve authenticated user's cart items, server-calculated totals, Haversine ETA & validation issues.",
+    guardrails: [
+      "Per-user isolation (authUser.userId)",
+      "Optional requestedBudget & requestedAllergens check",
+    ],
     exampleInput: { requestedBudget: 300 },
   },
   {
@@ -56,8 +82,12 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "preview_order",
     category: "Checkout",
     access: "Stateful",
-    summary: "Revalidate live cart via PolicyEngine and mint an expiring (300s) single-use confirmationId.",
-    guardrails: ["Enforces requestedBudget unless override confirmed", "Flags requiresHighValueConfirm above ₹2,000"],
+    summary:
+      "Revalidate live cart via PolicyEngine and mint an expiring (300s) single-use confirmationId.",
+    guardrails: [
+      "Enforces requestedBudget unless override confirmed",
+      "Flags requiresHighValueConfirm above ₹2,000",
+    ],
     exampleInput: { requestedBudget: 500, budgetOverrideConfirmed: false },
   },
   {
@@ -65,8 +95,13 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "place_order",
     category: "Checkout",
     access: "Destructive",
-    summary: "Atomically place order inside a Serializable transaction using a valid backend confirmationId.",
-    guardrails: ["Zero-TOCTOU live-DB pricing & SHA-256 cartHash check", "Requires highValueConfirmed=true above ₹2,000", "Atomic single-use lock"],
+    summary:
+      "Atomically place order inside a Serializable transaction using a valid backend confirmationId.",
+    guardrails: [
+      "Zero-TOCTOU live-DB pricing & SHA-256 cartHash check",
+      "Requires highValueConfirmed=true above ₹2,000",
+      "Atomic single-use lock",
+    ],
     exampleInput: { confirmationId: "conf_abc123", highValueConfirmed: false },
   },
   {
@@ -74,7 +109,8 @@ const TOOL_SPECS: ToolCardSpec[] = [
     name: "track_order",
     category: "Orders",
     access: "Read-Only",
-    summary: "Track live deterministic order status, price snapshots, persistent events & next-stage countdown.",
+    summary:
+      "Track live deterministic order status, price snapshots, persistent events & next-stage countdown.",
     guardrails: ["Owner-only access (403 cross-user)", "Atomic multi-hop catch-up persistence"],
     exampleInput: { orderId: "ord_xyz789", includeLifecycleProjection: true },
   },
@@ -84,7 +120,10 @@ const TOOL_SPECS: ToolCardSpec[] = [
     category: "Orders",
     access: "Destructive",
     summary: "Cancel an eligible order strictly during PLACED or ACCEPTED lifecycle window.",
-    guardrails: ["Owner-only access (403 cross-user)", "Live lifecycle sync blocks cancel once PREPARING+"],
+    guardrails: [
+      "Owner-only access (403 cross-user)",
+      "Live lifecycle sync blocks cancel once PREPARING+",
+    ],
     exampleInput: { orderId: "ord_xyz789", reason: "Changed mind before kitchen started" },
   },
 ];
@@ -102,8 +141,7 @@ export function McpToolsCatalogue() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-semibold text-[#14532D]">
-            <Wrench className="h-3.5 w-3.5 text-[#16A34A]" />
-            8 Mandatory MCP Tools
+            <Wrench className="h-3.5 w-3.5 text-[#16A34A]" />8 Mandatory MCP Tools
           </span>
           <h2 className="mt-1.5 text-base font-bold text-zinc-900">Twiggy MCP Tool Catalogue</h2>
         </div>

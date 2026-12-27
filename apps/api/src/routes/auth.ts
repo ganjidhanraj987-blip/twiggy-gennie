@@ -5,15 +5,8 @@ import {
   changeUserPassword,
   issuePersonalMcpBearerToken,
 } from "../services/accountSecurityService";
-import {
-  getClearSessionCookieOptions,
-  getSessionCookieOptions,
-} from "../services/authSecurity";
-import {
-  getAuthenticatedUserSummary,
-  loginUser,
-  registerUser,
-} from "../services/authService";
+import { getClearSessionCookieOptions, getSessionCookieOptions } from "../services/authSecurity";
+import { getAuthenticatedUserSummary, loginUser, registerUser } from "../services/authService";
 
 const AUTH_RATE_LIMIT = {
   rateLimit: {

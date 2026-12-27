@@ -90,7 +90,10 @@ export function resolveDishImage(dishName: string, cuisine?: string | null): Res
   const normCuisine = (cuisine ?? "").trim().toLowerCase();
   const cuisineKey = DEFAULT_CUISINE_KEY[normCuisine] ?? "food/north-indian/paneer-butter-masala";
   const fallbackAsset = ASSET_BY_KEY.get(cuisineKey) ?? FOOD_ASSETS[0]!;
-  return toResolvedVisual(fallbackAsset, `${dishName} — representative ${cuisine ?? "Indian"} dish photo`);
+  return toResolvedVisual(
+    fallbackAsset,
+    `${dishName} — representative ${cuisine ?? "Indian"} dish photo`,
+  );
 }
 
 /**
@@ -104,7 +107,9 @@ export function resolveRestaurantImage(
   restaurantName?: string,
 ): ResolvedFoodVisual {
   const normCuisine = cuisine.trim().toLowerCase();
-  const matching = FOOD_ASSETS.filter((a) => a.mimeType !== "image/svg+xml" && (a.cuisineTag ?? "").toLowerCase() === normCuisine);
+  const matching = FOOD_ASSETS.filter(
+    (a) => a.mimeType !== "image/svg+xml" && (a.cuisineTag ?? "").toLowerCase() === normCuisine,
+  );
 
   // Stable numeric hash from restaurantId (e.g. R037 -> 37) for visual variety across cards
   const digits = Number.parseInt(restaurantId.replace(/\D/g, ""), 10);

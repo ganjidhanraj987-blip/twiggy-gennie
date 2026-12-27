@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect } from "react";
 import Link from "next/link";
@@ -28,7 +28,12 @@ export function MobileNav({ open, onClose, items, activePath }: MobileNavProps) 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div
+      className="fixed inset-0 z-40 lg:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+    >
       <div className="fixed inset-0 bg-twiggy-charcoal/45 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-popover">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">

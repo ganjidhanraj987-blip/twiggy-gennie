@@ -223,9 +223,10 @@ describe("Phase 09 · Step 9.6 — 7-Stage Server-Verified Cart & Checkout UX", 
         /\.list\(\s*1\s*,/,
       );
       if (txt.includes("ConfirmationTokenTimerCard")) {
-        expect(txt, `${rel} must pass onRefreshPreview to ConfirmationTokenTimerCard`).not.toContain(
-          "onRefresh={",
-        );
+        expect(
+          txt,
+          `${rel} must pass onRefreshPreview to ConfirmationTokenTimerCard`,
+        ).not.toContain("onRefresh={");
       }
     }
   });

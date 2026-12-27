@@ -30,10 +30,7 @@ describe("Chat 5 — Final Visual QA, E2E Sync & Production Deployment Runbook",
   });
 
   it("verifies Playwright E2E suite covers Home contextual picks, Dark MCP Playground, Admin Console & Walkthrough tab", () => {
-    const spec = fs.readFileSync(
-      path.resolve(ROOT, "tests/e2e/genie-workspace.spec.ts"),
-      "utf-8",
-    );
+    const spec = fs.readFileSync(path.resolve(ROOT, "tests/e2e/genie-workspace.spec.ts"), "utf-8");
     expect(spec).toContain("Weather & Time-of-Day Contextual Picks");
     expect(spec).toContain("Twiggy MCP Inspector");
     expect(spec).toContain("Mint Eval Token");
@@ -44,7 +41,10 @@ describe("Chat 5 — Final Visual QA, E2E Sync & Production Deployment Runbook",
 
   it("verifies final release contract reports 100% completion with 0 violations, 0 secrets & 0 emojis", () => {
     const contract = JSON.parse(
-      fs.readFileSync(path.resolve(ROOT, "contracts/final-visual-qa-release.contract.json"), "utf-8"),
+      fs.readFileSync(
+        path.resolve(ROOT, "contracts/final-visual-qa-release.contract.json"),
+        "utf-8",
+      ),
     ) as {
       completed_phases: string[];
       completed_overhaul_chats: string[];
@@ -61,7 +61,13 @@ describe("Chat 5 — Final Visual QA, E2E Sync & Production Deployment Runbook",
     };
 
     expect(contract.completed_phases).toHaveLength(12);
-    expect(contract.completed_overhaul_chats).toEqual(["chat_1", "chat_2", "chat_3", "chat_4", "chat_5"]);
+    expect(contract.completed_overhaul_chats).toEqual([
+      "chat_1",
+      "chat_2",
+      "chat_3",
+      "chat_4",
+      "chat_5",
+    ]);
     expect(contract.final_verified_metrics.openapi_operations).toBe(79);
     expect(contract.final_verified_metrics.mcp_tools).toBe(8);
     expect(contract.final_verified_metrics.local_curated_image_assets).toBe(41);

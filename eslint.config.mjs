@@ -34,7 +34,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ["packages/database/src/seed.ts", "packages/database/src/pipeline/cli.ts", "packages/evaluation/**/*.ts", "tests/**/*.ts"],
+    files: [
+      "packages/database/src/seed.ts",
+      "packages/database/src/pipeline/cli.ts",
+      "packages/evaluation/**/*.ts",
+      "tests/**/*.ts",
+    ],
     rules: {
       "no-console": "off",
     },

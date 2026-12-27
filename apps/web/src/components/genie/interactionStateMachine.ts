@@ -32,7 +32,9 @@ export interface GenieInteractionStateMeta {
   tone: "neutral" | "active" | "warning" | "success";
 }
 
-export const GENIE_STATE_METADATA: Readonly<Record<GenieInteractionState, GenieInteractionStateMeta>> = {
+export const GENIE_STATE_METADATA: Readonly<
+  Record<GenieInteractionState, GenieInteractionStateMeta>
+> = {
   WELCOME: {
     state: "WELCOME",
     stepNumber: 1,

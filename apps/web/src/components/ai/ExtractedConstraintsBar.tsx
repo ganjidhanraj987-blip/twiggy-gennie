@@ -1,11 +1,8 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Clock, Flame, Leaf, MapPin, ShieldAlert, Sparkles, Wallet } from "lucide-react";
-import type {
-  CanonicalExtractedIntent,
-  IntentSafetyConflict,
-} from "@twiggy/contracts";
+import type { CanonicalExtractedIntent, IntentSafetyConflict } from "@twiggy/contracts";
 
 /**
  * Step 8.3 — Visualizes structured constraints extracted from the user's natural-language
@@ -48,8 +45,7 @@ export function ExtractedConstraintsBar({
 
         {extracted.max_eta_minutes !== null && (
           <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-semibold text-sky-900 tabular-nums">
-            <Clock className="h-3 w-3 text-sky-600" />
-            ≤ {extracted.max_eta_minutes} min
+            <Clock className="h-3 w-3 text-sky-600" />≤ {extracted.max_eta_minutes} min
           </span>
         )}
 

@@ -8,6 +8,7 @@
 ## Step 1 — Push to a Fresh Public GitHub Repository
 
 Ensure zero real secrets exist before pushing:
+
 ```bash
 # Inside extracted twiggy-genie/ directory
 python3 scripts/scan_secrets.py
@@ -31,6 +32,7 @@ git push -u origin main
    - `DATABASE_URL` — PgBouncer **pooled** connection string (used at runtime)
    - `DIRECT_URL` — **direct** unpooled connection string (used for Prisma migrations, SQL indexes & `pg_dump` backups)
 3. Push the 18-table schema, performance/security/image SQL DDL, and idempotent 120-restaurant / 3,000-dish dataset seed:
+
 ```bash
 export DATABASE_URL="postgresql://<USER>:<PASS>@<HOST>-pooler.aws.neon.tech/twiggy_prod?sslmode=require"
 export DIRECT_URL="postgresql://<USER>:<PASS>@<HOST>.aws.neon.tech/twiggy_prod?sslmode=require"
@@ -50,6 +52,7 @@ pnpm db:seed
 ## Step 3 — Deploy Persistent Node Commerce API + Streamable HTTP `/mcp` (Railway or Render)
 
 Generate three distinct 64-char hex production secrets locally (never commit them):
+
 ```bash
 echo "JWT_SECRET=$(openssl rand -hex 32)"
 echo "COOKIE_SECRET=$(openssl rand -hex 32)"
@@ -57,6 +60,7 @@ echo "TWIGGY_ADMIN_OPS_KEY=$(openssl rand -hex 32)"
 ```
 
 ### Option A: Railway (Recommended — Uses `railway.json` + `Dockerfile.api`)
+
 1. Create a new Railway Project → **Deploy from GitHub repo** → select `twiggy-genie`.
 2. Railway automatically reads `railway.json` (`Dockerfile.api`, healthcheck `/api/ready`).
 3. Add these environment variables in Railway Variables:
@@ -79,6 +83,7 @@ echo "TWIGGY_ADMIN_OPS_KEY=$(openssl rand -hex 32)"
    - `RATE_LIMIT_MAX=200`
 
 ### Option B: Render (Uses `render.yaml` + `Dockerfile.api`)
+
 1. Click **New → Blueprint** in Render, connect your GitHub repo, and fill in the `sync: false` environment variables from `render.yaml`.
 
 ---
@@ -99,6 +104,7 @@ echo "TWIGGY_ADMIN_OPS_KEY=$(openssl rand -hex 32)"
 ## Step 5 — Live Production Verification Gate (Required Before Submission)
 
 Run the automated deployment smoke check AND the independent Remote MCP E2E suite directly against your live HTTPS URLs:
+
 ```bash
 # 1. Verify Web 200, /api/health, /api/ready (DB SELECT 1), /mcp 401 unauth, /api/eval/token & 8 MCP tools
 WEB_URL="https://<your-app>.vercel.app" API_URL="https://<your-api-host>" MCP_URL="https://<your-api-host>/mcp" pnpm deploy:verify
@@ -110,6 +116,7 @@ E2E_EXTERNAL_SERVERS=1 E2E_API_URL="https://<your-api-host>" E2E_MCP_URL="https:
 ---
 
 ## Step 6 — Competition Submission Checklist
+
 - [ ] Public GitHub URL (created after Round 2 brief unlock, `0` secrets committed)
 - [ ] Live Web URL (`https://<your-app>.vercel.app`) accessible through Jan 31, 2027
 - [ ] Live Remote MCP Endpoint (`https://<your-api-host>/mcp`) verified with fresh `POST /api/eval/token`

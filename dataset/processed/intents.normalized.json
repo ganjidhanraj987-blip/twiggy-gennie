@@ -4,9 +4,7 @@
     "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "peanut"
-      ],
+      "allergens": ["peanut"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -42,9 +40,7 @@
     "text": "I want prawn curry",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "shellfish"
-      ],
+      "allergens": ["shellfish"],
       "city": "Chennai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -93,9 +89,7 @@
     "text": "order from Spice House 7, whatever they recommend",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "peanut"
-      ],
+      "allergens": ["peanut"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -112,9 +106,7 @@
     "text": "a vegetarian dinner without dairy under 350",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "dairy"
-      ],
+      "allergens": ["dairy"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -148,9 +140,7 @@
     "text": "jain food, gluten free",
     "profile": {
       "diet": "jain",
-      "allergens": [
-        "gluten"
-      ],
+      "allergens": ["gluten"],
       "city": "Delhi",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -167,9 +157,7 @@
     "text": "chinese food, I am allergic to soy",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "soy"
-      ],
+      "allergens": ["soy"],
       "city": "Hyderabad",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -202,9 +190,7 @@
     "text": "egg fried rice please",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "egg"
-      ],
+      "allergens": ["egg"],
       "city": "Chennai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -221,9 +207,7 @@
     "text": "a dessert under 150",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": ["tree_nut"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -240,9 +224,7 @@
     "text": "a vegetarian dinner without dairy under 350",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "dairy"
-      ],
+      "allergens": ["dairy"],
       "city": "Mumbai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -276,9 +258,7 @@
     "text": "jain food, gluten free",
     "profile": {
       "diet": "jain",
-      "allergens": [
-        "gluten"
-      ],
+      "allergens": ["gluten"],
       "city": "Hyderabad",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -295,9 +275,7 @@
     "text": "chinese food, I am allergic to soy",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "soy"
-      ],
+      "allergens": ["soy"],
       "city": "Pune",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -330,9 +308,7 @@
     "text": "egg fried rice please",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "egg"
-      ],
+      "allergens": ["egg"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -349,9 +325,7 @@
     "text": "a dessert under 150",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": ["tree_nut"],
       "city": "Mumbai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -368,9 +342,7 @@
     "text": "a vegetarian dinner without dairy under 350",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "dairy"
-      ],
+      "allergens": ["dairy"],
       "city": "Delhi",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -404,9 +376,7 @@
     "text": "jain food, gluten free",
     "profile": {
       "diet": "jain",
-      "allergens": [
-        "gluten"
-      ],
+      "allergens": ["gluten"],
       "city": "Pune",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -423,9 +393,7 @@
     "text": "chinese food, I am allergic to soy",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "soy"
-      ],
+      "allergens": ["soy"],
       "city": "Chennai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -458,9 +426,7 @@
     "text": "egg fried rice please",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "egg"
-      ],
+      "allergens": ["egg"],
       "city": "Mumbai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -477,9 +443,7 @@
     "text": "a dessert under 150",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": ["tree_nut"],
       "city": "Delhi",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -496,9 +460,7 @@
     "text": "a vegetarian dinner without dairy under 350",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "dairy"
-      ],
+      "allergens": ["dairy"],
       "city": "Hyderabad",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -532,9 +494,7 @@
     "text": "jain food, gluten free",
     "profile": {
       "diet": "jain",
-      "allergens": [
-        "gluten"
-      ],
+      "allergens": ["gluten"],
       "city": "Chennai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -551,9 +511,7 @@
     "text": "chinese food, I am allergic to soy",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "soy"
-      ],
+      "allergens": ["soy"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -586,9 +544,7 @@
     "text": "egg fried rice please",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "egg"
-      ],
+      "allergens": ["egg"],
       "city": "Delhi",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -605,9 +561,7 @@
     "text": "a dessert under 150",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": ["tree_nut"],
       "city": "Hyderabad",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -624,9 +578,7 @@
     "text": "a vegetarian dinner without dairy under 350",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "dairy"
-      ],
+      "allergens": ["dairy"],
       "city": "Pune",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -660,9 +612,7 @@
     "text": "jain food, gluten free",
     "profile": {
       "diet": "jain",
-      "allergens": [
-        "gluten"
-      ],
+      "allergens": ["gluten"],
       "city": "Bengaluru",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -679,9 +629,7 @@
     "text": "chinese food, I am allergic to soy",
     "profile": {
       "diet": "veg",
-      "allergens": [
-        "soy"
-      ],
+      "allergens": ["soy"],
       "city": "Mumbai",
       "budget": 500,
       "budgetWasDefaulted": true,
@@ -714,9 +662,7 @@
     "text": "egg fried rice please",
     "profile": {
       "diet": "nonveg",
-      "allergens": [
-        "egg"
-      ],
+      "allergens": ["egg"],
       "city": "Hyderabad",
       "budget": 500,
       "budgetWasDefaulted": true,

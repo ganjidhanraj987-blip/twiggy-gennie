@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { Clock, MapPin, ShieldAlert, ShieldCheck, Store } from "lucide-react";
@@ -104,8 +104,8 @@ export function CheckoutPreview({
           <span className="flex items-start gap-1.5">
             <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600" />
             <span>
-              I explicitly approve placing this order totaling <strong>₹{preview.pricing.total}</strong>{" "}
-              (above ₹2,000 threshold).
+              I explicitly approve placing this order totaling{" "}
+              <strong>₹{preview.pricing.total}</strong> (above ₹2,000 threshold).
             </span>
           </span>
         </label>

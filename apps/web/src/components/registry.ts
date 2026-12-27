@@ -32,7 +32,8 @@ export const TWIGGY_COMPONENT_GROUPS: readonly ComponentGroupSpec[] = [
     group: "Forms",
     directory: "apps/web/src/components/forms",
     components: ["Input", "Select", "Checkbox", "Radio"],
-    purpose: "Validation-aware accessible form primitives with Forest focus rings and ARIA descriptions",
+    purpose:
+      "Validation-aware accessible form primitives with Forest focus rings and ARIA descriptions",
   },
   {
     id: "feedback",
@@ -67,7 +68,8 @@ export const TWIGGY_COMPONENT_GROUPS: readonly ComponentGroupSpec[] = [
     group: "Orders",
     directory: "apps/web/src/components/orders",
     components: ["OrderTimeline", "OrderStatus"],
-    purpose: "Deterministic 5-stage order progress timeline, status badge & cancellation eligibility",
+    purpose:
+      "Deterministic 5-stage order progress timeline, status badge & cancellation eligibility",
   },
   {
     id: "data",

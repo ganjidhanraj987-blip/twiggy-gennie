@@ -31,16 +31,11 @@
     "schemas": {
       "ErrorResponse": {
         "type": "object",
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "properties": {
           "error": {
             "type": "object",
-            "required": [
-              "code",
-              "message"
-            ],
+            "required": ["code", "message"],
             "properties": {
               "code": {
                 "type": "string"
@@ -64,9 +59,7 @@
     "/api/health": {
       "get": {
         "operationId": "healthCheck",
-        "tags": [
-          "System"
-        ],
+        "tags": ["System"],
         "responses": {
           "200": {
             "description": "Healthy"
@@ -77,9 +70,7 @@
     "/api/openapi.json": {
       "get": {
         "operationId": "getOpenApiSpec",
-        "tags": [
-          "System"
-        ],
+        "tags": ["System"],
         "responses": {
           "200": {
             "description": "OpenAPI 3.1.0 JSON"
@@ -90,9 +81,7 @@
     "/api/restaurants": {
       "get": {
         "operationId": "searchRestaurants",
-        "tags": [
-          "Restaurants"
-        ],
+        "tags": ["Restaurants"],
         "responses": {
           "200": {
             "description": "Paginated restaurant discovery list"
@@ -106,9 +95,7 @@
     "/api/restaurants/{id}": {
       "get": {
         "operationId": "getRestaurantDetail",
-        "tags": [
-          "Restaurants"
-        ],
+        "tags": ["Restaurants"],
         "responses": {
           "200": {
             "description": "Restaurant detail & ETA"
@@ -122,9 +109,7 @@
     "/api/restaurants/{id}/menu": {
       "get": {
         "operationId": "getRestaurantMenu",
-        "tags": [
-          "Restaurants"
-        ],
+        "tags": ["Restaurants"],
         "responses": {
           "200": {
             "description": "Category-grouped restaurant menu"
@@ -138,9 +123,7 @@
     "/api/dishes/{id}": {
       "get": {
         "operationId": "getDishDetail",
-        "tags": [
-          "Restaurants"
-        ],
+        "tags": ["Restaurants"],
         "responses": {
           "200": {
             "description": "Dish detail with variants"
@@ -154,9 +137,7 @@
     "/api/delivery/estimate": {
       "get": {
         "operationId": "estimateDelivery",
-        "tags": [
-          "Delivery"
-        ],
+        "tags": ["Delivery"],
         "responses": {
           "200": {
             "description": "Deterministic ETA breakdown"
@@ -170,9 +151,7 @@
     "/api/cart": {
       "get": {
         "operationId": "viewCart",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -192,9 +171,7 @@
       },
       "delete": {
         "operationId": "clearCart",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -216,9 +193,7 @@
     "/api/cart/items": {
       "post": {
         "operationId": "addCartItem",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -243,9 +218,7 @@
     "/api/cart/items/{id}": {
       "patch": {
         "operationId": "updateCartItem",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -268,9 +241,7 @@
       },
       "delete": {
         "operationId": "removeCartItem",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -292,9 +263,7 @@
     "/api/cart/validate": {
       "post": {
         "operationId": "validateCart",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -313,9 +282,7 @@
     "/api/orders/preview": {
       "post": {
         "operationId": "previewOrder",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -337,9 +304,7 @@
     "/api/orders": {
       "post": {
         "operationId": "placeOrder",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -362,9 +327,7 @@
       },
       "get": {
         "operationId": "listOrders",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -383,9 +346,7 @@
     "/api/orders/{id}": {
       "get": {
         "operationId": "trackOrder",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -410,9 +371,7 @@
     "/api/orders/{id}/cancel": {
       "post": {
         "operationId": "cancelOrder",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -434,9 +393,7 @@
     "/api/orders/{id}/status": {
       "patch": {
         "operationId": "updateOrderStatus",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -455,9 +412,7 @@
     "/api/policy/evaluate": {
       "post": {
         "operationId": "evaluatePolicy",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -476,9 +431,7 @@
     "/api/policy/audit": {
       "get": {
         "operationId": "listPolicyAudit",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -497,9 +450,7 @@
     "/api/cart/prune-incompatible": {
       "post": {
         "operationId": "pruneIncompatibleCartItems",
-        "tags": [
-          "Cart"
-        ],
+        "tags": ["Cart"],
         "security": [
           {
             "BearerAuth": []
@@ -521,9 +472,7 @@
     "/api/policy/dietary/matrix": {
       "get": {
         "operationId": "getDietaryMatrix",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Canonical backend dietary protection matrix and strictness hierarchy"
@@ -534,9 +483,7 @@
     "/api/policy/dietary/check": {
       "post": {
         "operationId": "checkDietaryCompatibility",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -561,9 +508,7 @@
     "/api/policy/allergens/catalog": {
       "get": {
         "operationId": "getAllergenCatalog",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Canonical 7 allergens, Indian/Hinglish alias map & fail-closed rules"
@@ -574,9 +519,7 @@
     "/api/policy/allergens/check": {
       "post": {
         "operationId": "checkAllergenSafety",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -601,9 +544,7 @@
     "/api/policy/budget/rules": {
       "get": {
         "operationId": "getBudgetRules",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Three-concept budget protection rules, \u20b92,000 threshold & all-inclusive headroom"
@@ -614,9 +555,7 @@
     "/api/policy/budget/evaluate": {
       "post": {
         "operationId": "evaluateBudgetGuardrails",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -641,9 +580,7 @@
     "/api/policy/prompt-injection/rules": {
       "get": {
         "operationId": "getPromptInjectionRules",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Prompt-injection invariants, 6 threat categories & untrusted data framing contract"
@@ -654,9 +591,7 @@
     "/api/policy/prompt-injection/inspect": {
       "post": {
         "operationId": "inspectPromptInjection",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "security": [
           {
             "BearerAuth": []
@@ -681,9 +616,7 @@
     "/api/orders/confirmations": {
       "get": {
         "operationId": "listConfirmations",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -705,9 +638,7 @@
     "/api/orders/confirmations/{confirmationId}": {
       "get": {
         "operationId": "getConfirmation",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -735,9 +666,7 @@
     "/api/orders/confirmations/{confirmationId}/revoke": {
       "post": {
         "operationId": "revokeConfirmation",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -768,9 +697,7 @@
     "/api/orders/simulator/config": {
       "get": {
         "operationId": "getOrderSimulatorConfig",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "responses": {
           "200": {
             "description": "Deterministic order lifecycle simulator configuration, intervals & stages"
@@ -781,9 +708,7 @@
     "/api/orders/{id}/lifecycle": {
       "get": {
         "operationId": "getOrderLifecycle",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -811,9 +736,7 @@
     "/api/orders/{id}/simulate-advance": {
       "post": {
         "operationId": "simulateAdvanceOrder",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -844,9 +767,7 @@
     "/mcp/info": {
       "get": {
         "operationId": "getMcpServerInfo",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Remote MCP Server capabilities, Streamable HTTP transport config & 8 registered tools"
@@ -857,9 +778,7 @@
     "/mcp/contracts": {
       "get": {
         "operationId": "getMcpToolContracts",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Formal machine-readable contracts for all 8 Twiggy MCP tools"
@@ -870,9 +789,7 @@
     "/mcp/contracts/{toolName}": {
       "get": {
         "operationId": "getMcpToolContractByName",
-        "tags": [
-          "Policy"
-        ],
+        "tags": ["Policy"],
         "responses": {
           "200": {
             "description": "Formal contract specification for a single MCP tool"
@@ -886,9 +803,7 @@
     "/api/genie/model/status": {
       "get": {
         "operationId": "getGenieModelStatus",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "responses": {
           "200": {
             "description": "Active LLM provider, fallback chain, key readiness (masked) & 8 bound tools"
@@ -899,9 +814,7 @@
     "/api/genie/model/probe": {
       "post": {
         "operationId": "probeGenieModel",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -929,9 +842,7 @@
     "/api/genie/chat/stream": {
       "post": {
         "operationId": "streamGenieChat",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -962,9 +873,7 @@
     "/api/genie/architecture": {
       "get": {
         "operationId": "getGenieArchitecture",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "responses": {
           "200": {
             "description": "7-component orchestrated Genie Agent specification & ask-vs-act rules"
@@ -975,9 +884,7 @@
     "/api/genie/orchestrate": {
       "post": {
         "operationId": "orchestrateGenieTurn",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1002,9 +909,7 @@
     "/api/genie/intent/extract": {
       "post": {
         "operationId": "extractGenieIntent",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1029,9 +934,7 @@
     "/api/genie/conversations": {
       "post": {
         "operationId": "createGenieConversation",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1054,9 +957,7 @@
       },
       "get": {
         "operationId": "listGenieConversations",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1078,9 +979,7 @@
     "/api/genie/conversations/{id}": {
       "get": {
         "operationId": "getGenieConversationById",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1108,9 +1007,7 @@
     "/api/genie/clarify": {
       "post": {
         "operationId": "evaluateGenieClarification",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1135,9 +1032,7 @@
     "/api/genie/approval/prepare": {
       "post": {
         "operationId": "prepareGenieOrderApproval",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1165,9 +1060,7 @@
     "/api/genie/approval/confirm": {
       "post": {
         "operationId": "confirmGenieOrderApproval",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1201,9 +1094,7 @@
     "/api/genie/memory": {
       "get": {
         "operationId": "getGeniePreferenceMemory",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1225,9 +1116,7 @@
     "/api/genie/memory/propose": {
       "post": {
         "operationId": "proposeGeniePreferenceMemory",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1252,9 +1141,7 @@
     "/api/genie/memory/confirm": {
       "post": {
         "operationId": "confirmGeniePreferenceMemory",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1282,9 +1169,7 @@
     "/api/orders/stream": {
       "get": {
         "operationId": "streamUserOrders",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -1306,9 +1191,7 @@
     "/api/orders/{id}/stream": {
       "get": {
         "operationId": "streamOrderById",
-        "tags": [
-          "Orders"
-        ],
+        "tags": ["Orders"],
         "security": [
           {
             "BearerAuth": []
@@ -1336,9 +1219,7 @@
     "/api/genie/memory/usual": {
       "get": {
         "operationId": "getGenieUsualOrders",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1360,9 +1241,7 @@
     "/api/genie/memory/usual/reorder": {
       "post": {
         "operationId": "reorderGenieUsualOrder",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1393,9 +1272,7 @@
     "/api/genie/multilingual/normalize": {
       "post": {
         "operationId": "normalizeGenieMultilingual",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1420,9 +1297,7 @@
     "/api/genie/voice/turn": {
       "post": {
         "operationId": "runGenieVoiceTurn",
-        "tags": [
-          "Genie"
-        ],
+        "tags": ["Genie"],
         "security": [
           {
             "BearerAuth": []
@@ -1447,9 +1322,7 @@
     "/api/group-orders": {
       "post": {
         "operationId": "createGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1469,9 +1342,7 @@
       },
       "get": {
         "operationId": "listGroupOrders",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1490,9 +1361,7 @@
     "/api/group-orders/invite/{inviteCode}": {
       "get": {
         "operationId": "getGroupInvitePreview",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1517,9 +1386,7 @@
     "/api/group-orders/join": {
       "post": {
         "operationId": "joinGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1541,9 +1408,7 @@
     "/api/group-orders/{id}": {
       "get": {
         "operationId": "getGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1565,9 +1430,7 @@
     "/api/group-orders/{id}/items": {
       "post": {
         "operationId": "addGroupOrderItem",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1589,9 +1452,7 @@
     "/api/group-orders/{id}/items/{itemId}": {
       "patch": {
         "operationId": "updateGroupOrderItem",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1611,9 +1472,7 @@
       },
       "delete": {
         "operationId": "removeGroupOrderItem",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1635,9 +1494,7 @@
     "/api/group-orders/{id}/preview": {
       "post": {
         "operationId": "previewGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1659,9 +1516,7 @@
     "/api/group-orders/{id}/confirm": {
       "post": {
         "operationId": "confirmGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1686,9 +1541,7 @@
     "/api/group-orders/{id}/cancel": {
       "post": {
         "operationId": "cancelGroupOrder",
-        "tags": [
-          "GroupOrders"
-        ],
+        "tags": ["GroupOrders"],
         "security": [
           {
             "BearerAuth": []
@@ -1710,9 +1563,7 @@
     "/api/ready": {
       "get": {
         "operationId": "getApiReadiness",
-        "tags": [
-          "Health"
-        ],
+        "tags": ["Health"],
         "responses": {
           "200": {
             "description": "Service ready \u2014 PostgreSQL connected and /mcp mounted"
@@ -1726,10 +1577,7 @@
     "/api/restaurants/contextual": {
       "get": {
         "operationId": "getContextualRestaurantSuggestions",
-        "tags": [
-          "Discovery",
-          "Bonus"
-        ],
+        "tags": ["Discovery", "Bonus"],
         "responses": {
           "200": {
             "description": "Weather and time-of-day policy-filtered dish suggestions"
@@ -1740,10 +1588,7 @@
     "/api/genie/contextual": {
       "get": {
         "operationId": "getGenieContextualSuggestions",
-        "tags": [
-          "Genie",
-          "Bonus"
-        ],
+        "tags": ["Genie", "Bonus"],
         "responses": {
           "200": {
             "description": "Genie contextual dish suggestions with starter prompts"
@@ -1754,9 +1599,7 @@
     "/api/admin/overview": {
       "get": {
         "operationId": "getAdminOverview",
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "responses": {
           "200": {
             "description": "Admin KPIs & order analytics"
@@ -1767,9 +1610,7 @@
     "/api/admin/restaurants/{id}/status": {
       "patch": {
         "operationId": "adminToggleRestaurantStatus",
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "responses": {
           "200": {
             "description": "Restaurant status updated"
@@ -1780,9 +1621,7 @@
     "/api/admin/dishes/{id}/availability": {
       "patch": {
         "operationId": "adminToggleDishAvailability",
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "responses": {
           "200": {
             "description": "Dish availability updated"
@@ -1793,9 +1632,7 @@
     "/api/admin/images": {
       "get": {
         "operationId": "listAdminImageAssets",
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "responses": {
           "200": {
             "description": "Curated image assets & Unsplash attributions"
@@ -1806,9 +1643,7 @@
     "/api/admin/audit-logs": {
       "get": {
         "operationId": "listAdminAuditLogs",
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "responses": {
           "200": {
             "description": "Admin audit trail"

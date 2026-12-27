@@ -12,12 +12,42 @@ const TARGETS = [
   ["hero/homepage-hero.webp", "North Indian", "Indian_cuisine", "Indian thali curry food", "curry"],
   ["hero/genie-hero.webp", "Biryani", "Biryani", "Hyderabadi biryani", "biryani"],
   ["hero/promotional-banner.webp", "Street Food", "Chaat", "Indian chaat street food", "samosa"],
-  ["restaurants/restaurant-placeholder.webp", "North Indian", "Thali", "Indian thali meal", "thali"],
-  ["restaurants/restaurant-interior/dining-warm.webp", "North Indian", "Indian_restaurant", "Indian restaurant dining", null],
-  ["restaurants/restaurant-interior/kitchen-copper.webp", "North Indian", "Tandoor", "Indian tandoor curry", "tandoori"],
-  ["restaurants/restaurant-interior/tiffin-counter.webp", "South Indian", "South_Indian_cuisine", "South Indian banana leaf meal", null],
+  [
+    "restaurants/restaurant-placeholder.webp",
+    "North Indian",
+    "Thali",
+    "Indian thali meal",
+    "thali",
+  ],
+  [
+    "restaurants/restaurant-interior/dining-warm.webp",
+    "North Indian",
+    "Indian_restaurant",
+    "Indian restaurant dining",
+    null,
+  ],
+  [
+    "restaurants/restaurant-interior/kitchen-copper.webp",
+    "North Indian",
+    "Tandoor",
+    "Indian tandoor curry",
+    "tandoori",
+  ],
+  [
+    "restaurants/restaurant-interior/tiffin-counter.webp",
+    "South Indian",
+    "South_Indian_cuisine",
+    "South Indian banana leaf meal",
+    null,
+  ],
 
-  ["food/biryani/hyderabadi-biryani.webp", "Biryani", "Hyderabadi_biryani", "Hyderabadi chicken biryani", "biryani"],
+  [
+    "food/biryani/hyderabadi-biryani.webp",
+    "Biryani",
+    "Hyderabadi_biryani",
+    "Hyderabadi chicken biryani",
+    "biryani",
+  ],
   ["food/biryani/paneer-biryani.webp", "Biryani", "Biryani", "paneer biryani rice", "biryani"],
   ["food/biryani/veg-dum-biryani.webp", "Biryani", "Tehri_(dish)", "veg biryani Indian", "biryani"],
   ["food/biryani/egg-biryani.webp", "Biryani", null, "egg biryani", "biryani"],
@@ -26,15 +56,39 @@ const TARGETS = [
   ["food/south-indian/masala-dosa.webp", "South Indian", "Masala_dosa", "masala dosa", "dosa"],
   ["food/south-indian/idli-sambar.webp", "South Indian", "Idli", "idli sambar", null],
   ["food/south-indian/medu-vada.webp", "South Indian", "Medu_vada", "medu vada", null],
-  ["food/south-indian/chettinad-chicken.webp", "South Indian", "Chicken_Chettinad", "chicken chettinad", "chicken curry"],
+  [
+    "food/south-indian/chettinad-chicken.webp",
+    "South Indian",
+    "Chicken_Chettinad",
+    "chicken chettinad",
+    "chicken curry",
+  ],
   ["food/south-indian/lemon-rice.webp", "South Indian", "Chitranna", "lemon rice", null],
   ["food/south-indian/rava-upma.webp", "South Indian", "Upma", "rava upma", null],
 
-  ["food/north-indian/paneer-butter-masala.webp", "North Indian", "Paneer_makhani", "paneer butter masala", "matar paneer"],
-  ["food/north-indian/butter-chicken.webp", "North Indian", "Butter_chicken", "butter chicken", "chicken"],
+  [
+    "food/north-indian/paneer-butter-masala.webp",
+    "North Indian",
+    "Paneer_makhani",
+    "paneer butter masala",
+    "matar paneer",
+  ],
+  [
+    "food/north-indian/butter-chicken.webp",
+    "North Indian",
+    "Butter_chicken",
+    "butter chicken",
+    "chicken",
+  ],
   ["food/north-indian/dal-makhani.webp", "North Indian", "Dal_makhani", "dal makhani", "dal"],
   ["food/north-indian/aloo-paratha.webp", "North Indian", "Aloo_paratha", "aloo paratha", null],
-  ["food/north-indian/chole-bhature.webp", "North Indian", "Chole_bhature", "chole bhature", "chickpea"],
+  [
+    "food/north-indian/chole-bhature.webp",
+    "North Indian",
+    "Chole_bhature",
+    "chole bhature",
+    "chickpea",
+  ],
   ["food/north-indian/jeera-rice.webp", "North Indian", "Jeera_rice", "jeera rice", null],
   ["food/north-indian/kadai-paneer.webp", "North Indian", "Karahi", "kadai paneer", "paneer"],
   ["food/north-indian/rogan-josh.webp", "North Indian", "Rogan_josh", "rogan josh", "rogan josh"],
@@ -43,8 +97,20 @@ const TARGETS = [
   ["food/chinese/chilli-paneer.webp", "Chinese", "Chilli_paneer", "chilli paneer", null],
   ["food/chinese/veg-manchurian.webp", "Chinese", "Manchurian_(dish)", "veg manchurian", null],
   ["food/chinese/egg-fried-rice.webp", "Chinese", "Fried_rice", "egg fried rice", "fried rice"],
-  ["food/chinese/kung-pao-chicken.webp", "Chinese", "Kung_Pao_chicken", "kung pao chicken", "kung pao"],
-  ["food/chinese/schezwan-fried-rice.webp", "Chinese", "Nasi_goreng", "schezwan fried rice", "fried rice"],
+  [
+    "food/chinese/kung-pao-chicken.webp",
+    "Chinese",
+    "Kung_Pao_chicken",
+    "kung pao chicken",
+    "kung pao",
+  ],
+  [
+    "food/chinese/schezwan-fried-rice.webp",
+    "Chinese",
+    "Nasi_goreng",
+    "schezwan fried rice",
+    "fried rice",
+  ],
 
   ["food/street-food/pani-puri.webp", "Street Food", "Panipuri", "pani puri golgappa", null],
   ["food/street-food/pav-bhaji.webp", "Street Food", "Pav_bhaji", "pav bhaji", null],
@@ -55,12 +121,24 @@ const TARGETS = [
 
   ["food/desserts/gulab-jamun.webp", "Desserts", "Gulab_jamun", "gulab jamun", null],
   ["food/desserts/rasmalai.webp", "Desserts", "Ras_malai", "rasmalai", null],
-  ["food/desserts/chocolate-brownie.webp", "Desserts", "Chocolate_brownie", "chocolate brownie", "brownie"],
+  [
+    "food/desserts/chocolate-brownie.webp",
+    "Desserts",
+    "Chocolate_brownie",
+    "chocolate brownie",
+    "brownie",
+  ],
   ["food/desserts/fruit-custard.webp", "Desserts", "Fruit_salad", "fruit custard", "custard"],
   ["food/desserts/peanut-chikki.webp", "Desserts", "Chikki", "peanut chikki", null],
 
   ["food/healthy/quinoa-salad.webp", "Healthy", "Quinoa", "quinoa salad", "salad"],
-  ["food/healthy/grilled-chicken-bowl.webp", "Healthy", "Chicken_salad", "grilled chicken bowl", "chicken salad"],
+  [
+    "food/healthy/grilled-chicken-bowl.webp",
+    "Healthy",
+    "Chicken_salad",
+    "grilled chicken bowl",
+    "chicken salad",
+  ],
   ["food/healthy/millet-khichdi.webp", "Healthy", "Khichdi_(dish)", "khichdi Indian", null],
   ["food/healthy/paneer-tikka-salad.webp", "Healthy", "Paneer_tikka", "paneer tikka", "tikka"],
   ["food/healthy/sprouts-chaat.webp", "Healthy", "Sprouting", "sprouts chaat", null],
@@ -87,7 +165,9 @@ function isRealRasterImage(buf) {
   if (!buf || buf.length < 4000) return false;
   const isJpg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
   const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
-  const isWebp = buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP";
+  const isWebp =
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP";
   return isJpg || isPng || isWebp;
 }
 
@@ -155,7 +235,7 @@ async function getMealDbUrl(query) {
   const res = await fetchWithRetry(
     `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`,
     { Accept: "application/json" },
-    2
+    2,
   );
   if (!res || !res.ok) return null;
   const data = await res.json();
@@ -223,4 +303,6 @@ for (const [relPath, cuisine, outPath] of stillMissing) {
   }
 }
 
-console.log(`\nSummary: ${skipped} already real + ${downloaded} newly downloaded + ${stillMissing.length} cuisine-matched real photos = ${TARGETS.length}/${TARGETS.length} ready.`);
+console.log(
+  `\nSummary: ${skipped} already real + ${downloaded} newly downloaded + ${stillMissing.length} cuisine-matched real photos = ${TARGETS.length}/${TARGETS.length} ready.`,
+);

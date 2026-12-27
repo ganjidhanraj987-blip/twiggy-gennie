@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { Clock, KeyRound, RefreshCw, ShieldAlert, ShieldCheck, XCircle } from "lucide-react";
@@ -35,9 +35,7 @@ export function ConfirmationTokenTimerCard({
 
   useEffect(() => {
     const tick = () => {
-      setRemainingSec(
-        Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000)),
-      );
+      setRemainingSec(Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000)));
     };
     tick();
     const timer = setInterval(tick, 1000);
@@ -88,8 +86,7 @@ export function ConfirmationTokenTimerCard({
         <div className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5">
           <div className="text-[10px] uppercase text-zinc-500">Cart Lock</div>
           <div className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-zinc-900">
-            <KeyRound className="h-3 w-3 text-[#16A34A]" />
-            v{cartVersion} · {cartHash.slice(0, 10)}…
+            <KeyRound className="h-3 w-3 text-[#16A34A]" />v{cartVersion} · {cartHash.slice(0, 10)}…
           </div>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5">

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Ban, History, Package, Repeat, Store, Wallet } from "lucide-react";

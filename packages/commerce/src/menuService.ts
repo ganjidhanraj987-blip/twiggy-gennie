@@ -193,9 +193,7 @@ export function classifyDishCategory(dishName: string, cuisine?: string): MenuCa
   if (/paratha|bhature|kathi roll|roti|naan/.test(lower)) {
     return "Breads & Parathas";
   }
-  if (
-    /chicken|mutton|fish|prawn|crab|paneer|dal|rogan josh|curry|masala/.test(lower)
-  ) {
+  if (/chicken|mutton|fish|prawn|crab|paneer|dal|rogan josh|curry|masala/.test(lower)) {
     return "Curries & Mains";
   }
   return "Chef Specialties";
@@ -220,7 +218,11 @@ function evaluateDishPolicyForContext(
   dish: MenuDishSource,
   diet: DietType | undefined,
   excludedAllergens: readonly string[],
-): { isEligibleForUser: boolean; policyBlockCode: string | null; policyBlockReason: string | null } {
+): {
+  isEligibleForUser: boolean;
+  policyBlockCode: string | null;
+  policyBlockReason: string | null;
+} {
   const restCheck = validateRestaurantAvailability(restaurant);
   if (!restCheck.allowed) {
     return {
@@ -267,8 +269,6 @@ function evaluateDishPolicyForContext(
     policyBlockReason: null,
   };
 }
-
-
 
 function toMenuDishItem(
   restaurant: Pick<MenuRestaurantSource, "id" | "name" | "cuisine" | "isOpen">,
@@ -722,7 +722,9 @@ export async function listAllDishes(
   const openOnly = rawQuery.openOnly === true || rawQuery.openOnly === "true";
   const uniqueOnly = rawQuery.uniqueOnly === true || rawQuery.uniqueOnly === "true";
   const maxPriceNum =
-    rawQuery.maxPrice !== undefined && rawQuery.maxPrice !== "" ? Number(rawQuery.maxPrice) : undefined;
+    rawQuery.maxPrice !== undefined && rawQuery.maxPrice !== ""
+      ? Number(rawQuery.maxPrice)
+      : undefined;
   const sortBy = typeof rawQuery.sortBy === "string" ? rawQuery.sortBy : "rating_desc";
   const page = Math.max(1, Number(rawQuery.page ?? 1) || 1);
   const limit = Math.min(100, Math.max(1, Number(rawQuery.limit ?? 48) || 48));

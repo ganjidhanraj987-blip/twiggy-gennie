@@ -150,11 +150,15 @@ describe("Step 6.4 — Three-Concept Budget Protection & Hard ₹2,000 Threshold
   it("computes exact all-inclusive max subtotal matching calculateCartTotals()", () => {
     for (const target of [150, 300, 350, 500, 2000]) {
       const est = computeMaxSubtotalForBudget(target);
-      const calcAtMax = calculateCartTotals([{ unitPrice: est.maxAllowedSubtotalInr, quantity: 1 }]);
+      const calcAtMax = calculateCartTotals([
+        { unitPrice: est.maxAllowedSubtotalInr, quantity: 1 },
+      ]);
       expect(calcAtMax.total).toBeLessThanOrEqual(target);
       expect(calcAtMax.total).toBe(est.resultingTotalInr);
 
-      const calcAbove = calculateCartTotals([{ unitPrice: est.maxAllowedSubtotalInr + 1, quantity: 1 }]);
+      const calcAbove = calculateCartTotals([
+        { unitPrice: est.maxAllowedSubtotalInr + 1, quantity: 1 },
+      ]);
       expect(calcAbove.total).toBeGreaterThan(target);
     }
   });

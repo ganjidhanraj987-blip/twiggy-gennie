@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -43,7 +43,11 @@ const QUICK_TRIVIA = [
   },
   {
     q: "Why does Twiggy distinguish Jain from regular Vegetarian?",
-    options: ["Same thing", "Jain excludes root vegetables like onion & garlic", "Jain only allows desserts"],
+    options: [
+      "Same thing",
+      "Jain excludes root vegetables like onion & garlic",
+      "Jain only allows desserts",
+    ],
     answerIdx: 1,
     fact: "Regular veg dishes can contain onion or garlic, so Jain orders require explicit jainFriendly=true.",
   },
@@ -136,12 +140,7 @@ export function TwiggyCinematicLoader({
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="relative h-40 w-40 overflow-hidden rounded-full border-4 border-white/20 shadow-2xl"
               >
-                <TwiggyImage
-                  visual={dishVisual}
-                  fill
-                  sizes="180px"
-                  className="h-full w-full"
-                />
+                <TwiggyImage visual={dishVisual} fill sizes="180px" className="h-full w-full" />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -251,9 +250,7 @@ export function TwiggyCinematicLoader({
               </div>
 
               {picked !== null && (
-                <p className="mt-2.5 text-[11px] leading-relaxed text-emerald-200">
-                  {trivia.fact}
-                </p>
+                <p className="mt-2.5 text-[11px] leading-relaxed text-emerald-200">{trivia.fact}</p>
               )}
             </div>
           )}

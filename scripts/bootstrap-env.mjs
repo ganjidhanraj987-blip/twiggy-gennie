@@ -29,5 +29,9 @@ for (const [srcRel, dstRel] of pairs) {
 
 console.log("\nNext steps:");
 console.log("  1. Set GOOGLE_GENERATIVE_AI_API_KEY in .env.development.local");
-console.log("  2. Start local Postgres (docker compose up -d) OR paste your Neon 'dev' branch DATABASE_URL");
-console.log("  3. Never commit any .env.*.local file — staging & production secrets belong only in Railway/Render/Vercel.");
+console.log(
+  "  2. Start local Postgres (docker compose up -d) OR paste your Neon 'dev' branch DATABASE_URL",
+);
+console.log(
+  "  3. Never commit any .env.*.local file — staging & production secrets belong only in Railway/Render/Vercel.",
+);

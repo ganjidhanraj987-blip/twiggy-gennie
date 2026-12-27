@@ -19,10 +19,7 @@ export interface ClassifiedLlmError {
  * Classifies raw Vercel AI SDK / provider HTTP errors into deterministic,
  * secret-free Twiggy error categories with retry guidance.
  */
-export function classifyLlmError(
-  err: unknown,
-  provider?: LlmProviderId,
-): ClassifiedLlmError {
+export function classifyLlmError(err: unknown, provider?: LlmProviderId): ClassifiedLlmError {
   if (err instanceof AppError) {
     const isRateLimit = err.code === ERROR_CODES.LLM_RATE_LIMITED;
     const isTimeout = err.code === ERROR_CODES.LLM_TIMEOUT;
@@ -50,7 +47,10 @@ export function classifyLlmError(
       ? Number((err as { statusCode?: unknown }).statusCode)
       : undefined;
 
-  if (statusCode === 429 || /rate\s*limit|quota\s*exceeded|too\s*many\s*requests|429/i.test(lower)) {
+  if (
+    statusCode === 429 ||
+    /rate\s*limit|quota\s*exceeded|too\s*many\s*requests|429/i.test(lower)
+  ) {
     return {
       category: "RATE_LIMITED",
       code: ERROR_CODES.LLM_RATE_LIMITED,
@@ -108,7 +108,8 @@ export function classifyLlmError(
       code: ERROR_CODES.VALIDATION_ERROR,
       httpStatus: 400,
       retryable: false,
-      userMessage: "Conversation history exceeded the model context limit. Start a fresh Genie chat.",
+      userMessage:
+        "Conversation history exceeded the model context limit. Start a fresh Genie chat.",
       provider,
     };
   }
@@ -119,12 +120,16 @@ export function classifyLlmError(
       code: ERROR_CODES.LLM_PROVIDER_UNAVAILABLE,
       httpStatus: 502,
       retryable: true,
-      userMessage: "Genie received a malformed structured response from the model. Retrying usually resolves this.",
+      userMessage:
+        "Genie received a malformed structured response from the model. Retrying usually resolves this.",
       provider,
     };
   }
 
-  if ((statusCode !== undefined && statusCode >= 500) || /econnrefused|fetch\s*failed|overloaded|503|502/i.test(lower)) {
+  if (
+    (statusCode !== undefined && statusCode >= 500) ||
+    /econnrefused|fetch\s*failed|overloaded|503|502/i.test(lower)
+  ) {
     return {
       category: "PROVIDER_UNAVAILABLE",
       code: ERROR_CODES.LLM_PROVIDER_UNAVAILABLE,

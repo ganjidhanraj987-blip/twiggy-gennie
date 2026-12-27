@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Clock, Plus, ShieldAlert, Star } from "lucide-react";
@@ -135,7 +135,11 @@ export function DishCard({ dish, cuisine, onAdd, adding = false, className }: Di
 
       <div className="flex items-center justify-between border-t border-slate-100 bg-twiggy-neutral/60 px-4 py-2.5">
         <span className="text-[11px] font-medium text-slate-500">
-          {!isAvailable ? "Sold out today" : isBlocked ? "Blocked by safety profile" : "Ready to prepare"}
+          {!isAvailable
+            ? "Sold out today"
+            : isBlocked
+              ? "Blocked by safety profile"
+              : "Ready to prepare"}
         </span>
 
         {onAdd && (
@@ -151,7 +155,13 @@ export function DishCard({ dish, cuisine, onAdd, adding = false, className }: Di
             )}
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            {adding ? "Adding..." : isBlocked ? "Blocked" : !isAvailable ? "Unavailable" : "Add to Cart"}
+            {adding
+              ? "Adding..."
+              : isBlocked
+                ? "Blocked"
+                : !isAvailable
+                  ? "Unavailable"
+                  : "Add to Cart"}
           </button>
         )}
       </div>

@@ -17,8 +17,10 @@ describe("Phase 12 · Step 12.2 — Production Configuration & Secret Hygiene", 
     MCP_PORT: "4001",
     HOST: "0.0.0.0",
     LOG_LEVEL: "info",
-    DATABASE_URL: "postgresql://neondb_owner:Sup3rStr0ngPr0dPw99@ep-prod-pooler.aws.neon.tech/twiggy_prod?sslmode=require",
-    DIRECT_URL: "postgresql://neondb_owner:Sup3rStr0ngPr0dPw99@ep-prod.aws.neon.tech/twiggy_prod?sslmode=require",
+    DATABASE_URL:
+      "postgresql://neondb_owner:Sup3rStr0ngPr0dPw99@ep-prod-pooler.aws.neon.tech/twiggy_prod?sslmode=require",
+    DIRECT_URL:
+      "postgresql://neondb_owner:Sup3rStr0ngPr0dPw99@ep-prod.aws.neon.tech/twiggy_prod?sslmode=require",
     JWT_SECRET: "a9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d2c1b0",
     COOKIE_SECRET: "0b1c2d3e4f5061728394a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f9a",
     JWT_EXPIRES_IN: "7d",
@@ -54,7 +56,9 @@ describe("Phase 12 · Step 12.2 — Production Configuration & Secret Hygiene", 
     const audit = evaluateProductionReadinessConfig(brokenEnv);
     expect(audit.ready).toBe(false);
     expect(audit.errors.length).toBeGreaterThanOrEqual(5);
-    expect(() => assertProductionStartupConfig(brokenEnv)).toThrow(/Production configuration validation failed/);
+    expect(() => assertProductionStartupConfig(brokenEnv)).toThrow(
+      /Production configuration validation failed/,
+    );
   });
 
   it("enforces strict HTTPS CORS origin parsing in production while allowing localhost in development", () => {
@@ -62,7 +66,10 @@ describe("Phase 12 · Step 12.2 — Production Configuration & Secret Hygiene", 
       "http://localhost:3000",
     ]);
     expect(
-      resolveCorsOrigins("https://twiggy-genie.vercel.app/, https://admin.twiggy.app", "production"),
+      resolveCorsOrigins(
+        "https://twiggy-genie.vercel.app/, https://admin.twiggy.app",
+        "production",
+      ),
     ).toEqual(["https://twiggy-genie.vercel.app", "https://admin.twiggy.app"]);
 
     expect(() => resolveCorsOrigins("*", "production")).toThrow(/wildcard/i);

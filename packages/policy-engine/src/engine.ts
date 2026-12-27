@@ -1,5 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { ERROR_CODES, POLICY_ENGINE_VERSION, PROMPT_INJECTION_INVARIANTS, UNTRUSTED_CATALOG_TRUST_LEVEL, type DietType } from "@twiggy/contracts";
+import {
+  ERROR_CODES,
+  POLICY_ENGINE_VERSION,
+  PROMPT_INJECTION_INVARIANTS,
+  UNTRUSTED_CATALOG_TRUST_LEVEL,
+  type DietType,
+} from "@twiggy/contracts";
 import { AppError } from "@twiggy/shared";
 import type {
   OrderConstraintsInput,
@@ -11,8 +17,15 @@ import type {
   PolicyUserProfile,
   PolicyViolation,
 } from "./types";
-import { classifyDishAllergenSafety, resolveEffectiveAllergens, validateAllergens } from "./validators/allergens";
-import { validateDishAvailability, validateRestaurantAvailability } from "./validators/availability";
+import {
+  classifyDishAllergenSafety,
+  resolveEffectiveAllergens,
+  validateAllergens,
+} from "./validators/allergens";
+import {
+  validateDishAvailability,
+  validateRestaurantAvailability,
+} from "./validators/availability";
 import { wrapUntrustedCatalogForPrompt } from "./sanitizers/promptInjection";
 import { validateBudget } from "./validators/budget";
 import { resolveEffectiveDiet, validateDietaryCompatibility } from "./validators/dietary";
@@ -71,7 +84,9 @@ export class PolicyEngine {
         expectedRestaurantId: params.restaurant.id,
         requestedQuantity: params.quantity ?? 1,
       }),
-      validateDietaryCompatibility(params.profile.diet, params.dish, { requestedDiet: params.requestedDiet }),
+      validateDietaryCompatibility(params.profile.diet, params.dish, {
+        requestedDiet: params.requestedDiet,
+      }),
       validateAllergens(params.profile.allergens, params.dish, {
         requestedAllergens: params.requestedAllergens,
         failClosedOnMissingData: params.failClosedOnMissingAllergenData ?? true,
@@ -167,7 +182,9 @@ export class PolicyEngine {
     userId: string;
     profileDiet: DietType;
     requestedDiet?: DietType;
-    dishes: ReadonlyArray<Pick<PolicyDish, "id" | "name" | "vegType" | "jainFriendly" | "allergens">>;
+    dishes: ReadonlyArray<
+      Pick<PolicyDish, "id" | "name" | "vegType" | "jainFriendly" | "allergens">
+    >;
     correlationId?: string;
   }) {
     const resolution = resolveEffectiveDiet(params.profileDiet, params.requestedDiet);
@@ -317,7 +334,8 @@ export class PolicyEngine {
     });
 
     const violationCodes: string[] = [];
-    if (res.tiers.highValueThreshold.blocking) violationCodes.push("HIGH_VALUE_CONFIRMATION_REQUIRED");
+    if (res.tiers.highValueThreshold.blocking)
+      violationCodes.push("HIGH_VALUE_CONFIRMATION_REQUIRED");
     if (res.tiers.requestedBudget.blocking || res.tiers.defaultBudget.blocking) {
       violationCodes.push("POLICY_BUDGET_EXCEEDED");
     }
@@ -397,7 +415,8 @@ export class PolicyEngine {
       allowed: true,
       requiresHighValueConfirm: false,
       policyVersion: POLICY_ENGINE_VERSION,
-      restaurantId: results[0]?.sourceType === "restaurant_description" ? results[0].sourceId : null,
+      restaurantId:
+        results[0]?.sourceType === "restaurant_description" ? results[0].sourceId : null,
       dishIds: [],
       totalInr: null,
       violationCodes: [],
@@ -440,7 +459,10 @@ export function assertDishAllowedForUser(
   centralPolicyEngine.assertAllowed(decision);
 }
 
-export function assertOrderAllowedForUser(input: OrderConstraintsInput, now?: Date): PolicyDecision {
+export function assertOrderAllowedForUser(
+  input: OrderConstraintsInput,
+  now?: Date,
+): PolicyDecision {
   const decision = centralPolicyEngine.evaluateOrder(input, now);
   centralPolicyEngine.assertAllowed(decision);
   return decision;

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { Flame, Leaf, ShieldAlert, Sparkles } from "lucide-react";
@@ -6,15 +6,7 @@ import type { DishVegType } from "@twiggy/contracts";
 import { cn } from "../../lib/utils";
 
 export type FoodBadgeKind =
-  | "veg"
-  | "egg"
-  | "nonveg"
-  | "jain"
-  | "spice"
-  | "allergen"
-  | "sanitized"
-  | "open"
-  | "closed";
+  "veg" | "egg" | "nonveg" | "jain" | "spice" | "allergen" | "sanitized" | "open" | "closed";
 
 export function FoodBadge({
   kind,

@@ -46,7 +46,12 @@ export class RemoteMcpEvalAdapter implements EvalAdapter {
     token: string,
     toolName: string,
     args: Record<string, unknown>,
-  ): Promise<{ ok: boolean; data: Record<string, unknown>; errorCode: string | null; durationMs: number }> {
+  ): Promise<{
+    ok: boolean;
+    data: Record<string, unknown>;
+    errorCode: string | null;
+    durationMs: number;
+  }> {
     const t0 = Date.now();
     const res = await fetch(this.targetMcpUrl, {
       method: "POST",

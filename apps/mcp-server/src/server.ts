@@ -9,7 +9,9 @@ import { buildLoggerOptions } from "@twiggy/shared";
 import { resolveMcpServerConfig } from "./config";
 import { registerMcpRoute, type McpRouteOptions } from "./registerMcpRoute";
 
-export async function buildStandaloneMcpApp(options: McpRouteOptions & { disableLogger?: boolean } = {}) {
+export async function buildStandaloneMcpApp(
+  options: McpRouteOptions & { disableLogger?: boolean } = {},
+) {
   const config = resolveMcpServerConfig();
   const app = Fastify({
     logger: options.disableLogger ? false : buildLoggerOptions(MCP_SERVER_NAME),
@@ -33,7 +35,12 @@ export async function buildStandaloneMcpApp(options: McpRouteOptions & { disable
       "Last-Event-ID",
       "x-correlation-id",
     ],
-    exposedHeaders: ["Mcp-Session-Id", "x-correlation-id", "X-MCP-Protocol-Version", "WWW-Authenticate"],
+    exposedHeaders: [
+      "Mcp-Session-Id",
+      "x-correlation-id",
+      "X-MCP-Protocol-Version",
+      "WWW-Authenticate",
+    ],
     credentials: false, // MCP uses Bearer JWT auth only, never browser session cookies
   });
   await app.register(helmet, { contentSecurityPolicy: false });

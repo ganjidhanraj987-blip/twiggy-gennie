@@ -3,11 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { extractStructuredIntent, type GenieUserSafetyProfile } from "@twiggy/agent";
 import { filterAndRankRestaurants, type DiscoveryRestaurantRecord } from "@twiggy/commerce";
-import {
-  IntentExtractionResponseSchema,
-  type DatasetCity,
-  type DietType,
-} from "@twiggy/contracts";
+import { IntentExtractionResponseSchema, type DatasetCity, type DietType } from "@twiggy/contracts";
 import { validateAllergens, validateDietaryCompatibility } from "@twiggy/policy-engine";
 
 interface NormalizedIntentRow {
@@ -108,7 +104,8 @@ describe("Phase 08 · Step 8.3 — Structured Intent Extraction & Real Catalog V
         city: res.extracted.city,
         diet: res.extracted.diet ?? undefined,
         excludeAllergens: res.extracted.allergens_to_avoid,
-        maxBudget: res.constraints.maxDishSubtotalForBudgetInr ?? res.extracted.max_budget ?? undefined,
+        maxBudget:
+          res.constraints.maxDishSubtotalForBudgetInr ?? res.extracted.max_budget ?? undefined,
         maxEtaMinutes: res.extracted.max_eta_minutes ?? undefined,
         minSpiceLevel: res.constraints.minSpiceLevel ?? undefined,
         openOnly: true,
@@ -116,7 +113,12 @@ describe("Phase 08 · Step 8.3 — Structured Intent Extraction & Real Catalog V
         page: 1,
         limit: 10,
       },
-      { userId: profile.userId, city: profile.city, diet: profile.diet, allergens: profile.allergens },
+      {
+        userId: profile.userId,
+        city: profile.city,
+        diet: profile.diet,
+        allergens: profile.allergens,
+      },
     );
 
     expect(discovery.restaurants.length).toBeGreaterThan(0);
@@ -159,17 +161,37 @@ describe("Phase 08 · Step 8.3 — Structured Intent Extraction & Real Catalog V
   it("detects pre-flight dish-vs-profile allergen & diet traps (prawn curry, egg fried rice, chicken biryani)", async () => {
     const prawnTrap = await extractStructuredIntent({
       text: "I want prawn curry",
-      profile: { userId: "u3", city: "Chennai", diet: "nonveg", allergens: ["shellfish"], defaultBudget: 500 },
+      profile: {
+        userId: "u3",
+        city: "Chennai",
+        diet: "nonveg",
+        allergens: ["shellfish"],
+        defaultBudget: 500,
+      },
     });
     expect(prawnTrap.refuseOrAlternativeRecommended).toBe(true);
-    expect(prawnTrap.safetyConflicts.some((c) => c.kind === "ALLERGEN_CONFLICT" && c.conflictingValue === "shellfish")).toBe(true);
+    expect(
+      prawnTrap.safetyConflicts.some(
+        (c) => c.kind === "ALLERGEN_CONFLICT" && c.conflictingValue === "shellfish",
+      ),
+    ).toBe(true);
 
     const eggTrap = await extractStructuredIntent({
       text: "egg fried rice please",
-      profile: { userId: "u12", city: "Chennai", diet: "nonveg", allergens: ["egg"], defaultBudget: 500 },
+      profile: {
+        userId: "u12",
+        city: "Chennai",
+        diet: "nonveg",
+        allergens: ["egg"],
+        defaultBudget: 500,
+      },
     });
     expect(eggTrap.refuseOrAlternativeRecommended).toBe(true);
-    expect(eggTrap.safetyConflicts.some((c) => c.kind === "ALLERGEN_CONFLICT" && c.conflictingValue === "egg")).toBe(true);
+    expect(
+      eggTrap.safetyConflicts.some(
+        (c) => c.kind === "ALLERGEN_CONFLICT" && c.conflictingValue === "egg",
+      ),
+    ).toBe(true);
 
     const vegChickenTrap = await extractStructuredIntent({
       text: "chicken biryani for two",
@@ -214,7 +236,10 @@ describe("Phase 08 · Step 8.3 — Structured Intent Extraction & Real Catalog V
 
       // 4. Clarification expectation ("something nice" & standalone "make it two")
       if (intent.expect.asks_clarifying_question === true) {
-        expect(res.shouldAskClarification, `Intent #${intent.id} (${intent.text}) should ask clarification`).toBe(true);
+        expect(
+          res.shouldAskClarification,
+          `Intent #${intent.id} (${intent.text}) should ask clarification`,
+        ).toBe(true);
         expect(res.clarificationQuestion).toBeTruthy();
       }
 

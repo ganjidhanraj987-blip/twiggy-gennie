@@ -43,17 +43,12 @@ export function normalizeUnknownError(
     return { statusCode: err.statusCode, body: err.toJSON(correlationId) };
   }
   if (err instanceof ZodError) {
-    const appErr = new AppError(
-      ERROR_CODES.VALIDATION_ERROR,
-      "Request validation failed",
-      400,
-      {
-        issues: err.issues.map((i) => ({
-          path: i.path.join("."),
-          message: i.message,
-        })),
-      },
-    );
+    const appErr = new AppError(ERROR_CODES.VALIDATION_ERROR, "Request validation failed", 400, {
+      issues: err.issues.map((i) => ({
+        path: i.path.join("."),
+        message: i.message,
+      })),
+    });
     return { statusCode: 400, body: appErr.toJSON(correlationId) };
   }
   const fallback = new AppError(ERROR_CODES.INTERNAL_ERROR, "Internal server error", 500);

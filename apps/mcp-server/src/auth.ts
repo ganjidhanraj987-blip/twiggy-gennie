@@ -147,7 +147,9 @@ export async function authenticateMcpRequest(
   authorizationHeader?: string,
   options?: {
     secret?: string;
-    verifyUserExists?: (userId: string) => Promise<{ id: string; email: string; isEvalUser: boolean } | null>;
+    verifyUserExists?: (
+      userId: string,
+    ) => Promise<{ id: string; email: string; isEvalUser: boolean } | null>;
   },
 ): Promise<McpAuthenticatedUser> {
   const claims = verifyMcpBearerHeader(authorizationHeader, options?.secret);

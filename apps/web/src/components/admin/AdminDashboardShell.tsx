@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -48,7 +48,11 @@ function RadialRing({
 
   return (
     <div className="flex flex-col items-center">
-      <svg className="h-24 w-24 -rotate-90" viewBox="0 0 88 88" aria-label={`${label}: ${percent}%`}>
+      <svg
+        className="h-24 w-24 -rotate-90"
+        viewBox="0 0 88 88"
+        aria-label={`${label}: ${percent}%`}
+      >
         <circle cx="44" cy="44" r={radius} fill="none" stroke="#E2E8F0" strokeWidth="8" />
         <circle
           cx="44"
@@ -163,7 +167,9 @@ export function AdminDashboardShell() {
         { isOpen: !rest.isOpen, reason: "Updated via Admin Console" },
         opsKey.trim() || undefined,
       );
-      setNotice(`${res.name} is now ${res.isOpen ? "OPEN" : "CLOSED"} (audited: ${res.auditEvent.id}).`);
+      setNotice(
+        `${res.name} is now ${res.isOpen ? "OPEN" : "CLOSED"} (audited: ${res.auditEvent.id}).`,
+      );
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not toggle kitchen status.");
@@ -177,7 +183,9 @@ export function AdminDashboardShell() {
     setNotice(null);
     try {
       const res = await ordersApi.simulateAdvance(orderId, undefined, opsKey.trim() || undefined);
-      setNotice(`Order #${orderId.slice(0, 8)} advanced to ${res.order.status} (pushed live via SSE).`);
+      setNotice(
+        `Order #${orderId.slice(0, 8)} advanced to ${res.order.status} (pushed live via SSE).`,
+      );
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not advance order simulator.");
@@ -186,10 +194,25 @@ export function AdminDashboardShell() {
     }
   };
 
-  const navItems: ReadonlyArray<{ id: AdminSection; label: string; icon: typeof LayoutDashboard; badge?: number }> = [
+  const navItems: ReadonlyArray<{
+    id: AdminSection;
+    label: string;
+    icon: typeof LayoutDashboard;
+    badge?: number;
+  }> = [
     { id: "overview", label: "Dashboard", icon: LayoutDashboard },
-    { id: "restaurants", label: "Restaurants & Kitchens", icon: Store, badge: overview.kpis.totalRestaurants },
-    { id: "orders", label: "Orders & Simulator", icon: ClipboardList, badge: overview.kpis.totalOrders },
+    {
+      id: "restaurants",
+      label: "Restaurants & Kitchens",
+      icon: Store,
+      badge: overview.kpis.totalRestaurants,
+    },
+    {
+      id: "orders",
+      label: "Orders & Simulator",
+      icon: ClipboardList,
+      badge: overview.kpis.totalOrders,
+    },
     { id: "images", label: "Image Library", icon: ImageIcon, badge: TWIGGY_IMAGE_ASSETS.length },
     { id: "audit", label: "Audit Logs", icon: ShieldCheck, badge: overview.auditEvents.length },
   ];
@@ -273,8 +296,16 @@ export function AdminDashboardShell() {
 
       {/* Main WeEats Admin Content */}
       <div className="space-y-6 lg:col-span-9">
-        {notice && <Alert variant="success" title="Audited Action Completed">{notice}</Alert>}
-        {error && <Alert variant="warning" title="Admin Access Notice">{error}</Alert>}
+        {notice && (
+          <Alert variant="success" title="Audited Action Completed">
+            {notice}
+          </Alert>
+        )}
+        {error && (
+          <Alert variant="warning" title="Admin Access Notice">
+            {error}
+          </Alert>
+        )}
 
         {/* SECTION 1: Overview KPIs + Order Performance Radial Rings + City Breakdown */}
         {section === "overview" && (
@@ -347,7 +378,9 @@ export function AdminDashboardShell() {
                 <h2 className="text-sm font-bold text-twiggy-charcoal">6-City Kitchen Coverage</h2>
                 <div className="mt-4 space-y-2.5 text-xs tabular-nums">
                   {overview.cityBreakdown.map((row) => {
-                    const pct = Math.round((row.openRestaurants / Math.max(1, row.restaurants)) * 100);
+                    const pct = Math.round(
+                      (row.openRestaurants / Math.max(1, row.restaurants)) * 100,
+                    );
                     return (
                       <div key={row.city}>
                         <div className="flex items-center justify-between">
@@ -413,7 +446,11 @@ export function AdminDashboardShell() {
                           : "bg-rose-100 text-rose-700 hover:bg-rose-200"
                       }`}
                     >
-                      {busyId === r.id ? "Updating..." : r.isOpen ? "OPEN (Click to Close)" : "CLOSED (Click to Open)"}
+                      {busyId === r.id
+                        ? "Updating..."
+                        : r.isOpen
+                          ? "OPEN (Click to Close)"
+                          : "CLOSED (Click to Open)"}
                     </button>
                   </div>
                 ))}
@@ -429,12 +466,14 @@ export function AdminDashboardShell() {
               Order Activities & Deterministic Delivery Simulator
             </h2>
             <p className="mt-1 text-xs text-slate-500">
-              Advance any active order through PLACED -&gt; ACCEPTED -&gt; PREPARING -&gt; OUT_FOR_DELIVERY -&gt; DELIVERED with real-time SSE fan-out.
+              Advance any active order through PLACED -&gt; ACCEPTED -&gt; PREPARING -&gt;
+              OUT_FOR_DELIVERY -&gt; DELIVERED with real-time SSE fan-out.
             </p>
 
             {overview.recentOrders.length === 0 ? (
               <p className="mt-4 rounded-twiggy-sm bg-twiggy-cream p-4 text-xs text-slate-600">
-                No live orders placed yet. Place an order in /genie or /checkout to control its delivery lifecycle here.
+                No live orders placed yet. Place an order in /genie or /checkout to control its
+                delivery lifecycle here.
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
@@ -457,7 +496,9 @@ export function AdminDashboardShell() {
                           <td className="py-2.5 pr-3 font-mono font-bold">{ord.id.slice(0, 10)}</td>
                           <td className="py-2.5 pr-3 font-semibold">{ord.restaurantName}</td>
                           <td className="py-2.5 pr-3 text-slate-600">{ord.customerName}</td>
-                          <td className="py-2.5 pr-3 text-right font-bold">{formatInr(ord.total)}</td>
+                          <td className="py-2.5 pr-3 text-right font-bold">
+                            {formatInr(ord.total)}
+                          </td>
                           <td className="py-2.5 pr-3">
                             <OrderStatusBadge status={ord.status as OrderStatus} />
                           </td>
@@ -507,40 +548,42 @@ export function AdminDashboardShell() {
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {TWIGGY_IMAGE_ASSETS.filter((a) => a.category === "food" || a.category === "hero").slice(0, 12).map((asset) => (
-                  <div
-                    key={asset.id}
-                    className="overflow-hidden rounded-card border border-slate-200 bg-twiggy-cream/40"
-                  >
-                    <TwiggyImage
-                      visual={{
-                        assetKey: asset.assetKey,
-                        src: asset.storageUrl,
-                        fallbackSrc: "/assets/restaurants/restaurant-placeholder.webp",
-                        blurDataURL: buildWarmBlurDataUrl(),
-                        width: asset.width,
-                        height: asset.height,
-                        altText: asset.altText,
-                        attribution: asset.attribution,
-                        source: asset.source,
-                        licenseReference: asset.licenseReference,
-                        isRepresentativePhotography: asset.isRepresentativePhotography,
-                        representativeCaption: "Representative cuisine imagery",
-                      }}
-                      fill
-                      sizes="260px"
-                      className="h-28 w-full"
-                    />
-                    <div className="p-3 text-[11px]">
-                      <p className="truncate font-mono font-bold text-twiggy-charcoal">
-                        {asset.assetKey}
-                      </p>
-                      <p className="mt-0.5 text-slate-500 tabular-nums">
-                        {asset.width}x{asset.height} · {asset.mimeType} · {asset.approvalStatus}
-                      </p>
+                {TWIGGY_IMAGE_ASSETS.filter((a) => a.category === "food" || a.category === "hero")
+                  .slice(0, 12)
+                  .map((asset) => (
+                    <div
+                      key={asset.id}
+                      className="overflow-hidden rounded-card border border-slate-200 bg-twiggy-cream/40"
+                    >
+                      <TwiggyImage
+                        visual={{
+                          assetKey: asset.assetKey,
+                          src: asset.storageUrl,
+                          fallbackSrc: "/assets/restaurants/restaurant-placeholder.webp",
+                          blurDataURL: buildWarmBlurDataUrl(),
+                          width: asset.width,
+                          height: asset.height,
+                          altText: asset.altText,
+                          attribution: asset.attribution,
+                          source: asset.source,
+                          licenseReference: asset.licenseReference,
+                          isRepresentativePhotography: asset.isRepresentativePhotography,
+                          representativeCaption: "Representative cuisine imagery",
+                        }}
+                        fill
+                        sizes="260px"
+                        className="h-28 w-full"
+                      />
+                      <div className="p-3 text-[11px]">
+                        <p className="truncate font-mono font-bold text-twiggy-charcoal">
+                          {asset.assetKey}
+                        </p>
+                        <p className="mt-0.5 text-slate-500 tabular-nums">
+                          {asset.width}x{asset.height} · {asset.mimeType} · {asset.approvalStatus}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </div>
           </div>

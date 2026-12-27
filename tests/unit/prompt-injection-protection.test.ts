@@ -161,7 +161,9 @@ describe("Step 6.5 — Prompt-Injection Protection & Untrusted Catalog Isolation
     }
 
     // Zero false positives across all 3,000 raw dish names
-    const flaggedDishes = rawDishes.filter((d) => sanitizeUntrustedDishName(d.name).flaggedInjection);
+    const flaggedDishes = rawDishes.filter(
+      (d) => sanitizeUntrustedDishName(d.name).flaggedInjection,
+    );
     expect(flaggedDishes).toHaveLength(0);
   });
 });

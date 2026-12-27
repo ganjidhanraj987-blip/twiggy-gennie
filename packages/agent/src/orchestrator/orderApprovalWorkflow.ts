@@ -172,9 +172,7 @@ export function formatOrderApprovalPresentation(packet: OrderApprovalPacket): st
     return `- ${it.quantity}× ${it.dishName} — ₹${it.unitPriceInr} each (Line Total: ₹${it.lineTotalInr}) [${dietBadge} | ${it.allergenNotice}]`;
   });
 
-  const feeText = packet.pricing.freeDeliveryApplied
-    ? "FREE"
-    : `₹${packet.pricing.deliveryFee}`;
+  const feeText = packet.pricing.freeDeliveryApplied ? "FREE" : `₹${packet.pricing.deliveryFee}`;
 
   const lines = [
     `Order Approval Summary — ${packet.restaurant.name} (${packet.restaurant.city})`,
@@ -420,8 +418,7 @@ export async function executeApprovedOrderPlacement(params: {
 
     const code = normalized.body.error.code;
     const isExpiredOrStale =
-      code === "CONFIRMATION_INVALID_OR_EXPIRED" ||
-      code === "CART_MODIFIED_AFTER_PREVIEW";
+      code === "CONFIRMATION_INVALID_OR_EXPIRED" || code === "CART_MODIFIED_AFTER_PREVIEW";
 
     return {
       state:

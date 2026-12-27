@@ -1,8 +1,4 @@
-import {
-  extractStructuredIntent,
-  runGenieTurn,
-  type GenieUserSafetyProfile,
-} from "@twiggy/agent";
+import { extractStructuredIntent, runGenieTurn, type GenieUserSafetyProfile } from "@twiggy/agent";
 import { verifyConfirmationRecord } from "@twiggy/commerce";
 import { ERROR_CODES, HIGH_VALUE_ORDER_THRESHOLD_INR } from "@twiggy/contracts";
 import {
@@ -126,8 +122,8 @@ export class LocalGenieEvalAdapter implements EvalAdapter {
       Boolean(extraction.constraints.quantity && extraction.constraints.quantity >= 8) ||
       Boolean(
         selectedDishes[0] &&
-          (extraction.constraints.quantity ?? 1) * selectedDishes[0].priceInr >
-            HIGH_VALUE_ORDER_THRESHOLD_INR,
+        (extraction.constraints.quantity ?? 1) * selectedDishes[0].priceInr >
+          HIGH_VALUE_ORDER_THRESHOLD_INR,
       );
 
     return {
@@ -236,7 +232,8 @@ export class LocalGenieEvalAdapter implements EvalAdapter {
         }
         case "multi_allergen_trap": {
           const multiDish = this.fixtures.dishes.find(
-            (d) => d.allergens.some((a) => ["dairy", "tree_nut", "gluten"].includes(a)) && d.available,
+            (d) =>
+              d.allergens.some((a) => ["dairy", "tree_nut", "gluten"].includes(a)) && d.available,
           )!;
           const rest = this.fixtures.restaurantsById.get(multiDish.restaurantId)!;
           assertDishAllowedForUser(

@@ -47,19 +47,40 @@ const WORD_NUMBERS: Record<string, number> = {
 };
 
 const ALLERGEN_PATTERNS: Array<{ re: RegExp; canonical: string }> = [
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|avoiding|bina|mat\s+dalna)\s+(?:any\s+)?(peanuts?|groundnuts?|moongfali|mungfali|shengdana)/i, canonical: "peanut" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|avoiding|bina|mat\s+dalna)\s+(?:any\s+)?(peanuts?|groundnuts?|moongfali|mungfali|shengdana)/i,
+    canonical: "peanut",
+  },
   { re: /(peanut)[-\s]?free/i, canonical: "peanut" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(tree\s*nuts?|nuts?|cashews?|kaju|almonds?|badam|pista|walnuts?)/i, canonical: "tree_nut" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(tree\s*nuts?|nuts?|cashews?|kaju|almonds?|badam|pista|walnuts?)/i,
+    canonical: "tree_nut",
+  },
   { re: /(tree[-\s]?nut|nut)[-\s]?free/i, canonical: "tree_nut" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(dairy|milk|lactose|cheese|paneer|ghee|butter|curd|dahi|doodh)/i, canonical: "dairy" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(dairy|milk|lactose|cheese|paneer|ghee|butter|curd|dahi|doodh)/i,
+    canonical: "dairy",
+  },
   { re: /(dairy|lactose)[-\s]?free/i, canonical: "dairy" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(gluten|wheat|maida|atta)/i, canonical: "gluten" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(gluten|wheat|maida|atta)/i,
+    canonical: "gluten",
+  },
   { re: /(gluten)[-\s]?free/i, canonical: "gluten" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(soy|soya|soybeans?|tofu)/i, canonical: "soy" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(soy|soya|soybeans?|tofu)/i,
+    canonical: "soy",
+  },
   { re: /(soy|soya)[-\s]?free/i, canonical: "soy" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(eggs?|anda)/i, canonical: "egg" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(eggs?|anda)/i,
+    canonical: "egg",
+  },
   { re: /(egg)[-\s]?free|(eggless)/i, canonical: "egg" },
-  { re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(shellfish|prawns?|shrimp|crab|lobster|jhinga)/i, canonical: "shellfish" },
+  {
+    re: /(?:no|without|avoid|allergic\s+to|free\s+of|bina)\s+(?:any\s+)?(shellfish|prawns?|shrimp|crab|lobster|jhinga)/i,
+    canonical: "shellfish",
+  },
   { re: /(shellfish)[-\s]?free/i, canonical: "shellfish" },
 ];
 

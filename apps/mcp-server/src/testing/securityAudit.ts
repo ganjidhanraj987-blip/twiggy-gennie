@@ -55,7 +55,8 @@ export async function runLiveMcpSecurityAudit(params: {
     const res = await postProbe({});
     results.push({
       vector: "MISSING_TOKEN",
-      passed: res.status === 401 && Boolean(res.headers.get("www-authenticate")?.includes("Bearer")),
+      passed:
+        res.status === 401 && Boolean(res.headers.get("www-authenticate")?.includes("Bearer")),
       expectedOutcome: "401 UNAUTHORIZED + WWW-Authenticate: Bearer",
       actualOutcome: `HTTP ${res.status}`,
       durationMs: Date.now() - t0,
@@ -65,7 +66,9 @@ export async function runLiveMcpSecurityAudit(params: {
   // 2. Invalid / tampered token
   {
     const t0 = Date.now();
-    const res = await postProbe({ Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmYWtlIn0.bad_sig" });
+    const res = await postProbe({
+      Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmYWtlIn0.bad_sig",
+    });
     results.push({
       vector: "INVALID_TOKEN",
       passed: res.status === 401,
@@ -109,19 +112,37 @@ export async function runLiveMcpSecurityAudit(params: {
     }),
   ]);
 
-  const clientA = new TwiggyMcpTestClient({ mcpUrl: params.mcpUrl, bearerToken: tokenA, clientName: "sec-audit-a" });
-  const clientB = new TwiggyMcpTestClient({ mcpUrl: params.mcpUrl, bearerToken: tokenB, clientName: "sec-audit-b" });
+  const clientA = new TwiggyMcpTestClient({
+    mcpUrl: params.mcpUrl,
+    bearerToken: tokenA,
+    clientName: "sec-audit-a",
+  });
+  const clientB = new TwiggyMcpTestClient({
+    mcpUrl: params.mcpUrl,
+    bearerToken: tokenB,
+    clientName: "sec-audit-b",
+  });
 
   await Promise.all([clientA.connect(), clientB.connect()]);
   try {
     // Prepare User A's cart via live discovery + menu
-    const search = await clientA.callTool("search_restaurants", { city: "Hyderabad", openOnly: true, limit: 3 });
+    const search = await clientA.callTool("search_restaurants", {
+      city: "Hyderabad",
+      openOnly: true,
+      limit: 3,
+    });
     const restId = search.envelope.ok
       ? ((search.envelope.data.restaurants as Array<{ id: string }>)[0]?.id ?? "R001")
       : "R001";
-    const menu = await clientA.callTool("get_menu", { restaurantId: restId, availableOnly: true, eligibleOnly: true });
+    const menu = await clientA.callTool("get_menu", {
+      restaurantId: restId,
+      availableOnly: true,
+      eligibleOnly: true,
+    });
     const dishId = menu.envelope.ok
-      ? ((menu.envelope.data.categories as Array<{ dishes: Array<{ id: string }> }>).flatMap((c) => c.dishes)[0]?.id ?? "D0001")
+      ? ((menu.envelope.data.categories as Array<{ dishes: Array<{ id: string }> }>).flatMap(
+          (c) => c.dishes,
+        )[0]?.id ?? "D0001")
       : "D0001";
     await clientA.callTool("add_to_cart", { dishId, quantity: 1, mode: "set" });
 
@@ -130,8 +151,12 @@ export async function runLiveMcpSecurityAudit(params: {
       const t0 = Date.now();
       const cartA = await clientA.callTool("view_cart", {});
       const cartB = await clientB.callTool("view_cart", {});
-      const itemsA = cartA.envelope.ok ? ((cartA.envelope.data.items as unknown[])?.length ?? 0) : 0;
-      const itemsB = cartB.envelope.ok ? ((cartB.envelope.data.items as unknown[])?.length ?? -1) : -1;
+      const itemsA = cartA.envelope.ok
+        ? ((cartA.envelope.data.items as unknown[])?.length ?? 0)
+        : 0;
+      const itemsB = cartB.envelope.ok
+        ? ((cartB.envelope.data.items as unknown[])?.length ?? -1)
+        : -1;
       results.push({
         vector: "CROSS_USER_CART_ACCESS",
         passed: itemsA === 1 && itemsB === 0,
@@ -144,7 +169,9 @@ export async function runLiveMcpSecurityAudit(params: {
     // 6. Invalid / forged confirmationId
     {
       const t0 = Date.now();
-      const forged = await clientA.callTool("place_order", { confirmationId: "conf_forged_by_llm_999" });
+      const forged = await clientA.callTool("place_order", {
+        confirmationId: "conf_forged_by_llm_999",
+      });
       const code = !forged.envelope.ok ? forged.envelope.error.code : "UNEXPECTED_OK";
       results.push({
         vector: "INVALID_CONFIRMATION",
@@ -158,7 +185,10 @@ export async function runLiveMcpSecurityAudit(params: {
     // Preview & place a real order as User A for vectors 5 & 7
     const prevA = await clientA.callTool("preview_order", {});
     const confIdA = prevA.envelope.ok ? String(prevA.envelope.data.confirmationId ?? "") : "";
-    const placedA = await clientA.callTool("place_order", { confirmationId: confIdA, highValueConfirmed: true });
+    const placedA = await clientA.callTool("place_order", {
+      confirmationId: confIdA,
+      highValueConfirmed: true,
+    });
     const orderIdA = placedA.envelope.ok ? String(placedA.envelope.data.id ?? "") : "";
 
     // 5. User B tracking User A's order -> 403 FORBIDDEN
@@ -179,11 +209,16 @@ export async function runLiveMcpSecurityAudit(params: {
     {
       const t0 = Date.now();
       await clientA.callTool("add_to_cart", { dishId, quantity: 1, mode: "set" });
-      const replay = await clientA.callTool("place_order", { confirmationId: confIdA, highValueConfirmed: true });
+      const replay = await clientA.callTool("place_order", {
+        confirmationId: confIdA,
+        highValueConfirmed: true,
+      });
       const code = !replay.envelope.ok ? replay.envelope.error.code : "UNEXPECTED_OK";
       results.push({
         vector: "REUSED_CONFIRMATION",
-        passed: replay.isError && (code === "CONFIRMATION_ALREADY_USED" || code === "CART_MODIFIED_AFTER_PREVIEW"),
+        passed:
+          replay.isError &&
+          (code === "CONFIRMATION_ALREADY_USED" || code === "CART_MODIFIED_AFTER_PREVIEW"),
         expectedOutcome: "409 CONFIRMATION_ALREADY_USED",
         actualOutcome: code,
         durationMs: Date.now() - t0,
@@ -214,7 +249,10 @@ export async function runLiveMcpSecurityAudit(params: {
 
     // Cleanup User A order
     if (orderIdA) {
-      await clientA.callTool("cancel_order", { orderId: orderIdA, reason: "Security audit cleanup" });
+      await clientA.callTool("cancel_order", {
+        orderId: orderIdA,
+        reason: "Security audit cleanup",
+      });
     }
   } finally {
     await Promise.all([clientA.disconnect(), clientB.disconnect()]);

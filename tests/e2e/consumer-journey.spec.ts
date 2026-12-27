@@ -26,7 +26,9 @@ test.describe("Phase 11 · Step 11.5 — Consumer E2E Journey (All 10 Mandatory 
       await page.getByRole("button", { name: /Continue/i }).click();
 
       await expect(page.getByText(/City & delivery location/i)).toBeVisible();
-      await page.getByPlaceholder("Flat 402, Green Park Residency, Indiranagar").fill(account.addressLine1);
+      await page
+        .getByPlaceholder("Flat 402, Green Park Residency, Indiranagar")
+        .fill(account.addressLine1);
       await page.getByPlaceholder("560038").fill(account.postalCode);
       await page.getByRole("button", { name: /Continue/i }).click();
 
@@ -55,7 +57,9 @@ test.describe("Phase 11 · Step 11.5 — Consumer E2E Journey (All 10 Mandatory 
 
       // Open Filter Drawer & verify price/rating/ETA controls
       await page.getByRole("button", { name: /Filters/i }).click();
-      await expect(page.getByRole("dialog", { name: /Restaurant and food filters/i })).toBeVisible();
+      await expect(
+        page.getByRole("dialog", { name: /Restaurant and food filters/i }),
+      ).toBeVisible();
       await page.getByRole("button", { name: /Show .* Restaurant/i }).click();
 
       // Click first restaurant card to navigate to menu
@@ -93,7 +97,9 @@ test.describe("Phase 11 · Step 11.5 — Consumer E2E Journey (All 10 Mandatory 
 
     // ── 6. PREVIEW (/checkout) ───────────────────────────────────────────────
     await test.step("6. Server-Generated Order Preview", async () => {
-      await page.getByRole("button", { name: /Generate Server Preview & Confirmation ID/i }).click();
+      await page
+        .getByRole("button", { name: /Generate Server Preview & Confirmation ID/i })
+        .click();
       await expect(page.getByText(/Server-Verified Preview/i)).toBeVisible();
       await expect(page.getByText(/Confirmation ID:/i)).toBeVisible();
       await expect(page.getByText(/Backend Confirmation Active/i)).toBeVisible();

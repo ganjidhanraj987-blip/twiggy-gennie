@@ -66,9 +66,10 @@ describe("Chat 1 — Image Asset Library, Real Photography & Zero-Emoji Design O
     expect(webSrcFiles.length).toBeGreaterThan(50);
     for (const file of webSrcFiles) {
       const txt = fs.readFileSync(file, "utf-8");
-      expect(emojiRe.test(txt), `Found emoji or Unicode symbol in ${path.relative(ROOT, file)}`).toBe(
-        false,
-      );
+      expect(
+        emojiRe.test(txt),
+        `Found emoji or Unicode symbol in ${path.relative(ROOT, file)}`,
+      ).toBe(false);
     }
   });
 });

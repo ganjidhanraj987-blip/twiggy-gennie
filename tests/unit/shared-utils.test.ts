@@ -59,11 +59,23 @@ describe("Shared Utilities, ETA Math, Env Validation & Order Simulator", () => {
 
   it("progresses deterministic timestamp-driven order status and freezes CANCELLED", () => {
     const placedAt = new Date("2026-12-23T12:00:00Z");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:10Z"))).toBe("PLACED");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:25Z"))).toBe("ACCEPTED");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:50Z"))).toBe("PREPARING");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:01:20Z"))).toBe("OUT_FOR_DELIVERY");
-    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:02:00Z"))).toBe("DELIVERED");
-    expect(deriveSimulatedOrderStatus(placedAt, "CANCELLED", new Date("2026-12-23T12:05:00Z"))).toBe("CANCELLED");
+    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:10Z"))).toBe(
+      "PLACED",
+    );
+    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:25Z"))).toBe(
+      "ACCEPTED",
+    );
+    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:00:50Z"))).toBe(
+      "PREPARING",
+    );
+    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:01:20Z"))).toBe(
+      "OUT_FOR_DELIVERY",
+    );
+    expect(deriveSimulatedOrderStatus(placedAt, "PLACED", new Date("2026-12-23T12:02:00Z"))).toBe(
+      "DELIVERED",
+    );
+    expect(
+      deriveSimulatedOrderStatus(placedAt, "CANCELLED", new Date("2026-12-23T12:05:00Z")),
+    ).toBe("CANCELLED");
   });
 });

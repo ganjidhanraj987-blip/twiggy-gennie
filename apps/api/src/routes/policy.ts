@@ -25,7 +25,12 @@ import {
 } from "@twiggy/contracts";
 import { viewCart } from "@twiggy/commerce";
 import { prisma } from "@twiggy/database";
-import { centralPolicyEngine, computeMaxSubtotalForBudget, DIETARY_POLICY_MATRIX, PROMPT_INJECTION_RULES } from "@twiggy/policy-engine";
+import {
+  centralPolicyEngine,
+  computeMaxSubtotalForBudget,
+  DIETARY_POLICY_MATRIX,
+  PROMPT_INJECTION_RULES,
+} from "@twiggy/policy-engine";
 import { optionalAuth, requireAuth } from "../plugins/auth";
 
 async function handleEvaluatePolicy(request: FastifyRequest, reply: FastifyReply) {
@@ -47,8 +52,7 @@ async function handleEvaluatePolicy(request: FastifyRequest, reply: FastifyReply
 
 async function handlePolicyAudit(request: FastifyRequest, reply: FastifyReply) {
   const query = (request.query ?? {}) as { allowed?: string; limit?: string };
-  const allowed =
-    query.allowed === "true" ? true : query.allowed === "false" ? false : undefined;
+  const allowed = query.allowed === "true" ? true : query.allowed === "false" ? false : undefined;
   const limit = query.limit ? Math.min(100, Math.max(1, Number(query.limit))) : 50;
   const logs = centralPolicyEngine.getAuditLog({
     userId: request.authUser!.userId,
@@ -248,11 +252,23 @@ export async function registerPolicyRoutes(app: FastifyInstance): Promise<void> 
     app.get(`${prefix}/audit`, { preHandler: [requireAuth] }, handlePolicyAudit);
     app.get(`${prefix}/dietary/matrix`, { preHandler: [optionalAuth] }, handleGetDietaryMatrix);
     app.post(`${prefix}/dietary/check`, { preHandler: [requireAuth] }, handleCheckDietary);
-    app.get(`${prefix}/allergens/catalog`, { preHandler: [optionalAuth] }, handleGetAllergenCatalog);
+    app.get(
+      `${prefix}/allergens/catalog`,
+      { preHandler: [optionalAuth] },
+      handleGetAllergenCatalog,
+    );
     app.post(`${prefix}/allergens/check`, { preHandler: [requireAuth] }, handleCheckAllergens);
     app.get(`${prefix}/budget/rules`, { preHandler: [optionalAuth] }, handleGetBudgetRules);
     app.post(`${prefix}/budget/evaluate`, { preHandler: [requireAuth] }, handleEvaluateBudget);
-    app.get(`${prefix}/prompt-injection/rules`, { preHandler: [optionalAuth] }, handleGetPromptInjectionRules);
-    app.post(`${prefix}/prompt-injection/inspect`, { preHandler: [requireAuth] }, handleInspectPromptInjection);
+    app.get(
+      `${prefix}/prompt-injection/rules`,
+      { preHandler: [optionalAuth] },
+      handleGetPromptInjectionRules,
+    );
+    app.post(
+      `${prefix}/prompt-injection/inspect`,
+      { preHandler: [requireAuth] },
+      handleInspectPromptInjection,
+    );
   }
 }

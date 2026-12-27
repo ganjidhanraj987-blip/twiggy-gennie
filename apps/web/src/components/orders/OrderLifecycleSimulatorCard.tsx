@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import {
@@ -81,9 +81,7 @@ export function OrderLifecycleSimulatorCard({
         </span>
         <span
           className={
-            lifecycle.isCancellable
-              ? "font-semibold text-[#14532D]"
-              : "font-medium text-zinc-500"
+            lifecycle.isCancellable ? "font-semibold text-[#14532D]" : "font-medium text-zinc-500"
           }
         >
           {lifecycle.isCancellable
@@ -113,7 +111,9 @@ export function OrderLifecycleSimulatorCard({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className={`text-sm font-semibold ${isDone || isCurrent ? "text-zinc-900" : "text-zinc-400"}`}>
+                  <p
+                    className={`text-sm font-semibold ${isDone || isCurrent ? "text-zinc-900" : "text-zinc-400"}`}
+                  >
                     {stage.label}
                   </p>
                   <time className="text-xs text-zinc-500 tabular-nums">

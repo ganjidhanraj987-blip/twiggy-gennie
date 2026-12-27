@@ -39,9 +39,7 @@ export function interpretUserIntent(params: {
   const targetOrderId = idMatch?.[1] ?? params.activeOrderId ?? null;
 
   // 1. Track order
-  if (
-    /\b(track|status|where\s+is\s+my\s+order|order\s+status|kahan\s+pahuncha)\b/i.test(lower)
-  ) {
+  if (/\b(track|status|where\s+is\s+my\s+order|order\s+status|kahan\s+pahuncha)\b/i.test(lower)) {
     return {
       intent: "track_order",
       confidence: 0.96,
@@ -49,9 +47,7 @@ export function interpretUserIntent(params: {
       explicitApprovalDetected: false,
       explicitHighValueApprovalDetected: false,
       ambiguityReason: targetOrderId ? null : "MISSING_ORDER_ID",
-      clarificationQuestion: targetOrderId
-        ? null
-        : "Which order ID would you like me to track?",
+      clarificationQuestion: targetOrderId ? null : "Which order ID would you like me to track?",
       targetOrderId,
       cartMutationKind: "none",
     };
@@ -165,7 +161,11 @@ export function interpretUserIntent(params: {
     Boolean(params.lastRecommendedDishId) ||
     (params.history?.length ?? 0) > 0;
 
-  if (/\b(make\s+it|change\s+quantity|set\s+quantity|increase|double\s+it|do\s+kar\s+do)\b/i.test(lower)) {
+  if (
+    /\b(make\s+it|change\s+quantity|set\s+quantity|increase|double\s+it|do\s+kar\s+do)\b/i.test(
+      lower,
+    )
+  ) {
     if (!hasPriorContext) {
       return {
         intent: "clarify",

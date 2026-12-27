@@ -80,8 +80,20 @@ describe("Phase 08 · Step 8.4 — Multi-Turn Intelligence (All 7 Roadmap Exampl
       unitPrice: number;
       quantity: number;
     }> = [
-      { id: "ci_1", dishId: "D_STARTER", dishName: "Crispy Paneer Tikka Starter", unitPrice: 180, quantity: 1 },
-      { id: "ci_2", dishId: "D_MAIN", dishName: "Veg Hyderabadi Biryani", unitPrice: 220, quantity: 1 },
+      {
+        id: "ci_1",
+        dishId: "D_STARTER",
+        dishName: "Crispy Paneer Tikka Starter",
+        unitPrice: 180,
+        quantity: 1,
+      },
+      {
+        id: "ci_2",
+        dishId: "D_MAIN",
+        dishName: "Veg Hyderabadi Biryani",
+        unitPrice: 220,
+        quantity: 1,
+      },
     ];
     let cartVersion = 2;
 
@@ -156,31 +168,38 @@ describe("Phase 08 · Step 8.4 — Multi-Turn Intelligence (All 7 Roadmap Exampl
         }),
       ),
       getRestaurantMenu: vi.fn(),
-      addCartItem: vi.fn().mockImplementation(async (_uid, input: { dishId: string; quantity: number; mode?: string }) => {
-        const found = cartItems.find((i) => i.dishId === input.dishId);
-        if (found) {
-          found.quantity = input.mode === "set" ? input.quantity : found.quantity + input.quantity;
-        } else {
-          cartItems.push({
-            id: `ci_${cartItems.length + 1}`,
-            dishId: input.dishId,
-            dishName: "Veg Hyderabadi Biryani",
-            unitPrice: 220,
-            quantity: input.quantity,
-          });
-        }
-        cartVersion += 1;
-        return toCartView();
-      }),
+      addCartItem: vi
+        .fn()
+        .mockImplementation(
+          async (_uid, input: { dishId: string; quantity: number; mode?: string }) => {
+            const found = cartItems.find((i) => i.dishId === input.dishId);
+            if (found) {
+              found.quantity =
+                input.mode === "set" ? input.quantity : found.quantity + input.quantity;
+            } else {
+              cartItems.push({
+                id: `ci_${cartItems.length + 1}`,
+                dishId: input.dishId,
+                dishName: "Veg Hyderabadi Biryani",
+                unitPrice: 220,
+                quantity: input.quantity,
+              });
+            }
+            cartVersion += 1;
+            return toCartView();
+          },
+        ),
       removeCartItemByDishId: vi.fn().mockImplementation(async (_uid, dishId: string) => {
         cartItems = cartItems.filter((i) => i.dishId !== dishId);
         cartVersion += 1;
         return toCartView();
       }),
       viewCart: vi.fn().mockImplementation(async () => toCartView()),
-      validateCartForCheckout: vi.fn().mockImplementation(async (_uid, opts?: { requestedBudget?: number }) =>
-        toCartView(opts?.requestedBudget),
-      ),
+      validateCartForCheckout: vi
+        .fn()
+        .mockImplementation(async (_uid, opts?: { requestedBudget?: number }) =>
+          toCartView(opts?.requestedBudget),
+        ),
       previewOrder: vi.fn(),
       placeOrder: vi.fn(),
       getOrderById: vi.fn().mockResolvedValue({
@@ -201,9 +220,27 @@ describe("Phase 08 · Step 8.4 — Multi-Turn Intelligence (All 7 Roadmap Exampl
         cancelReason: null,
         items: [],
         statusEvents: [
-          { id: "e1", status: "PLACED", timestamp: "2026-12-24T10:00:00.000Z", source: "checkout", note: "Placed" },
-          { id: "e2", status: "ACCEPTED", timestamp: "2026-12-24T10:00:15.000Z", source: "simulator", note: "Accepted" },
-          { id: "e3", status: "PREPARING", timestamp: "2026-12-24T10:00:35.000Z", source: "simulator", note: "Preparing" },
+          {
+            id: "e1",
+            status: "PLACED",
+            timestamp: "2026-12-24T10:00:00.000Z",
+            source: "checkout",
+            note: "Placed",
+          },
+          {
+            id: "e2",
+            status: "ACCEPTED",
+            timestamp: "2026-12-24T10:00:15.000Z",
+            source: "simulator",
+            note: "Accepted",
+          },
+          {
+            id: "e3",
+            status: "PREPARING",
+            timestamp: "2026-12-24T10:00:35.000Z",
+            source: "simulator",
+            note: "Preparing",
+          },
         ],
       }),
       cancelOrder: vi.fn(),
@@ -224,8 +261,20 @@ describe("Phase 08 · Step 8.4 — Multi-Turn Intelligence (All 7 Roadmap Exampl
       lastFocusedDishId: "D_MAIN",
       lastFocusedDishName: "Veg Hyderabadi Biryani",
       activeCartItems: [
-        { dishId: "D_STARTER", dishName: "Crispy Paneer Tikka Starter", category: "Starters & Snacks", quantity: 1, unitPrice: 180 },
-        { dishId: "D_MAIN", dishName: "Veg Hyderabadi Biryani", category: "Biryanis & Rice", quantity: 1, unitPrice: 220 },
+        {
+          dishId: "D_STARTER",
+          dishName: "Crispy Paneer Tikka Starter",
+          category: "Starters & Snacks",
+          quantity: 1,
+          unitPrice: 180,
+        },
+        {
+          dishId: "D_MAIN",
+          dishName: "Veg Hyderabadi Biryani",
+          category: "Biryanis & Rice",
+          quantity: 1,
+          unitPrice: 220,
+        },
       ],
     };
 
@@ -350,8 +399,20 @@ describe("Phase 08 · Step 8.4 — Multi-Turn Intelligence (All 7 Roadmap Exampl
       activeRestaurantName: "Spice House 10",
       activeOrderId: "ord_mt_84",
       activeCartItems: [
-        { dishId: "D_STARTER", dishName: "Crispy Paneer Tikka Starter", category: "Starters & Snacks", quantity: 1, unitPrice: 180 },
-        { dishId: "D_MAIN", dishName: "Veg Hyderabadi Biryani", category: "Biryanis & Rice", quantity: 1, unitPrice: 220 },
+        {
+          dishId: "D_STARTER",
+          dishName: "Crispy Paneer Tikka Starter",
+          category: "Starters & Snacks",
+          quantity: 1,
+          unitPrice: 180,
+        },
+        {
+          dishId: "D_MAIN",
+          dishName: "Veg Hyderabadi Biryani",
+          category: "Biryanis & Rice",
+          quantity: 1,
+          unitPrice: 220,
+        },
       ],
     };
 

@@ -17,7 +17,7 @@ jobs:
           python-version: "3.11"
       - name: Run Python contract & standards validators
         run: |
-          python3 scripts/audit_dataset.py
+          (python3 -m pip install --break-system-packages --quiet pandas 2>/dev/null || python3 -m pip install --quiet pandas) && python3 scripts/audit_dataset.py
           python3 scripts/validate_personas.py
           python3 scripts/validate_journeys.py
           python3 scripts/validate_prd.py

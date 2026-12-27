@@ -59,7 +59,9 @@ export function planRecommendations(params: {
       if (constraints.maxEtaMinutes !== null) {
         if (rest.etaMinutes <= constraints.maxEtaMinutes) {
           score += 20;
-          rationale.push(`Arrives in ${rest.etaMinutes} min (within ${constraints.maxEtaMinutes} min limit)`);
+          rationale.push(
+            `Arrives in ${rest.etaMinutes} min (within ${constraints.maxEtaMinutes} min limit)`,
+          );
         } else {
           score -= 20;
         }

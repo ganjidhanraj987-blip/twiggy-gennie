@@ -37,9 +37,7 @@ nextConfig.rewrites = async () => {
       { source: "/mcp", destination: `${apiOrigin}/mcp` },
       { source: "/mcp/:path*", destination: `${apiOrigin}/mcp/:path*` },
     ],
-    fallback: [
-      { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
-    ],
+    fallback: [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }],
   };
 };
 

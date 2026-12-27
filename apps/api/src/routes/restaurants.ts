@@ -65,7 +65,15 @@ export async function registerRestaurantRoutes(app: FastifyInstance): Promise<vo
   for (const prefix of ["/api/restaurants", `${API_V1_PREFIX}/restaurants`]) {
     app.get(prefix, { preHandler: [optionalAuth] }, handleDiscoverRestaurants);
     app.get(`${prefix}/contextual`, { preHandler: [optionalAuth] }, handleContextualSuggestions);
-    app.get<{ Params: RestaurantDetailParams; Querystring: RestaurantDetailQuery }>(`${prefix}/:id`, { preHandler: [optionalAuth] }, handleGetRestaurantDetail);
-    app.get<{ Params: RestaurantDetailParams }>(`${prefix}/:id/menu`, { preHandler: [optionalAuth] }, handleGetRestaurantMenu);
+    app.get<{ Params: RestaurantDetailParams; Querystring: RestaurantDetailQuery }>(
+      `${prefix}/:id`,
+      { preHandler: [optionalAuth] },
+      handleGetRestaurantDetail,
+    );
+    app.get<{ Params: RestaurantDetailParams }>(
+      `${prefix}/:id/menu`,
+      { preHandler: [optionalAuth] },
+      handleGetRestaurantMenu,
+    );
   }
 }

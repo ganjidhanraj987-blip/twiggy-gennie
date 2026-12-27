@@ -1,11 +1,6 @@
 import { generateObject, type LanguageModelV1 } from "ai";
 import { z } from "zod";
-import {
-  CitySchema,
-  DietSchema,
-  type LlmProviderId,
-  type LlmTokenUsage,
-} from "@twiggy/contracts";
+import { CitySchema, DietSchema, type LlmProviderId, type LlmTokenUsage } from "@twiggy/contracts";
 import { withLlmRetry } from "./errors";
 import { resolveActiveLlmModel } from "./provider";
 import { computeLlmUsageMetrics } from "./usage";

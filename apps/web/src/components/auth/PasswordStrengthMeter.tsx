@@ -11,7 +11,11 @@ export function evaluatePasswordRules(password: string) {
     { id: "len", label: "At least 8 characters", met: password.length >= 8 },
     { id: "alpha", label: "Contains a letter (A–Z)", met: /[A-Za-z]/.test(password) },
     { id: "num", label: "Contains a number (0–9)", met: /\d/.test(password) },
-    { id: "strong", label: "Bonus: symbol or uppercase", met: /[A-Z]/.test(password) && /[^A-Za-z0-9]/.test(password) },
+    {
+      id: "strong",
+      label: "Bonus: symbol or uppercase",
+      met: /[A-Z]/.test(password) && /[^A-Za-z0-9]/.test(password),
+    },
   ];
 }
 
@@ -24,7 +28,10 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
     score <= 1 ? "bg-twiggy-coral" : score === 2 ? "bg-twiggy-citrus" : "bg-twiggy-fresh";
 
   return (
-    <div className="mt-2.5 space-y-2 rounded-xl border border-slate-200 bg-twiggy-cream/80 p-3" aria-live="polite">
+    <div
+      className="mt-2.5 space-y-2 rounded-xl border border-slate-200 bg-twiggy-cream/80 p-3"
+      aria-live="polite"
+    >
       <div className="flex gap-1.5">
         {[1, 2, 3, 4].map((step) => (
           <div

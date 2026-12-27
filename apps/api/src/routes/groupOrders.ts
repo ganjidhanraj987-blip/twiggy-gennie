@@ -87,11 +87,7 @@ export async function registerGroupOrderRoutes(app: FastifyInstance): Promise<vo
   for (const prefix of ["/api/group-orders", `${API_V1_PREFIX}/group-orders`]) {
     app.post(prefix, { preHandler: [requireAuth] }, handleCreateGroupOrder);
     app.get(prefix, { preHandler: [requireAuth] }, handleListGroupOrders);
-    app.get(
-      `${prefix}/invite/:inviteCode`,
-      { preHandler: [requireAuth] },
-      handleGetInvitePreview,
-    );
+    app.get(`${prefix}/invite/:inviteCode`, { preHandler: [requireAuth] }, handleGetInvitePreview);
     app.post(`${prefix}/join`, { preHandler: [requireAuth] }, handleJoinGroupOrder);
     app.get(`${prefix}/:id`, { preHandler: [requireAuth] }, handleGetGroupOrder);
     app.post(`${prefix}/:id/items`, { preHandler: [requireAuth] }, handleAddGroupOrderItem);

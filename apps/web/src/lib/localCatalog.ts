@@ -116,11 +116,19 @@ export function queryExactCatalogRestaurants(sp: URLSearchParams) {
   for (const r of restaurants) {
     if (city && r.city.toLowerCase() !== city.toLowerCase()) continue;
     if (openOnly && !r.is_open) continue;
-    if (cuisine && cuisine.toLowerCase() !== "all" && r.cuisine.toLowerCase() !== cuisine.toLowerCase()) {
+    if (
+      cuisine &&
+      cuisine.toLowerCase() !== "all" &&
+      r.cuisine.toLowerCase() !== cuisine.toLowerCase()
+    ) {
       continue;
     }
     if (minRating !== undefined && Number.isFinite(minRating) && r.rating < minRating) continue;
-    if (maxPriceBand !== undefined && Number.isFinite(maxPriceBand) && r.price_band > maxPriceBand) {
+    if (
+      maxPriceBand !== undefined &&
+      Number.isFinite(maxPriceBand) &&
+      r.price_band > maxPriceBand
+    ) {
       continue;
     }
 
@@ -140,12 +148,19 @@ export function queryExactCatalogRestaurants(sp: URLSearchParams) {
       ) {
         return false;
       }
-      if (maxBudget !== undefined && Number.isFinite(maxBudget) && d.price > maxBudget) return false;
-      if (minSpice !== undefined && Number.isFinite(minSpice) && d.spice_level < minSpice) return false;
-      if (maxSpice !== undefined && Number.isFinite(maxSpice) && d.spice_level > maxSpice) return false;
+      if (maxBudget !== undefined && Number.isFinite(maxBudget) && d.price > maxBudget)
+        return false;
+      if (minSpice !== undefined && Number.isFinite(minSpice) && d.spice_level < minSpice)
+        return false;
+      if (maxSpice !== undefined && Number.isFinite(maxSpice) && d.spice_level > maxSpice)
+        return false;
       if (!restTextMatches && q && !d.name.toLowerCase().includes(q)) return false;
       const dishEta = d.prep_minutes + baseEta.travelMinutes;
-      if (maxEtaMinutes !== undefined && Number.isFinite(maxEtaMinutes) && dishEta > maxEtaMinutes) {
+      if (
+        maxEtaMinutes !== undefined &&
+        Number.isFinite(maxEtaMinutes) &&
+        dishEta > maxEtaMinutes
+      ) {
         return false;
       }
       return true;
@@ -261,7 +276,10 @@ export function queryExactCatalogDishes(sp: URLSearchParams) {
     if (city && r.city.toLowerCase() !== city) return false;
     if (cuisine && cuisine !== "all" && r.cuisine.toLowerCase() !== cuisine) return false;
     if (openOnly && !r.is_open) return false;
-    if ((vegType === "veg" || vegType === "egg" || vegType === "nonveg") && d.veg_type !== vegType) {
+    if (
+      (vegType === "veg" || vegType === "egg" || vegType === "nonveg") &&
+      d.veg_type !== vegType
+    ) {
       return false;
     }
     if (jainOnly && !d.jain_friendly) return false;
@@ -402,8 +420,7 @@ export function getExactCatalogRestaurantMenu(restaurantId: string) {
     dishes: list,
   }));
 
-  const minPrep =
-    rawDishes.length > 0 ? Math.min(...rawDishes.map((d) => d.prep_minutes)) : 15;
+  const minPrep = rawDishes.length > 0 ? Math.min(...rawDishes.map((d) => d.prep_minutes)) : 15;
 
   return {
     restaurant: {

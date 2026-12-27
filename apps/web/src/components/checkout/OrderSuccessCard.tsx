@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -22,9 +22,7 @@ export function OrderSuccessCard({ order }: { order: OrderView }) {
             <p className="text-xs font-bold uppercase tracking-wider text-twiggy-fresh">
               Order Placed & Confirmed
             </p>
-            <h1 className="mt-0.5 text-2xl font-bold text-twiggy-charcoal">
-              Order {order.id}
-            </h1>
+            <h1 className="mt-0.5 text-2xl font-bold text-twiggy-charcoal">Order {order.id}</h1>
             <p className="mt-0.5 font-mono text-[11px] text-slate-500">
               Locked via Confirmation {order.confirmationId}
             </p>

@@ -12,7 +12,10 @@ test.describe("Phase 11 · Step 11.5 — Independent Remote MCP E2E (No Frontend
   }) => {
     // 1. Unauthenticated call to /mcp MUST be rejected with 401
     const unauthRes = await request.post(E2E_MCP_URL, {
-      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
       data: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} },
     });
     expect(unauthRes.status()).toBe(401);
@@ -70,7 +73,8 @@ test.describe("Phase 11 · Step 11.5 — Independent Remote MCP E2E (No Frontend
       price: number;
     }>;
     const safeVegDish = dishes.find(
-      (d) => d.vegType === "veg" && d.available && !d.allergens.includes("peanut") && d.price <= 450,
+      (d) =>
+        d.vegType === "veg" && d.available && !d.allergens.includes("peanut") && d.price <= 450,
     );
     expect(safeVegDish).toBeTruthy();
 
@@ -89,7 +93,7 @@ test.describe("Phase 11 · Step 11.5 — Independent Remote MCP E2E (No Frontend
     await clientB.initialize();
     const cartB = await clientB.callTool("view_cart");
     expect(cartB.ok).toBe(true);
-    expect(((cartB.structured.cart as { totalUnits?: number })?.totalUnits ?? 0)).toBe(0);
+    expect((cartB.structured.cart as { totalUnits?: number })?.totalUnits ?? 0).toBe(0);
 
     // 8. Tool 5: preview_order (mints backend confirmationId)
     const preview = await clientA.callTool("preview_order", {});

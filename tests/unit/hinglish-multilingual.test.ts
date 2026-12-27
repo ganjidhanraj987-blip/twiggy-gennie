@@ -21,7 +21,8 @@ describe("Phase 10 · Step 10.3 — Hinglish & Multilingual Intent Engine", () =
   };
 
   it("1. English: detects 'en' and extracts all standard constraints cleanly", async () => {
-    const text = "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.";
+    const text =
+      "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.";
     const norm = MultilingualNormalizationResultSchema.parse(normalizeMultilingualFoodQuery(text));
     expect(norm.detectedLanguage).toBe("en");
     expect(norm.hasDevanagariScript).toBe(false);
@@ -38,7 +39,9 @@ describe("Phase 10 · Step 10.3 — Hinglish & Multilingual Intent Engine", () =
     expect(convertDevanagariDigits("३०० रुपये में ३० मिनट")).toBe("300 रुपये में 30 मिनट");
 
     const hiQuery = "मुझे ३०० रुपये के अंदर तीखा शाकाहारी पनीर चाहिए, मूंगफली के बिना, आधे घंटे में";
-    const norm = MultilingualNormalizationResultSchema.parse(normalizeMultilingualFoodQuery(hiQuery));
+    const norm = MultilingualNormalizationResultSchema.parse(
+      normalizeMultilingualFoodQuery(hiQuery),
+    );
     expect(norm.detectedLanguage).toBe("hi");
     expect(norm.hasDevanagariScript).toBe(true);
 
@@ -110,12 +113,36 @@ describe("Phase 10 · Step 10.3 — Hinglish & Multilingual Intent Engine", () =
 
   it("5. Regional Indian food terminology: maps regional dishes cleanly to canonical dataset cuisines", () => {
     const regionalCases: Array<{ query: string; expectedCuisine: string; expectedDish: string }> = [
-      { query: "Mujhe golgappe chahiye 150 tak", expectedCuisine: "Street Food", expectedDish: "chaat" },
-      { query: "Get me hot pesarattu for breakfast", expectedCuisine: "South Indian", expectedDish: "dosa" },
-      { query: "Order chole bhature under ₹250", expectedCuisine: "North Indian", expectedDish: "paneer" },
-      { query: "Kuch meetha payasam under 200", expectedCuisine: "Desserts", expectedDish: "dessert" },
-      { query: "Gobi manchurian under teen sau", expectedCuisine: "Chinese", expectedDish: "noodles" },
-      { query: "Hyderabadi tahari in 30 mins", expectedCuisine: "Biryani", expectedDish: "biryani" },
+      {
+        query: "Mujhe golgappe chahiye 150 tak",
+        expectedCuisine: "Street Food",
+        expectedDish: "chaat",
+      },
+      {
+        query: "Get me hot pesarattu for breakfast",
+        expectedCuisine: "South Indian",
+        expectedDish: "dosa",
+      },
+      {
+        query: "Order chole bhature under ₹250",
+        expectedCuisine: "North Indian",
+        expectedDish: "paneer",
+      },
+      {
+        query: "Kuch meetha payasam under 200",
+        expectedCuisine: "Desserts",
+        expectedDish: "dessert",
+      },
+      {
+        query: "Gobi manchurian under teen sau",
+        expectedCuisine: "Chinese",
+        expectedDish: "noodles",
+      },
+      {
+        query: "Hyderabadi tahari in 30 mins",
+        expectedCuisine: "Biryani",
+        expectedDish: "biryani",
+      },
     ];
 
     for (const tc of regionalCases) {

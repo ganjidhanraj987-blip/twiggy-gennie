@@ -33,14 +33,14 @@ Twiggy Genie is structured into **six cleanly separated systems** sharing one au
           Neon / Supabase PostgreSQL 16 (18 Core Prisma Tables + Group DDL · TLS)
 ```
 
-| # | System | Package(s) | Core Responsibility |
-| :---: | :--- | :--- | :--- |
-| `01` | **Consumer Application** | `apps/web` | Design system, 29 reusable components, 8-area / 41-screen App Router UI, signature 3-panel Genie Workspace, Voice STT/TTS & Group Ordering UI |
-| `02` | **Commerce Engine** | `packages/commerce`, `apps/api` | Restaurant discovery, 9-category menus, Haversine ETA, Serializable carts, atomic confirmation-gated orders, deterministic 5-stage lifecycle simulator & group carts |
-| `03` | **AI Agent** | `packages/agent` | Multi-provider Vercel AI SDK integration, 7-component orchestrator, structured intent extraction, 7-pattern multi-turn context, 1-question clarification, Hinglish/Hindi normalizer, voice & usual-order memory |
-| `04` | **MCP Infrastructure** | `apps/mcp-server` | Official Streamable HTTP `/mcp` endpoint, stateless per-request user-bound `McpServer`, 8 typed tools, 8×9 formal JSON Schema contracts & standalone test client |
-| `05` | **Trust & Policy Engine** | `packages/policy-engine`, `packages/shared` | Deterministic dietary (`Veg ≠ Jain`), fail-closed allergen, 3-concept budget & `>₹2,000`, prompt-injection sanitization, zero-TOCTOU confirmations & 10-control production config guard |
-| `06` | **Evaluation Infrastructure** | `packages/evaluation`, `tests/` | 7-module evaluation harness (`runner`, `fixtures`, `adapters`, `assertions`, `metrics`, `reports`, `scenarios`), `40/40` official intents, `15/15` adversarial traps, 8-field failure analysis & Playwright E2E |
+|  #   | System                        | Package(s)                                  | Core Responsibility                                                                                                                                                                                             |
+| :--: | :---------------------------- | :------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01` | **Consumer Application**      | `apps/web`                                  | Design system, 29 reusable components, 8-area / 41-screen App Router UI, signature 3-panel Genie Workspace, Voice STT/TTS & Group Ordering UI                                                                   |
+| `02` | **Commerce Engine**           | `packages/commerce`, `apps/api`             | Restaurant discovery, 9-category menus, Haversine ETA, Serializable carts, atomic confirmation-gated orders, deterministic 5-stage lifecycle simulator & group carts                                            |
+| `03` | **AI Agent**                  | `packages/agent`                            | Multi-provider Vercel AI SDK integration, 7-component orchestrator, structured intent extraction, 7-pattern multi-turn context, 1-question clarification, Hinglish/Hindi normalizer, voice & usual-order memory |
+| `04` | **MCP Infrastructure**        | `apps/mcp-server`                           | Official Streamable HTTP `/mcp` endpoint, stateless per-request user-bound `McpServer`, 8 typed tools, 8×9 formal JSON Schema contracts & standalone test client                                                |
+| `05` | **Trust & Policy Engine**     | `packages/policy-engine`, `packages/shared` | Deterministic dietary (`Veg ≠ Jain`), fail-closed allergen, 3-concept budget & `>₹2,000`, prompt-injection sanitization, zero-TOCTOU confirmations & 10-control production config guard                         |
+| `06` | **Evaluation Infrastructure** | `packages/evaluation`, `tests/`             | 7-module evaluation harness (`runner`, `fixtures`, `adapters`, `assertions`, `metrics`, `reports`, `scenarios`), `40/40` official intents, `15/15` adversarial traps, 8-field failure analysis & Playwright E2E |
 
 ---
 
@@ -75,21 +75,22 @@ twiggy-genie/
 
 Full decision rationales live in [`docs/ADR-001-technology-stack.md`](ADR-001-technology-stack.md).
 
-| ADR | Decision | Key Engineering Rationale |
-| :---: | :--- | :--- |
-| **ADR-001** | **Next.js 15 + Fastify 5 + PostgreSQL 16 + Prisma 6** | Strict TypeScript end-to-end across web, REST, SSE & MCP with zero schema drift via `@twiggy/contracts` |
-| **ADR-002** | **Single Backend Trust Spine (`@twiggy/policy-engine`)** | LLM prompts and untrusted catalog text can never weaken dietary, allergen, budget, or checkout policies |
-| **ADR-003** | **Backend-Owned Expiring Single-Use `confirmationId`** | Prevents LLM hallucinated checkout approval; bound to `(userId, cartVersion, SHA-256 cartHash, total, 300s TTL)` inside Serializable PostgreSQL transactions |
-| **ADR-004** | **Deterministic Haversine ETA (`Prep + Travel`)** | Powers both API filters and displayed ETAs from one formula (`24–25 km/h` configurable speed) |
-| **ADR-005** | **Dual-Channel Auth Isolation** | Browser users authenticate via HTTP-only `twiggy_session` cookies; `/mcp` and `POST /api/eval/token` accept HS256 Bearer JWTs only |
-| **ADR-006** | **One Orchestrated 7-Component Genie Agent** | Avoids multi-agent latency/fragility while keeping clean separation of Intent, Constraints, Discovery, Ranking, Cart, Confirmation & Tracking |
-| **ADR-007** | **Persistent Node Host for `/mcp` & SSE (Never Serverless)** | Guarantees reliable long-lived Streamable HTTP `/mcp` and SSE connections (`keepAliveTimeout=65s`, `requestTimeout=0`) alongside Vercel frontend |
+|     ADR     | Decision                                                     | Key Engineering Rationale                                                                                                                                    |
+| :---------: | :----------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ADR-001** | **Next.js 15 + Fastify 5 + PostgreSQL 16 + Prisma 6**        | Strict TypeScript end-to-end across web, REST, SSE & MCP with zero schema drift via `@twiggy/contracts`                                                      |
+| **ADR-002** | **Single Backend Trust Spine (`@twiggy/policy-engine`)**     | LLM prompts and untrusted catalog text can never weaken dietary, allergen, budget, or checkout policies                                                      |
+| **ADR-003** | **Backend-Owned Expiring Single-Use `confirmationId`**       | Prevents LLM hallucinated checkout approval; bound to `(userId, cartVersion, SHA-256 cartHash, total, 300s TTL)` inside Serializable PostgreSQL transactions |
+| **ADR-004** | **Deterministic Haversine ETA (`Prep + Travel`)**            | Powers both API filters and displayed ETAs from one formula (`24–25 km/h` configurable speed)                                                                |
+| **ADR-005** | **Dual-Channel Auth Isolation**                              | Browser users authenticate via HTTP-only `twiggy_session` cookies; `/mcp` and `POST /api/eval/token` accept HS256 Bearer JWTs only                           |
+| **ADR-006** | **One Orchestrated 7-Component Genie Agent**                 | Avoids multi-agent latency/fragility while keeping clean separation of Intent, Constraints, Discovery, Ranking, Cart, Confirmation & Tracking                |
+| **ADR-007** | **Persistent Node Host for `/mcp` & SSE (Never Serverless)** | Guarantees reliable long-lived Streamable HTTP `/mcp` and SSE connections (`keepAliveTimeout=65s`, `requestTimeout=0`) alongside Vercel frontend             |
 
 ---
 
 ## 4. Genie 7-Component Orchestrated Agent Architecture
 
 Implemented inside `packages/agent/src/orchestrator/` sharing the exact `@twiggy/commerce` + `@twiggy/policy-engine` spine as Remote MCP:
+
 1. `interpretUserIntent()` — Classifies intent, detects ambiguity & explicit approval signals (`ASK_CLARIFICATION`, `ACT_WITH_TOOLS`, `REQUIRE_EXPLICIT_APPROVAL`, `REQUIRE_HIGH_VALUE_APPROVAL`).
 2. `extractOrderConstraints()` — Normalizes English/Hindi/Hinglish via `normalizeMultilingualFoodQuery()` and merges saved profile + utterance constraints monotonically (`resolveEffectiveDiet`, `resolveEffectiveAllergens`, `computeMaxSubtotalForBudget`).
 3. `orchestrateDiscovery()` — Runs `discoverRestaurants()` with safe primary-token & soft-filter fallback (never relaxing diet, allergens, budget, or open status).
@@ -101,14 +102,17 @@ Implemented inside `packages/agent/src/orchestrator/` sharing the exact `@twiggy
 ---
 
 ## 5. How Genie Decides Whether to Ask or Act (Walkthrough Q2 Preview)
+
 `packages/agent/src/orchestrator/clarificationEngine.ts` (`evaluateClarificationNeed()`) runs a deterministic 4-stage gate before invoking any mutating tool:
+
 1. **Extract Intent & Constraints:** Monotonically merges the current message with the saved safety profile and multi-turn `GenieConversationState`.
-2. **Detect Missing Necessary Decisions:** Triggers `ASK_CLARIFICATION` with **at most 1 focused question** (`questionCount <= 1`) strictly for 6 concrete triggers: `MISSING_ORDER_ID`, `MISSING_CART_REFERENCE`, `DIETARY_JAIN_VS_VEG_AMBIGUITY` (*"Would you prefer a Jain meal or a regular vegetarian meal?"*), `UNDERSPECIFIED_REQUEST`, `RESTAURANT_SWITCH_CONFLICT`, or `DISH_SAFETY_ALTERNATIVE_CHOICE`.
+2. **Detect Missing Necessary Decisions:** Triggers `ASK_CLARIFICATION` with **at most 1 focused question** (`questionCount <= 1`) strictly for 6 concrete triggers: `MISSING_ORDER_ID`, `MISSING_CART_REFERENCE`, `DIETARY_JAIN_VS_VEG_AMBIGUITY` (_"Would you prefer a Jain meal or a regular vegetarian meal?"_), `UNDERSPECIFIED_REQUEST`, `RESTAURANT_SWITCH_CONFLICT`, or `DISH_SAFETY_ALTERNATIVE_CHOICE`.
 3. **Avoid Unnecessary Questions:** Whenever sufficient constraints exist, Genie acts immediately via `@twiggy/commerce` without asking redundant follow-ups.
 4. **Zero Mutating Calls When Asking:** On `ASK_CLARIFICATION`, `runGenieTurn()` exits cleanly with `0` cart/order tool calls and renders 1-click quick-reply chips (`ClarificationPromptCard.tsx`).
 
 ---
 
 ## 6. Real-Time SSE & Production Deployment Architecture
+
 - **Live Order Tracking (`packages/commerce/src/liveOrderEventBus.ts`):** Strictly user-scoped pub/sub event bus fanning real order transitions out to `/orders/[id]`, `/genie`, `/orders`, and the global `NotificationBell` over `GET /api/orders/stream` and `GET /api/orders/:id/stream`.
 - **Deployment Topology (`packages/shared/src/deployment.ts`):** Next.js 15 on Vercel (`apps/web/vercel.json`) communicating over HTTPS with Fastify Commerce API + `/mcp` on a persistent non-root Node 22 Docker host (`Dockerfile.api`, `railway.json`, `render.yaml`) backed by TLS Neon/Supabase PostgreSQL 16 (`GET /api/ready` readiness probe).

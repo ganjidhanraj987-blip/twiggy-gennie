@@ -229,10 +229,7 @@ export function filterAndRankRestaurants(
   for (const rest of records) {
     if (effectiveCity && rest.city !== effectiveCity) continue;
     if (parsed.openOnly && !rest.isOpen) continue;
-    if (
-      parsed.cuisine &&
-      rest.cuisine.toLowerCase() !== parsed.cuisine.trim().toLowerCase()
-    ) {
+    if (parsed.cuisine && rest.cuisine.toLowerCase() !== parsed.cuisine.trim().toLowerCase()) {
       continue;
     }
     if (parsed.minRating !== undefined && rest.rating < parsed.minRating) continue;
@@ -402,7 +399,9 @@ export function filterAndRankRestaurants(
   };
 }
 
-async function loadUserDiscoveryContext(userId?: string): Promise<DiscoveryUserContext | undefined> {
+async function loadUserDiscoveryContext(
+  userId?: string,
+): Promise<DiscoveryUserContext | undefined> {
   if (!userId) return undefined;
   const profile = await prisma.userProfile.findUnique({
     where: { userId },

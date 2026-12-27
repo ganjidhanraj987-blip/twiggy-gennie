@@ -6,10 +6,7 @@ import {
   type GenieToolCommerceDeps,
   type GenieUserSafetyProfile,
 } from "@twiggy/agent";
-import {
-  GenieVoiceTurnResponseSchema,
-  type OrderPreviewView,
-} from "@twiggy/contracts";
+import { GenieVoiceTurnResponseSchema, type OrderPreviewView } from "@twiggy/contracts";
 
 describe("Phase 10 · Step 10.4 — Voice Ordering (STT / TTS + Identical Approval Workflow)", () => {
   const profile: GenieUserSafetyProfile = {

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import {
@@ -12,10 +12,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
-import type {
-  PreferenceMemorySummary,
-  PreferenceProposal,
-} from "@twiggy/contracts";
+import type { PreferenceMemorySummary, PreferenceProposal } from "@twiggy/contracts";
 
 /**
  * Step 8.7 — User-Approved Preference Memory Panel.
@@ -43,9 +40,7 @@ export function PreferenceMemoryPanel({
             <Heart className="h-3.5 w-3.5 text-[#16A34A]" />
             Step 8.7 · Preference Memory
           </span>
-          <h3 className="mt-1.5 text-sm font-bold text-zinc-900">
-            Your Confirmed Taste Profile
-          </h3>
+          <h3 className="mt-1.5 text-sm font-bold text-zinc-900">Your Confirmed Taste Profile</h3>
         </div>
         <span className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-medium text-[#14532D]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" />

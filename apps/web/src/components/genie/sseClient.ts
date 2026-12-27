@@ -1,8 +1,4 @@
-import type {
-  GenieChatMessageInput,
-  GenieSseEventType,
-  LlmTokenUsage,
-} from "@twiggy/contracts";
+import type { GenieChatMessageInput, GenieSseEventType, LlmTokenUsage } from "@twiggy/contracts";
 import { API_BASE_URL } from "../../lib/api";
 
 export interface ParsedSseFrame {
@@ -15,9 +11,7 @@ export interface ParsedSseFrame {
  * Handles arbitrarily split TCP/ReadableStream chunks and returns both complete
  * frames and the unparsed trailing buffer remainder.
  */
-export function parseSseBuffer(
-  buffer: string,
-): { frames: ParsedSseFrame[]; remainder: string } {
+export function parseSseBuffer(buffer: string): { frames: ParsedSseFrame[]; remainder: string } {
   const normalized = buffer.replace(/\r\n/g, "\n");
   const blocks = normalized.split("\n\n");
   const remainder = blocks.pop() ?? "";
@@ -54,7 +48,11 @@ export function parseSseBuffer(
 export interface StreamGenieTurnCallbacks {
   onMeta?: (meta: Record<string, unknown>) => void;
   onTextDelta?: (delta: string) => void;
-  onToolCall?: (payload: { toolCallId: string; toolName: string; args: Record<string, unknown> }) => void;
+  onToolCall?: (payload: {
+    toolCallId: string;
+    toolName: string;
+    args: Record<string, unknown>;
+  }) => void;
   onToolResult?: (payload: { toolCallId: string; toolName: string; result: unknown }) => void;
   onUsage?: (usage: LlmTokenUsage) => void;
   onDone?: (payload: Record<string, unknown>) => void;

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -14,7 +14,12 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
-import type { GroupOrderPreviewView, GroupOrderView, MenuDishItem, OrderView } from "@twiggy/contracts";
+import type {
+  GroupOrderPreviewView,
+  GroupOrderView,
+  MenuDishItem,
+  OrderView,
+} from "@twiggy/contracts";
 import { formatInr } from "../../design-system";
 import { groupOrdersApi, restaurantsApi } from "../../lib/api";
 import { useAuth } from "../auth/AuthProvider";
@@ -28,11 +33,7 @@ import { FoodBadge } from "../food/FoodBadge";
  * participant-specific PolicyEngine-validated additions, item ownership moderation,
  * and Host-Only server preview + final confirmation (+ >₹2,000 high-value attestation).
  */
-export function GroupOrderRoom({
-  initialGroup,
-}: {
-  initialGroup: GroupOrderView;
-}) {
+export function GroupOrderRoom({ initialGroup }: { initialGroup: GroupOrderView }) {
   const { user } = useAuth();
   const [group, setGroup] = useState<GroupOrderView>(initialGroup);
   const [menuDishes, setMenuDishes] = useState<MenuDishItem[]>([]);
@@ -178,7 +179,11 @@ export function GroupOrderRoom({
         </div>
       </header>
 
-      {error && <Alert variant="danger" title="Group order notice">{error}</Alert>}
+      {error && (
+        <Alert variant="danger" title="Group order notice">
+          {error}
+        </Alert>
+      )}
 
       {placedOrder && (
         <Alert variant="success" title={`Group Order ${placedOrder.id} Placed!`}>
@@ -288,7 +293,9 @@ export function GroupOrderRoom({
                         <p className="font-bold text-twiggy-charcoal">
                           {it.quantity}× {it.dishName}
                         </p>
-                        <p className="text-[11px] text-twiggy-forest">Added by {it.participantName}</p>
+                        <p className="text-[11px] text-twiggy-forest">
+                          Added by {it.participantName}
+                        </p>
                       </div>
                       <div className="flex items-center gap-2 tabular-nums">
                         <span className="font-bold">{formatInr(it.lineTotal)}</span>
@@ -349,9 +356,7 @@ export function GroupOrderRoom({
 
                 <button
                   type="button"
-                  disabled={
-                    busy || (preview.requiresHighValueConfirm && !highValueAttested)
-                  }
+                  disabled={busy || (preview.requiresHighValueConfirm && !highValueAttested)}
                   onClick={() => void handleHostConfirm()}
                   className="w-full rounded-twiggy-sm bg-twiggy-forest px-4 py-2.5 font-semibold text-white hover:bg-twiggy-forest-hover disabled:bg-slate-300"
                 >

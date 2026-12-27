@@ -17,7 +17,9 @@ export function OnboardingStepper({ currentStep, onSelectStep }: OnboardingStepp
         <span>
           Step {currentStep} of {ONBOARDING_STEPS.length}
         </span>
-        <span className="tabular-nums font-semibold text-twiggy-forest">{progressPct}% complete</span>
+        <span className="tabular-nums font-semibold text-twiggy-forest">
+          {progressPct}% complete
+        </span>
       </div>
 
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200/80">

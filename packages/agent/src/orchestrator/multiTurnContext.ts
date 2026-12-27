@@ -50,12 +50,14 @@ const CATEGORY_HINT_KEYWORDS: ReadonlyArray<{
   {
     re: /\b(starter|appetizer|snack|tikka|kebab|samosa|pakora|chaat|manchurian|roll|momos)\b/i,
     categoryMatch: /starter|snack|chaat|appetizer/i,
-    nameFallback: /tikka|kebab|samosa|pakora|chaat|manchurian|65|chilli|roll|momos|fries|soup|cutlet|vada|starter/i,
+    nameFallback:
+      /tikka|kebab|samosa|pakora|chaat|manchurian|65|chilli|roll|momos|fries|soup|cutlet|vada|starter/i,
   },
   {
     re: /\b(dessert|sweet|gulab\s+jamun|brownie|ice\s+cream|kheer|rasmalai|halwa)\b/i,
     categoryMatch: /dessert|sweet/i,
-    nameFallback: /gulab|jamun|brownie|ice\s+cream|kheer|rasmalai|halwa|cake|kulfi|jalebi|laddu|payasam/i,
+    nameFallback:
+      /gulab|jamun|brownie|ice\s+cream|kheer|rasmalai|halwa|cake|kulfi|jalebi|laddu|payasam/i,
   },
   {
     re: /\b(drink|beverage|lassi|juice|shake|coffee|tea|chai|soda|coke|cooler)\b/i,
@@ -149,7 +151,10 @@ export function resolveReferencedCartItem(
  * Extracts the ingredient or dish term being replaced in phrases like
  * "Replace paneer", "Swap the paneer dish", or "Change biryani to something else".
  */
-export function extractReplacedTerm(message: string, matchedItem?: GenieCartContextItem | null): string | null {
+export function extractReplacedTerm(
+  message: string,
+  matchedItem?: GenieCartContextItem | null,
+): string | null {
   const m = message.match(
     /\b(?:replace|swap|switch\s+out|change)\s+(?:the\s+)?([a-z][a-z\s]{2,28}?)(?:\s+(?:with|for|to|dish|item|please)|[.!?]|$)/i,
   );
@@ -160,7 +165,10 @@ export function extractReplacedTerm(message: string, matchedItem?: GenieCartCont
     }
   }
   if (matchedItem) {
-    const token = matchedItem.dishName.toLowerCase().split(/\s+/).find((w) => w.length >= 4);
+    const token = matchedItem.dishName
+      .toLowerCase()
+      .split(/\s+/)
+      .find((w) => w.length >= 4);
     return token ?? matchedItem.dishName.toLowerCase();
   }
   return null;
@@ -243,8 +251,7 @@ export function resolveMultiTurnContext(params: {
   let resolvedQuantity: number | null = c.quantity;
   const excludedRestaurantIds = [...state.excludedRestaurantIds];
   const excludedDishKeywords = [...state.excludedDishKeywords];
-  const resolvedOrderId =
-    params.explicitActiveOrderId ?? state.activeOrderId ?? null;
+  const resolvedOrderId = params.explicitActiveOrderId ?? state.activeOrderId ?? null;
   let explanation = "Processed as standalone or fresh turn.";
 
   // ── Pattern 7: "Track my order" ────────────────────────────────────────────
@@ -291,9 +298,8 @@ export function resolveMultiTurnContext(params: {
     )
   ) {
     followUpType = "ADJUST_SPICE";
-    const wantsLess = /\b(less\s+spicy|milder|not\s+(?:too|so)\s+spicy|kam\s+teekha|lower\s+spice)\b/i.test(
-      lower,
-    );
+    const wantsLess =
+      /\b(less\s+spicy|milder|not\s+(?:too|so)\s+spicy|kam\s+teekha|lower\s+spice)\b/i.test(lower);
     if (wantsLess) {
       const prevMax = carried.minSpiceLevel ?? carried.maxSpiceLevel ?? 3;
       const loweredMax = Math.max(1, Math.min(2, prevMax - 1));
@@ -305,7 +311,8 @@ export function resolveMultiTurnContext(params: {
       mergedConstraints.spicePreference = "spicy";
       mergedConstraints.minSpiceLevel = 4;
       mergedConstraints.maxSpiceLevel = null;
-      explanation = "Adjusted spice preference to spicy (minSpiceLevel=4) while preserving prior turn constraints.";
+      explanation =
+        "Adjusted spice preference to spicy (minSpiceLevel=4) while preserving prior turn constraints.";
     }
   }
   // ── Pattern 3: "Replace paneer" ────────────────────────────────────────────
@@ -372,7 +379,8 @@ export function resolveMultiTurnContext(params: {
         : (c.quantity ?? 2);
       explanation = `Resolved quantity update to "${matched.dishName}" (${matched.dishId}) -> qty=${resolvedQuantity}.`;
     } else if (state.lastFocusedDishId ?? params.explicitLastRecommendedDishId) {
-      resolvedTargetDishId = state.lastFocusedDishId ?? params.explicitLastRecommendedDishId ?? null;
+      resolvedTargetDishId =
+        state.lastFocusedDishId ?? params.explicitLastRecommendedDishId ?? null;
       resolvedTargetDishName = state.lastFocusedDishName;
       resolvedQuantity = c.quantity ?? 2;
       explanation = `Resolved quantity update to last recommended dish (${resolvedTargetDishId}) -> qty=${resolvedQuantity}.`;

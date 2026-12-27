@@ -3,7 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, Mail, Phone, User } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  Phone,
+  User,
+} from "lucide-react";
 import { SignupRequestSchema } from "@twiggy/contracts";
 import { AuthSplitShell } from "../../components/auth/AuthSplitShell";
 import { useAuth } from "../../components/auth/AuthProvider";

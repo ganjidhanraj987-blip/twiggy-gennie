@@ -7,9 +7,7 @@ import {
   type DietType,
   type EvalTokenResponse,
 } from "@twiggy/contracts";
-import {
-  withTransaction,
-} from "@twiggy/database";
+import { withTransaction } from "@twiggy/database";
 import { normalizeAllergens } from "@twiggy/shared";
 import { signAuthToken } from "./authSecurity";
 
@@ -43,9 +41,7 @@ export function prepareEvalUserProvisioning(rawInput: unknown): PreparedEvalProv
   const centroid = CITY_CENTROIDS[parsed.city];
   const normalizedAllergens = normalizeAllergens(parsed.allergens);
   const defaultBudget =
-    parsed.budget !== undefined && parsed.budget !== null
-      ? parsed.budget
-      : DEFAULT_EVAL_BUDGET_INR;
+    parsed.budget !== undefined && parsed.budget !== null ? parsed.budget : DEFAULT_EVAL_BUDGET_INR;
 
   return {
     syntheticName: `Eval Diner ${nonce.slice(0, 8)}`,

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertCircle, Clock, ShoppingBag, Store, Trash2 } from "lucide-react";
@@ -36,7 +36,9 @@ export function LiveCartPanel({
           <div>
             <h2 className="text-sm font-bold text-zinc-900">Live Cart</h2>
             <p className="text-xs text-zinc-500">
-              {isEmpty ? "Your cart updates as Genie works" : `${cart.totalUnits} item(s) · v${cart.version}`}
+              {isEmpty
+                ? "Your cart updates as Genie works"
+                : `${cart.totalUnits} item(s) · v${cart.version}`}
             </p>
           </div>
         </div>
@@ -64,7 +66,9 @@ export function LiveCartPanel({
             <div className="flex items-center justify-between border-b border-zinc-100 bg-[#FAF8F5]/70 px-5 py-3">
               <div className="flex min-w-0 items-center gap-2">
                 <Store className="h-4 w-4 shrink-0 text-[#14532D]" />
-                <span className="truncate text-sm font-semibold text-zinc-900">{cart.restaurant.name}</span>
+                <span className="truncate text-sm font-semibold text-zinc-900">
+                  {cart.restaurant.name}
+                </span>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-700 tabular-nums">
                 <Clock className="h-3 w-3 text-[#16A34A]" />

@@ -100,7 +100,10 @@ export async function orchestrateDiscovery(params: {
 
   // Safe fallback: widen ONLY soft secondary preferences (spice/rating/query), NEVER diet/allergens/openOnly!
   // Token fallback: if multi-word dishQuery (e.g. 'paneer biryani' in Pune) has 0 exact matches, try first noun while keeping all safety filters
-  const multiTokens = (c.dishQuery ?? "").trim().split(/\s+/).filter((t) => t.length >= 4);
+  const multiTokens = (c.dishQuery ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length >= 4);
   if (multiTokens.length >= 2) {
     const tokenArgs = { ...queryArgs, query: multiTokens[0], cuisine: undefined };
     const tTok = Date.now();
@@ -121,12 +124,20 @@ export async function orchestrateDiscovery(params: {
         restaurants: tokFiltered,
         totalMatched: tokFiltered.length,
         usedRelaxedSecondaryFilters: true,
-        relaxedNotes: [`Matched primary dish keyword "${multiTokens[0]}" while preserving all dietary, allergen, and budget guardrails.`],
+        relaxedNotes: [
+          `Matched primary dish keyword "${multiTokens[0]}" while preserving all dietary, allergen, and budget guardrails.`,
+        ],
       };
     }
   }
 
-  if (c.minSpiceLevel !== null || c.maxSpiceLevel !== null || c.minRating !== null || c.dishQuery !== null || c.restaurantNameHint !== null) {
+  if (
+    c.minSpiceLevel !== null ||
+    c.maxSpiceLevel !== null ||
+    c.minRating !== null ||
+    c.dishQuery !== null ||
+    c.restaurantNameHint !== null
+  ) {
     const relaxedArgs = {
       ...queryArgs,
       query: undefined,

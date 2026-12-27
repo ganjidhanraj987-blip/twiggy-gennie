@@ -60,10 +60,7 @@ export async function coordinateConfirmation(params: {
   };
 
   // Path A: User replied while a backend confirmationId is pending -> strict approval check
-  if (
-    params.interpretation.intent === "confirm_order" &&
-    params.pendingConfirmationId
-  ) {
+  if (params.interpretation.intent === "confirm_order" && params.pendingConfirmationId) {
     const res = await executeApprovedOrderPlacement({
       userId: params.userId,
       confirmationId: params.pendingConfirmationId,

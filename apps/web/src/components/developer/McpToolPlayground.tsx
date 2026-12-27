@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useMemo, useState } from "react";
 import {
@@ -27,7 +27,14 @@ const MCP_TOOL_PRESETS: readonly ToolPreset[] = [
     name: "search_restaurants",
     badge: "READ-ONLY",
     summary: "Search open kitchens by city, cuisine, diet, allergens, budget & Haversine ETA",
-    sampleArgs: { city: "Bengaluru", diet: "veg", maxBudget: 300, maxEtaMinutes: 35, openOnly: true, limit: 5 },
+    sampleArgs: {
+      city: "Bengaluru",
+      diet: "veg",
+      maxBudget: 300,
+      maxEtaMinutes: 35,
+      openOnly: true,
+      limit: 5,
+    },
   },
   {
     name: "get_menu",
@@ -126,7 +133,11 @@ export function McpToolPlayground() {
   const [executing, setExecuting] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [lastResponse, setLastResponse] = useState<unknown>(null);
-  const [lastMeta, setLastMeta] = useState<{ status: number; latencyMs: number; ok: boolean } | null>(null);
+  const [lastMeta, setLastMeta] = useState<{
+    status: number;
+    latencyMs: number;
+    ok: boolean;
+  } | null>(null);
   const [history, setHistory] = useState<PlaygroundCallRecord[]>([]);
   const [copied, setCopied] = useState(false);
 
@@ -178,7 +189,11 @@ export function McpToolPlayground() {
     }
   };
 
-  const runJsonRpc = async (method: "tools/list" | "tools/call", params: Record<string, unknown>, label: string) => {
+  const runJsonRpc = async (
+    method: "tools/list" | "tools/call",
+    params: Record<string, unknown>,
+    label: string,
+  ) => {
     setExecuting(true);
     setErrorText(null);
     const t0 = performance.now();
@@ -206,9 +221,9 @@ export function McpToolPlayground() {
       const parsed = parseStreamableHttpPayload(res.headers.get("content-type") ?? "", raw);
       const isRpcError = Boolean(
         typeof parsed === "object" &&
-          parsed !== null &&
-          ("error" in parsed ||
-            ((parsed as { result?: { isError?: boolean } }).result?.isError === true)),
+        parsed !== null &&
+        ("error" in parsed ||
+          (parsed as { result?: { isError?: boolean } }).result?.isError === true),
       );
       const ok = res.ok && !isRpcError;
 
@@ -222,7 +237,11 @@ export function McpToolPlayground() {
           httpStatus: res.status,
           ok,
           latencyMs,
-          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          }),
           responsePreview: parsed,
         },
         ...prev.slice(0, 14),
@@ -283,7 +302,10 @@ export function McpToolPlayground() {
             Calls: <strong className="text-white">{stats.total}</strong>
           </span>
           <span className="text-slate-300">
-            Errors: <strong className={stats.errors > 0 ? "text-amber-400" : "text-emerald-400"}>{stats.errors}</strong>
+            Errors:{" "}
+            <strong className={stats.errors > 0 ? "text-amber-400" : "text-emerald-400"}>
+              {stats.errors}
+            </strong>
           </span>
           <span className="text-slate-300">
             Avg: <strong className="text-cyan-300">{stats.avg}ms</strong>
@@ -297,7 +319,10 @@ export function McpToolPlayground() {
             onClick={() => void runJsonRpc("tools/list", {}, "tools/list")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-[11px] font-bold text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3 w-3 ${executing ? "animate-spin" : ""}`} aria-hidden="true" />
+            <RefreshCw
+              className={`h-3 w-3 ${executing ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
             tools/list
           </button>
         </div>
@@ -314,11 +339,15 @@ export function McpToolPlayground() {
             <select
               aria-label="Eval token diet"
               value={evalDiet}
-              onChange={(e) => setEvalDiet(e.target.value as "veg" | "jain" | "eggetarian" | "nonveg")}
+              onChange={(e) =>
+                setEvalDiet(e.target.value as "veg" | "jain" | "eggetarian" | "nonveg")
+              }
               className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200"
             >
               {DIET_TYPES.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <option key={d} value={d}>
+                  {d}
+                </option>
               ))}
             </select>
             <select
@@ -328,7 +357,9 @@ export function McpToolPlayground() {
               className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200"
             >
               {DATASET_CITIES.map((c) => (
-                <option key={c} value={c}>{c}</option>
+                <option key={c} value={c}>
+                  {c}
+                </option>
               ))}
             </select>
             <input
@@ -374,8 +405,7 @@ export function McpToolPlayground() {
         {/* Left: 8 Registered MCP Tools */}
         <div className="p-4 lg:col-span-3">
           <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            <Wrench className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-            8 MCP Tools
+            <Wrench className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />8 MCP Tools
           </p>
           <div className="space-y-1.5">
             {MCP_TOOL_PRESETS.map((tool) => {
@@ -398,7 +428,9 @@ export function McpToolPlayground() {
                   }`}
                 >
                   <span className="truncate font-semibold">{tool.name}</span>
-                  <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold ${badgeCls}`}>
+                  <span
+                    className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold ${badgeCls}`}
+                  >
                     {tool.badge}
                   </span>
                 </button>
@@ -411,7 +443,9 @@ export function McpToolPlayground() {
         <div className="flex flex-col justify-between p-4 lg:col-span-4">
           <div className="space-y-3">
             <div>
-              <span className="font-mono text-sm font-bold text-cyan-300">{currentPreset.name}</span>
+              <span className="font-mono text-sm font-bold text-cyan-300">
+                {currentPreset.name}
+              </span>
               <p className="mt-1 text-xs text-slate-400">{currentPreset.summary}</p>
             </div>
 
@@ -481,7 +515,11 @@ export function McpToolPlayground() {
                     onClick={handleCopyResponse}
                     className="inline-flex items-center gap-1 rounded border border-slate-700 px-2 py-0.5 font-mono text-[10px] text-slate-300 hover:border-cyan-400"
                   >
-                    {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                    {copied ? (
+                      <Check className="h-3 w-3 text-emerald-400" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
                     {copied ? "Copied" : "Copy"}
                   </button>
                 )}

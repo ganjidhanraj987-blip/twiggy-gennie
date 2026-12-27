@@ -198,7 +198,8 @@ export function OnboardingWizard() {
               Personalize your Twiggy Genie guardrails
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Every preference you set here is enforced in backend code across Genie Web and external MCP assistants.
+              Every preference you set here is enforced in backend code across Genie Web and
+              external MCP assistants.
             </p>
           </div>
         </div>
@@ -244,7 +245,9 @@ export function OnboardingWizard() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-twiggy-charcoal">Personal information</h2>
-                    <p className="text-sm text-slate-500">Confirm how Genie and delivery partners should address you.</p>
+                    <p className="text-sm text-slate-500">
+                      Confirm how Genie and delivery partners should address you.
+                    </p>
                   </div>
                 </div>
 
@@ -264,7 +267,10 @@ export function OnboardingWizard() {
                   </div>
                   <div>
                     <label htmlFor="onb-phone" className="block text-sm font-medium text-slate-700">
-                      Phone number <span className="text-xs font-normal text-slate-400">(for delivery updates)</span>
+                      Phone number{" "}
+                      <span className="text-xs font-normal text-slate-400">
+                        (for delivery updates)
+                      </span>
                     </label>
                     <input
                       id="onb-phone"
@@ -279,7 +285,8 @@ export function OnboardingWizard() {
 
                 {user?.email && (
                   <div className="rounded-xl bg-twiggy-cream px-4 py-3 text-xs text-slate-600">
-                    Signed in as <span className="font-semibold text-twiggy-charcoal">{user.email}</span>
+                    Signed in as{" "}
+                    <span className="font-semibold text-twiggy-charcoal">{user.email}</span>
                   </div>
                 )}
               </section>
@@ -293,9 +300,12 @@ export function OnboardingWizard() {
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-twiggy-charcoal">City & delivery location</h2>
+                    <h2 className="text-lg font-bold text-twiggy-charcoal">
+                      City & delivery location
+                    </h2>
                     <p className="text-sm text-slate-500">
-                      Powers restaurant discovery and deterministic Haversine delivery ETA calculations.
+                      Powers restaurant discovery and deterministic Haversine delivery ETA
+                      calculations.
                     </p>
                   </div>
                 </div>
@@ -325,7 +335,10 @@ export function OnboardingWizard() {
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div className="sm:col-span-2">
-                    <label htmlFor="onb-address" className="block text-sm font-medium text-slate-700">
+                    <label
+                      htmlFor="onb-address"
+                      className="block text-sm font-medium text-slate-700"
+                    >
                       Delivery street address
                     </label>
                     <input
@@ -338,8 +351,12 @@ export function OnboardingWizard() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="onb-postal" className="block text-sm font-medium text-slate-700">
-                      PIN code <span className="text-xs font-normal text-slate-400">(optional)</span>
+                    <label
+                      htmlFor="onb-postal"
+                      className="block text-sm font-medium text-slate-700"
+                    >
+                      PIN code{" "}
+                      <span className="text-xs font-normal text-slate-400">(optional)</span>
                     </label>
                     <input
                       id="onb-postal"
@@ -408,7 +425,9 @@ export function OnboardingWizard() {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-base font-bold text-twiggy-charcoal">{info.label}</span>
+                          <span className="text-base font-bold text-twiggy-charcoal">
+                            {info.label}
+                          </span>
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
                               selected
@@ -420,7 +439,9 @@ export function OnboardingWizard() {
                           </span>
                         </div>
                         <p className="mt-1.5 text-sm text-slate-600">{info.summary}</p>
-                        <p className="mt-2.5 text-xs font-medium text-twiggy-forest">{info.guardrail}</p>
+                        <p className="mt-2.5 text-xs font-medium text-twiggy-forest">
+                          {info.guardrail}
+                        </p>
                       </button>
                     );
                   })}
@@ -429,8 +450,9 @@ export function OnboardingWizard() {
                 <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-900">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-twiggy-citrus" />
                   <span>
-                    <strong>Vegetarian vs. Jain:</strong> Twiggy never assumes a vegetarian dish is Jain-friendly.
-                    Selecting <strong>Jain</strong> permits only dishes explicitly certified as Jain-friendly in the restaurant catalogue.
+                    <strong>Vegetarian vs. Jain:</strong> Twiggy never assumes a vegetarian dish is
+                    Jain-friendly. Selecting <strong>Jain</strong> permits only dishes explicitly
+                    certified as Jain-friendly in the restaurant catalogue.
                   </span>
                 </div>
               </section>
@@ -444,9 +466,12 @@ export function OnboardingWizard() {
                     <ShieldAlert className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-twiggy-charcoal">Allergens to strictly avoid</h2>
+                    <h2 className="text-lg font-bold text-twiggy-charcoal">
+                      Allergens to strictly avoid
+                    </h2>
                     <p className="text-sm text-slate-500">
-                      Select any allergens you cannot consume. Leave unselected if you have no listed food allergies.
+                      Select any allergens you cannot consume. Leave unselected if you have no
+                      listed food allergies.
                     </p>
                   </div>
                 </div>
@@ -484,8 +509,9 @@ export function OnboardingWizard() {
                 </div>
 
                 <div className="rounded-xl bg-twiggy-cream px-4 py-3 text-xs text-slate-600">
-                  <strong>Transparency guarantee:</strong> Dishes with no listed allergens in the dataset are labeled{" "}
-                  <em>&ldquo;No listed allergens in dataset&rdquo;</em> rather than claiming verified allergen-free kitchen preparation.
+                  <strong>Transparency guarantee:</strong> Dishes with no listed allergens in the
+                  dataset are labeled <em>&ldquo;No listed allergens in dataset&rdquo;</em> rather
+                  than claiming verified allergen-free kitchen preparation.
                 </div>
               </section>
             )}
@@ -498,16 +524,21 @@ export function OnboardingWizard() {
                     <IndianRupee className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-twiggy-charcoal">Default per-order budget</h2>
+                    <h2 className="text-lg font-bold text-twiggy-charcoal">
+                      Default per-order budget
+                    </h2>
                     <p className="text-sm text-slate-500">
-                      Genie uses this as your baseline spending limit unless you specify a different cap in chat.
+                      Genie uses this as your baseline spending limit unless you specify a different
+                      cap in chat.
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-6">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-medium text-slate-600">Selected default limit</span>
+                    <span className="text-sm font-medium text-slate-600">
+                      Selected default limit
+                    </span>
                     <span className="tabular-nums text-3xl font-bold text-twiggy-forest">
                       ₹{defaultBudget.toLocaleString("en-IN")}
                     </span>
@@ -542,7 +573,10 @@ export function OnboardingWizard() {
                   </div>
 
                   <div className="mt-4 max-w-xs">
-                    <label htmlFor="onb-budget-input" className="block text-xs font-medium text-slate-600">
+                    <label
+                      htmlFor="onb-budget-input"
+                      className="block text-xs font-medium text-slate-600"
+                    >
                       Or enter exact amount (₹100 – ₹50,000)
                     </label>
                     <input
@@ -560,8 +594,11 @@ export function OnboardingWizard() {
                 <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-950">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-twiggy-forest" />
                   <span>
-                    <strong>High-value purchase lock:</strong> Regardless of default budget, any order total above{" "}
-                    <strong className="tabular-nums">₹{HIGH_VALUE_ORDER_THRESHOLD_INR.toLocaleString("en-IN")}</strong>{" "}
+                    <strong>High-value purchase lock:</strong> Regardless of default budget, any
+                    order total above{" "}
+                    <strong className="tabular-nums">
+                      ₹{HIGH_VALUE_ORDER_THRESHOLD_INR.toLocaleString("en-IN")}
+                    </strong>{" "}
                     always requires renewed explicit confirmation before checkout.
                   </span>
                 </div>
@@ -576,21 +613,28 @@ export function OnboardingWizard() {
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-twiggy-charcoal">Ready to launch Twiggy Genie</h2>
+                    <h2 className="text-lg font-bold text-twiggy-charcoal">
+                      Ready to launch Twiggy Genie
+                    </h2>
                     <p className="text-sm text-slate-500">
-                      Review your dining profile below. You can update any setting anytime from Profile Settings.
+                      Review your dining profile below. You can update any setting anytime from
+                      Profile Settings.
                     </p>
                   </div>
                 </div>
 
                 <dl className="grid gap-4 rounded-2xl border border-slate-200 bg-twiggy-cream/60 p-6 sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Customer</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Customer
+                    </dt>
                     <dd className="mt-1 text-sm font-bold text-twiggy-charcoal">{name}</dd>
                     {phone && <dd className="text-xs text-slate-600">{phone}</dd>}
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Delivery Location</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Delivery Location
+                    </dt>
                     <dd className="mt-1 text-sm font-bold text-twiggy-charcoal">
                       {addressLabel} · {city}
                     </dd>
@@ -600,13 +644,17 @@ export function OnboardingWizard() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Dietary Guardrail</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Dietary Guardrail
+                    </dt>
                     <dd className="mt-1 inline-flex rounded-full bg-twiggy-mint px-3 py-0.5 text-xs font-bold text-twiggy-forest">
                       {DIET_DESCRIPTIONS[diet].label}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Allergens Blocked</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Allergens Blocked
+                    </dt>
                     <dd className="mt-1 flex flex-wrap gap-1.5">
                       {allergens.length === 0 ? (
                         <span className="text-xs text-slate-600">None selected</span>
@@ -623,7 +671,9 @@ export function OnboardingWizard() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Default Budget</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Default Budget
+                    </dt>
                     <dd className="mt-1 tabular-nums text-base font-bold text-twiggy-forest">
                       ₹{defaultBudget.toLocaleString("en-IN")}
                     </dd>
@@ -660,7 +710,11 @@ export function OnboardingWizard() {
                   disabled={submitting}
                   className="inline-flex items-center gap-2 rounded-xl bg-twiggy-forest px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                  {submitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )}
                   {submitting ? "Saving profile..." : "Save profile & open Genie"}
                 </button>
               )}

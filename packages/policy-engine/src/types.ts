@@ -115,5 +115,9 @@ export interface PolicyAuditEntry {
 
 export interface PolicyAuditSink {
   record(entry: Omit<PolicyAuditEntry, "id">): Promise<void> | void;
-  list(filter?: { userId?: string; allowed?: boolean; limit?: number }): Promise<PolicyAuditEntry[]> | PolicyAuditEntry[];
+  list(filter?: {
+    userId?: string;
+    allowed?: boolean;
+    limit?: number;
+  }): Promise<PolicyAuditEntry[]> | PolicyAuditEntry[];
 }

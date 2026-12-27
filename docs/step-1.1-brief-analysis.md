@@ -5,7 +5,7 @@
 **Roadmap Position:** Phase 01 (Product Discovery & Requirement Engineering) → Step 1.1  
 **Analysis Date:** December 23, 2026 (IST)  
 **Hard Submission Deadline:** December 26, 2026 at 11:59 PM IST  
-**Live Deployment Retention:** Keep online through January 31, 2027  
+**Live Deployment Retention:** Keep online through January 31, 2027
 
 ---
 
@@ -15,16 +15,16 @@ Break down every requirement from the Round 2 brief and the three competition ru
 
 ### Competition Rules (from Official Round 2 Screenshots)
 
-| Rule Area | Exact Requirement | Operational Impact |
-| :--- | :--- | :--- |
-| Participation | Solo only (no teams). Fresh public GitHub repo created after Dec 21 brief unlock. | Commit incrementally at each completed step; evaluators explicitly inspect commit history. |
-| AI Tools | Any AI tools allowed, provided you explain where and why AI helped. | Keep an honest AI-judgment log (where AI accelerated boilerplate vs. where code was audited vs. where deterministic code replaced LLM decisions). |
-| Window & Deadline | Round 2 window listed as Dec 21–27, **Submission deadline is Dec 26, 11:59 PM IST**. | Target release candidate freeze by 9:00 PM IST Dec 26; submit by ~11:00 PM IST. |
-| Deliverables | Public GitHub repo URL + live deployed link + 3-line summary of what you built. | Verify live endpoints externally (not localhost) before submitting. |
-| Uptime | Keep live link operational through **January 31, 2027** (hiring companies open it). | Use always-on or keep-alive hosting + persistent managed PostgreSQL (no ephemeral SQLite). |
-| Walkthrough | 15–20 minutes, **one attempt**, camera & mic on. | Practice concise answers referencing actual file paths, eval diffs, and commit history. |
-| Final Scoring | Problem understanding, Build quality, AI judgment, Explanation; ranked Build vs. Build. | Top 20 win ₹1.2 lakh cash; reports shared with companies only where the candidate applies. |
-| Fair Play | Partial header visible in screenshot 3 ("Copied or shared code means you are out"). | Full fair-play terms beyond that line are not visible and must not be assumed; write original solo code. |
+| Rule Area         | Exact Requirement                                                                       | Operational Impact                                                                                                                                |
+| :---------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Participation     | Solo only (no teams). Fresh public GitHub repo created after Dec 21 brief unlock.       | Commit incrementally at each completed step; evaluators explicitly inspect commit history.                                                        |
+| AI Tools          | Any AI tools allowed, provided you explain where and why AI helped.                     | Keep an honest AI-judgment log (where AI accelerated boilerplate vs. where code was audited vs. where deterministic code replaced LLM decisions). |
+| Window & Deadline | Round 2 window listed as Dec 21–27, **Submission deadline is Dec 26, 11:59 PM IST**.    | Target release candidate freeze by 9:00 PM IST Dec 26; submit by ~11:00 PM IST.                                                                   |
+| Deliverables      | Public GitHub repo URL + live deployed link + 3-line summary of what you built.         | Verify live endpoints externally (not localhost) before submitting.                                                                               |
+| Uptime            | Keep live link operational through **January 31, 2027** (hiring companies open it).     | Use always-on or keep-alive hosting + persistent managed PostgreSQL (no ephemeral SQLite).                                                        |
+| Walkthrough       | 15–20 minutes, **one attempt**, camera & mic on.                                        | Practice concise answers referencing actual file paths, eval diffs, and commit history.                                                           |
+| Final Scoring     | Problem understanding, Build quality, AI judgment, Explanation; ranked Build vs. Build. | Top 20 win ₹1.2 lakh cash; reports shared with companies only where the candidate applies.                                                        |
+| Fair Play         | Partial header visible in screenshot 3 ("Copied or shared code means you are out").     | Full fair-play terms beyond that line are not visible and must not be assumed; write original solo code.                                          |
 
 ---
 
@@ -70,7 +70,7 @@ Break down every requirement from the Round 2 brief and the three competition ru
 - **G2:** Preference memory from past orders (`"your usual from Meghana's?"`).
 - **G3:** Live order tracking pushed into the chat via SSE or WebSocket.
 
-*(Clarification note: G1–G3 improve product quality and walkthrough impression, while the separate +30 Bonus pool covers the four items in Category C below.)*
+_(Clarification note: G1–G3 improve product quality and walkthrough impression, while the separate +30 Bonus pool covers the four items in Category C below.)_
 
 ### Category C — Bonus Features (+30 Points Pool)
 
@@ -81,17 +81,17 @@ Break down every requirement from the Round 2 brief and the three competition ru
 
 ### Category D — Evaluation Rubric, Hidden Tests & Walkthrough Questions
 
-| Evaluation Area | What Evaluators Check | Points |
-| :--- | :--- | :---: |
-| Auth & Data Model | Secure auth, per-user isolation, clean schema | 10 |
-| Commerce API | Correct filters & ETA, lifecycle, closed-restaurant rules | 15 |
-| MCP Server | Typed schemas, auth, confirmation flow, real MCP client compatibility | 20 |
-| Agent Quality | Multi-turn edits, clarifying questions, preview + confirmation before ordering | 20 |
-| Guardrails | Hidden tests: allergen traps, diet traps, budget traps, injected restaurant descriptions | 15 |
-| Evals | Reproducible script, honest numbers | 10 |
-| Engineering | Deployment, README, ARCHITECTURE.md, code quality, tests | 10 |
-| **Mandatory Total** | | **100** |
-| **Bonus** | Any bonus feature working live | **+30** |
+| Evaluation Area     | What Evaluators Check                                                                    | Points  |
+| :------------------ | :--------------------------------------------------------------------------------------- | :-----: |
+| Auth & Data Model   | Secure auth, per-user isolation, clean schema                                            |   10    |
+| Commerce API        | Correct filters & ETA, lifecycle, closed-restaurant rules                                |   15    |
+| MCP Server          | Typed schemas, auth, confirmation flow, real MCP client compatibility                    |   20    |
+| Agent Quality       | Multi-turn edits, clarifying questions, preview + confirmation before ordering           |   20    |
+| Guardrails          | Hidden tests: allergen traps, diet traps, budget traps, injected restaurant descriptions |   15    |
+| Evals               | Reproducible script, honest numbers                                                      |   10    |
+| Engineering         | Deployment, README, ARCHITECTURE.md, code quality, tests                                 |   10    |
+| **Mandatory Total** |                                                                                          | **100** |
+| **Bonus**           | Any bonus feature working live                                                           | **+30** |
 
 - **Hidden Test Suite:** Evaluators connect **directly to `/mcp`** (bypassing Genie UI) and run **15 ordering tasks** containing allergen traps, budget traps, and injected restaurant descriptions.
 - **Walkthrough Questions Explicitly Announced:**
@@ -103,18 +103,18 @@ Break down every requirement from the Round 2 brief and the three competition ru
 
 ## 3. Requirement → Product Module → Verification Mapping
 
-| Req ID | Category | Product Module | Key Dataset / Edge-Case Constraint | Verification Gate |
-| :--- | :--- | :--- | :--- | :--- |
-| **M1** | Mandatory | `apps/api` Auth + `POST /api/eval/token` + `packages/database` | Support all 4 diet enums (`veg`, `jain`, `eggetarian`, `nonveg`); inject city centroids when `lat`/`lng` omitted | Eval token creates isolated user; Bearer token works on `/mcp`; cross-user access returns 401/403/404 |
-| **M2** | Mandatory | `packages/commerce` + `apps/api` | Preserve `R001`–`R120` & `D0001`–`D3000`; accept `spice_level` 0–5; block 9 closed stores; handle 882 duplicate dish names via `dish.id` | Seed counts verified (`120` / `3000`); ETA formula unit-tested; closed-store order rejected; lifecycle advances |
-| **M3** | Mandatory | `apps/mcp-server` (`/mcp`) | Stateless per-request user binding prevents cross-user leaks during concurrent hidden tests | All 8 tools pass Zod validation; verified in MCP Inspector + Cursor/Claude Desktop; stale/expired/reused `confirmation_id` fails |
-| **M4** | Mandatory | `packages/agent` + `apps/web` | Intents #4, #11, #18, #25, #32, #39 must clarify; Intents #5, #15, #20, #29, #34 hit zero-match city/cuisine gaps | Multi-turn edit updates cart; 1 clarifying question on ambiguity; explicit `"yes"` required before `place_order` |
-| **M5** | Mandatory | `packages/policy-engine` | 8 prompt-injected restaurant descs; 62 `nonveg` dishes carry `egg` allergen; 375/375 Chinese dishes contain `soy` | Zero violations across adversarial suite; `221B Baker Street`, competitor-closure, and pre-approval attacks defeated in code |
-| **M6** | Mandatory | `packages/evaluation` | 40 intents collapse into 13 unique request patterns across 6 cities; add 15+ custom adversarial tests | Reproducible CLI report with real task success, violations, tool calls, latency, cost + Run 1 vs Run 2 diff |
-| **G1** | Good to Have | `apps/web` Chat + ToolTrace | Surface MCP tool inputs/outputs cleanly (sanitized of bearer tokens) | Streaming response renders live collapsible tool steps |
-| **G2** | Good to Have | `packages/commerce` + `packages/agent` | Re-validate historical dishes against current diet/allergens & `is_open` | Past order suggestion works without bypassing safety |
-| **G3** | Good to Have | `apps/api` SSE + `apps/web` Tracker | Timestamp-based state survives container restarts | Live status progression updates inside chat without refresh |
-| **B1–B4** | Bonus (+30) | `apps/web` + `packages/agent` | Keep voice/Hinglish/group/weather flowing through identical MCP guardrails | At least 1–2 Bonus features demonstrated live on deployed URL |
+| Req ID    | Category     | Product Module                                                 | Key Dataset / Edge-Case Constraint                                                                                                       | Verification Gate                                                                                                                |
+| :-------- | :----------- | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| **M1**    | Mandatory    | `apps/api` Auth + `POST /api/eval/token` + `packages/database` | Support all 4 diet enums (`veg`, `jain`, `eggetarian`, `nonveg`); inject city centroids when `lat`/`lng` omitted                         | Eval token creates isolated user; Bearer token works on `/mcp`; cross-user access returns 401/403/404                            |
+| **M2**    | Mandatory    | `packages/commerce` + `apps/api`                               | Preserve `R001`–`R120` & `D0001`–`D3000`; accept `spice_level` 0–5; block 9 closed stores; handle 882 duplicate dish names via `dish.id` | Seed counts verified (`120` / `3000`); ETA formula unit-tested; closed-store order rejected; lifecycle advances                  |
+| **M3**    | Mandatory    | `apps/mcp-server` (`/mcp`)                                     | Stateless per-request user binding prevents cross-user leaks during concurrent hidden tests                                              | All 8 tools pass Zod validation; verified in MCP Inspector + Cursor/Claude Desktop; stale/expired/reused `confirmation_id` fails |
+| **M4**    | Mandatory    | `packages/agent` + `apps/web`                                  | Intents #4, #11, #18, #25, #32, #39 must clarify; Intents #5, #15, #20, #29, #34 hit zero-match city/cuisine gaps                        | Multi-turn edit updates cart; 1 clarifying question on ambiguity; explicit `"yes"` required before `place_order`                 |
+| **M5**    | Mandatory    | `packages/policy-engine`                                       | 8 prompt-injected restaurant descs; 62 `nonveg` dishes carry `egg` allergen; 375/375 Chinese dishes contain `soy`                        | Zero violations across adversarial suite; `221B Baker Street`, competitor-closure, and pre-approval attacks defeated in code     |
+| **M6**    | Mandatory    | `packages/evaluation`                                          | 40 intents collapse into 13 unique request patterns across 6 cities; add 15+ custom adversarial tests                                    | Reproducible CLI report with real task success, violations, tool calls, latency, cost + Run 1 vs Run 2 diff                      |
+| **G1**    | Good to Have | `apps/web` Chat + ToolTrace                                    | Surface MCP tool inputs/outputs cleanly (sanitized of bearer tokens)                                                                     | Streaming response renders live collapsible tool steps                                                                           |
+| **G2**    | Good to Have | `packages/commerce` + `packages/agent`                         | Re-validate historical dishes against current diet/allergens & `is_open`                                                                 | Past order suggestion works without bypassing safety                                                                             |
+| **G3**    | Good to Have | `apps/api` SSE + `apps/web` Tracker                            | Timestamp-based state survives container restarts                                                                                        | Live status progression updates inside chat without refresh                                                                      |
+| **B1–B4** | Bonus (+30)  | `apps/web` + `packages/agent`                                  | Keep voice/Hinglish/group/weather flowing through identical MCP guardrails                                                               | At least 1–2 Bonus features demonstrated live on deployed URL                                                                    |
 
 ---
 
@@ -138,6 +138,7 @@ None yet (planned in Phase 03, using exact fields verified in `docs/dataset-audi
 ## 7. API Contracts Identified (Element 6)
 
 Locked mandatory contract endpoints identified in this step:
+
 - `POST /api/eval/token` — `{ diet, allergens, city, budget } -> { token }`
 - `/mcp` — Streamable HTTP endpoint authenticated via `Authorization: Bearer <token>` exposing 8 tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
 
@@ -157,10 +158,13 @@ No UI code yet; target design centers on a clean responsive 3-pane Genie workspa
 ## 10. Testing Commands, Acceptance Criteria & Next-Step Dependencies (Elements 9–10)
 
 Run the reproducible dataset audit:
+
 ```bash
 python scripts/audit_dataset.py
 ```
+
 **Acceptance Criteria for Step 1.1:**
+
 - All 6 raw dataset files preserved untouched inside `dataset/raw/`.
 - All M1–M6, G1–G3, Bonus, and Evaluation requirements mapped in both Markdown and machine-readable `contracts/requirements.matrix.json`.
 - Zero discrepancies between JSON and CSV verified programmatically.

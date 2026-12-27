@@ -155,8 +155,7 @@ export function computeGroupParticipantSplits(params: {
   const splits = params.participants.map((p) => {
     const agg = byUser.get(p.userId) ?? { itemCount: 0, subtotalInr: 0 };
     const ratio = params.subtotalInr > 0 ? agg.subtotalInr / params.subtotalInr : 0;
-    const share =
-      agg.subtotalInr > 0 ? agg.subtotalInr + Math.floor(extraFees * ratio) : 0;
+    const share = agg.subtotalInr > 0 ? agg.subtotalInr + Math.floor(extraFees * ratio) : 0;
     return {
       userId: p.userId,
       name: p.name,
@@ -184,7 +183,9 @@ function buildGroupCartHash(rec: StoredGroupRecord): string {
     rec.items.map((it) => ({ unitPrice: it.unitPrice, quantity: it.quantity })),
   );
   const sorted = [...rec.items]
-    .sort((a, b) => `${a.participantUserId}:${a.dishId}`.localeCompare(`${b.participantUserId}:${b.dishId}`))
+    .sort((a, b) =>
+      `${a.participantUserId}:${a.dishId}`.localeCompare(`${b.participantUserId}:${b.dishId}`),
+    )
     .map((it) => ({
       dishId: `${it.participantUserId}:${it.dishId}`,
       quantity: it.quantity,
@@ -592,7 +593,9 @@ export class GroupOrderService {
     return toGroupOrderView(rec);
   }
 
-  public async listUserGroups(userId: string): Promise<{ groups: GroupOrderView[]; count: number }> {
+  public async listUserGroups(
+    userId: string,
+  ): Promise<{ groups: GroupOrderView[]; count: number }> {
     const groups: GroupOrderView[] = [];
     const nowMs = Date.now();
     for (const rec of this.byId.values()) {

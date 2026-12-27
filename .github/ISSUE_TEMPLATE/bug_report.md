@@ -5,13 +5,16 @@ labels: bug
 ---
 
 ## Original Intent / Repro Steps
+
 - User Profile (`diet`, `allergens`, `city`, `budget`):
 - Prompt or API/MCP Request:
 
 ## Expected vs. Actual Result
+
 - **Expected:**
 - **Actual:**
 
 ## Root Cause & Regression Test
+
 - Root cause:
 - Fix & regression test added:

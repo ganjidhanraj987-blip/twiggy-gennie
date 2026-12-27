@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { BookOpen, Code2, Lock, Play, Terminal } from "lucide-react";
@@ -52,11 +52,32 @@ export default function DeveloperCentrePage() {
               activeId={tab}
               onChange={setTab}
               tabs={[
-                { id: "playground", label: "Live MCP Playground", icon: <Play className="h-3.5 w-3.5" />, badge: 8 },
-                { id: "overview", label: "MCP Overview", icon: <Terminal className="h-3.5 w-3.5" /> },
-                { id: "auth", label: "Authentication & Security", icon: <Lock className="h-3.5 w-3.5" /> },
-                { id: "tools", label: "Tool & API Contracts", icon: <Code2 className="h-3.5 w-3.5" /> },
-                { id: "integrations", label: "Client Integrations", icon: <BookOpen className="h-3.5 w-3.5" /> },
+                {
+                  id: "playground",
+                  label: "Live MCP Playground",
+                  icon: <Play className="h-3.5 w-3.5" />,
+                  badge: 8,
+                },
+                {
+                  id: "overview",
+                  label: "MCP Overview",
+                  icon: <Terminal className="h-3.5 w-3.5" />,
+                },
+                {
+                  id: "auth",
+                  label: "Authentication & Security",
+                  icon: <Lock className="h-3.5 w-3.5" />,
+                },
+                {
+                  id: "tools",
+                  label: "Tool & API Contracts",
+                  icon: <Code2 className="h-3.5 w-3.5" />,
+                },
+                {
+                  id: "integrations",
+                  label: "Client Integrations",
+                  icon: <BookOpen className="h-3.5 w-3.5" />,
+                },
               ]}
             />
           </div>

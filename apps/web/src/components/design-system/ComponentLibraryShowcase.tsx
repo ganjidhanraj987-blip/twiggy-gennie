@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { Layers, Sparkles } from "lucide-react";
@@ -36,7 +36,13 @@ export function ComponentLibraryShowcase() {
   return (
     <AppShell activePath="/components" cartItemCount={2} userName="Demo User">
       <div className="space-y-8">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Design System", href: "/design-system" }, { label: "Component Library" }]} />
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Design System", href: "/design-system" },
+            { label: "Component Library" },
+          ]}
+        />
 
         <header className="rounded-twiggy-xl border border-emerald-200 bg-white p-7 shadow-card">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-twiggy-mint px-3 py-1 text-xs font-semibold text-twiggy-forest">
@@ -49,8 +55,8 @@ export function ComponentLibraryShowcase() {
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
             Every screen composes from one shared library across Layout, Navigation, Forms,
-            Feedback, Food, AI, Commerce, Orders, and Data — grounded strictly in backend
-            contracts and design-system tokens.
+            Feedback, Food, AI, Commerce, Orders, and Data — grounded strictly in backend contracts
+            and design-system tokens.
           </p>
 
           <div className="mt-4">
@@ -74,7 +80,10 @@ export function ComponentLibraryShowcase() {
           <section className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-4 rounded-card border border-slate-200 bg-white p-5 shadow-card">
               <h2 className="text-sm font-bold text-twiggy-charcoal">Forms Group</h2>
-              <Input label="Search dishes or restaurants" placeholder="e.g. spicy paneer under ₹300" />
+              <Input
+                label="Search dishes or restaurants"
+                placeholder="e.g. spicy paneer under ₹300"
+              />
               <Select
                 label="Delivery City"
                 defaultValue="Hyderabad"
@@ -84,7 +93,11 @@ export function ComponentLibraryShowcase() {
                   { value: "Mumbai", label: "Mumbai" },
                 ]}
               />
-              <Checkbox label="Open restaurants only" description="Hide kitchens outside operating hours" defaultChecked />
+              <Checkbox
+                label="Open restaurants only"
+                description="Hide kitchens outside operating hours"
+                defaultChecked
+              />
               <RadioGroup
                 name="demo-diet"
                 legend="Dietary Mode"
@@ -92,7 +105,11 @@ export function ComponentLibraryShowcase() {
                 onChange={setDietRadio}
                 options={[
                   { value: "veg", label: "Vegetarian", description: "Strict veg dishes only" },
-                  { value: "jain", label: "Jain", description: "Requires certified jainFriendly=true" },
+                  {
+                    value: "jain",
+                    label: "Jain",
+                    description: "Requires certified jainFriendly=true",
+                  },
                 ]}
               />
             </div>
@@ -180,7 +197,11 @@ export function ComponentLibraryShowcase() {
                 <Sparkles className="h-4 w-4 text-twiggy-fresh" />
                 AI Chat & Tool Trace Group
               </h2>
-              <ChatMessage role="user" content="Order something spicy under ₹300 in 30 mins, no peanuts, veg." timestamp="07:55" />
+              <ChatMessage
+                role="user"
+                content="Order something spicy under ₹300 in 30 mins, no peanuts, veg."
+                timestamp="07:55"
+              />
               <ChatMessage
                 role="assistant"
                 content="I found 3 spicy vegetarian, peanut-free options arriving within 30 minutes under ₹300."
@@ -212,12 +233,34 @@ export function ComponentLibraryShowcase() {
               rows={TWIGGY_COMPONENT_GROUPS}
               rowKey={(g) => g.id}
               columns={[
-                { key: "group", header: "Group", render: (g) => <span className="font-bold">{g.group}</span> },
-                { key: "components", header: "Canonical Components", render: (g) => <span className="font-mono text-[11px]">{g.components.join(", ")}</span> },
-                { key: "count", header: "Count", align: "right", tabular: true, render: (g) => g.components.length },
+                {
+                  key: "group",
+                  header: "Group",
+                  render: (g) => <span className="font-bold">{g.group}</span>,
+                },
+                {
+                  key: "components",
+                  header: "Canonical Components",
+                  render: (g) => (
+                    <span className="font-mono text-[11px]">{g.components.join(", ")}</span>
+                  ),
+                },
+                {
+                  key: "count",
+                  header: "Count",
+                  align: "right",
+                  tabular: true,
+                  render: (g) => g.components.length,
+                },
               ]}
             />
-            <Pagination page={page} totalPages={5} totalItems={50} pageSize={10} onPageChange={setPage} />
+            <Pagination
+              page={page}
+              totalPages={5}
+              totalItems={50}
+              pageSize={10}
+              onPageChange={setPage}
+            />
             <EmptyState
               title="No matching dishes under ₹100"
               description="Try increasing your budget or relaxing the spice filter while keeping safety guardrails active."
@@ -242,7 +285,8 @@ export function ComponentLibraryShowcase() {
         }
       >
         <p className="text-xs leading-relaxed text-slate-600">
-          Shared modal primitive used across cart confirmation, restaurant switch dialogs, and tool inspection.
+          Shared modal primitive used across cart confirmation, restaurant switch dialogs, and tool
+          inspection.
         </p>
       </Modal>
     </AppShell>

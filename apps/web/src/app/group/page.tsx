@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Plus, Users } from "lucide-react";
@@ -115,7 +115,11 @@ export default function GroupOrderingHubPage() {
               </p>
             </header>
 
-            {error && <Alert variant="danger" title="Group order notice">{error}</Alert>}
+            {error && (
+              <Alert variant="danger" title="Group order notice">
+                {error}
+              </Alert>
+            )}
 
             <div className="grid gap-6 lg:grid-cols-2">
               <form

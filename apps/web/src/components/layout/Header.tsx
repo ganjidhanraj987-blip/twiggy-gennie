@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -95,9 +95,7 @@ export function Header({
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "relative rounded-twiggy-sm px-3.5 py-2 text-xs font-semibold transition-colors",
-                  isActive
-                    ? "text-twiggy-forest"
-                    : "text-slate-600 hover:text-twiggy-charcoal",
+                  isActive ? "text-twiggy-forest" : "text-slate-600 hover:text-twiggy-charcoal",
                 )}
               >
                 {isActive && (

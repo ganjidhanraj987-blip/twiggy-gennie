@@ -56,7 +56,8 @@ export function resolveLlmRuntimeConfig(
   const fallbackChain = Array.from(new Set<LlmProviderId>([primaryProvider, ...rawFallbacks]));
 
   const parsedTemp = Number(env.LLM_TEMPERATURE ?? 0.2);
-  const temperature = Number.isFinite(parsedTemp) && parsedTemp >= 0 && parsedTemp <= 1 ? parsedTemp : 0.2;
+  const temperature =
+    Number.isFinite(parsedTemp) && parsedTemp >= 0 && parsedTemp <= 1 ? parsedTemp : 0.2;
 
   const parsedSteps = Number(env.LLM_MAX_STEPS ?? 8);
   const maxSteps =
@@ -126,16 +127,21 @@ export function createProviderLanguageModel(params: {
  * Resolves the active LanguageModelV1 from primaryProvider -> fallbackChain.
  * Throws a clean, secret-free `503 LLM_MISCONFIGURED` error if no usable API key exists.
  */
-export function resolveActiveLlmModel(options: {
-  env?: Record<string, string | undefined>;
-  providerOverride?: LlmProviderId;
-  modelOverride?: string;
-} = {}): ResolvedLlmModel {
+export function resolveActiveLlmModel(
+  options: {
+    env?: Record<string, string | undefined>;
+    providerOverride?: LlmProviderId;
+    modelOverride?: string;
+  } = {},
+): ResolvedLlmModel {
   const env = options.env ?? process.env;
   const config = resolveLlmRuntimeConfig(env);
 
   const candidates: LlmProviderId[] = options.providerOverride
-    ? [options.providerOverride, ...config.fallbackChain.filter((p) => p !== options.providerOverride)]
+    ? [
+        options.providerOverride,
+        ...config.fallbackChain.filter((p) => p !== options.providerOverride),
+      ]
     : config.fallbackChain;
 
   for (let i = 0; i < candidates.length; i++) {

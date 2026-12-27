@@ -14,8 +14,7 @@ const JWT_ISSUER = "twiggy-genie";
 const JWT_AUDIENCE = "twiggy-api";
 
 // Precomputed bcrypt hash used for constant-time comparison when an email does not exist
-const DUMMY_PASSWORD_HASH =
-  "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy";
+const DUMMY_PASSWORD_HASH = "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy";
 
 export interface AuthTokenPayload {
   userId: string;
@@ -202,7 +201,10 @@ export function assertValidCredentialChannel(
 }
 
 /** Validates an optional post-login redirect path to block open-redirect attacks. */
-export function sanitizeRedirectPath(rawNext: string | null | undefined, fallback = "/genie"): string {
+export function sanitizeRedirectPath(
+  rawNext: string | null | undefined,
+  fallback = "/genie",
+): string {
   if (!rawNext) {
     return fallback;
   }

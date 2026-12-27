@@ -23,8 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Twiggy Genie — AI-Native Food Commerce",
-  description:
-    "Discover, personalize, confirm, and track food via natural language or remote MCP.",
+  description: "Discover, personalize, confirm, and track food via natural language or remote MCP.",
 };
 
 export default function RootLayout({
@@ -48,13 +47,13 @@ export default function RootLayout({
         <TwiggyMotionProvider>
           <AuthProvider>
             <CartProvider>
-            <LiveOrderTrackingProvider>
-              <AppBootSplash />
-              <ScrollProgressBar />
-              <div id="main-content">{children}</div>
-              <AiCommandPalette />
-              <FloatingGenieOrb />
-            </LiveOrderTrackingProvider>
+              <LiveOrderTrackingProvider>
+                <AppBootSplash />
+                <ScrollProgressBar />
+                <div id="main-content">{children}</div>
+                <AiCommandPalette />
+                <FloatingGenieOrb />
+              </LiveOrderTrackingProvider>
             </CartProvider>
           </AuthProvider>
         </TwiggyMotionProvider>

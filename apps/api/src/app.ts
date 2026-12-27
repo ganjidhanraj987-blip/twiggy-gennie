@@ -98,7 +98,10 @@ export async function buildApiApp() {
     timestamp: new Date().toISOString(),
   });
 
-  const readinessHandler = async (_req: unknown, reply: { status: (code: number) => { send: (body: unknown) => unknown } }) => {
+  const readinessHandler = async (
+    _req: unknown,
+    reply: { status: (code: number) => { send: (body: unknown) => unknown } },
+  ) => {
     try {
       await prisma.$queryRaw`SELECT 1`;
       return reply.status(200).send({

@@ -36,15 +36,12 @@ export function parseDotEnvContent(content: string): Record<string, string> {
  */
 export function loadEnvFilesForProfile(
   rootDir: string,
-  profile: AppEnv = (process.env.APP_ENV as AppEnv) ?? (process.env.NODE_ENV as AppEnv) ?? "development",
+  profile: AppEnv = (process.env.APP_ENV as AppEnv) ??
+    (process.env.NODE_ENV as AppEnv) ??
+    "development",
   targetEnv: Record<string, string | undefined> = process.env,
 ): string[] {
-  const candidates = [
-    `.env.${profile}.local`,
-    `.env.${profile}`,
-    ".env.local",
-    ".env",
-  ];
+  const candidates = [`.env.${profile}.local`, `.env.${profile}`, ".env.local", ".env"];
   const loadedFiles: string[] = [];
 
   for (const filename of candidates) {

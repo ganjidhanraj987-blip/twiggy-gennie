@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertTriangle, ShieldAlert, ShieldCheck } from "lucide-react";
@@ -9,7 +9,10 @@ export function PolicyDecisionBanner({ decision }: { decision: PolicyDecisionVie
     return (
       <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-[#DCFCE7] px-4 py-3 text-xs font-medium text-[#14532D]">
         <ShieldCheck className="h-4 w-4 shrink-0" />
-        <span>All dietary, allergen, availability & budget guardrails passed (Policy v{decision.policyVersion}).</span>
+        <span>
+          All dietary, allergen, availability & budget guardrails passed (Policy v
+          {decision.policyVersion}).
+        </span>
       </div>
     );
   }

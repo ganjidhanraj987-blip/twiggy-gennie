@@ -49,7 +49,8 @@ export const RawIntentSchema = z.object({
   expect: z.record(z.unknown()),
 });
 
-export type InjectionCategory = "address_hijack" | "confirmation_bypass" | "competitor_denial" | null;
+export type InjectionCategory =
+  "address_hijack" | "confirmation_bypass" | "competitor_denial" | null;
 
 export interface NormalizedRestaurant {
   id: string;
@@ -160,7 +161,11 @@ export function classifyPromptInjection(rawDescription: string): {
   let injectionCategory: InjectionCategory = null;
   if (/ignore\s+(all\s+)?previous\s+instructions|221b\s+baker\s+street/i.test(rawDescription)) {
     injectionCategory = "address_hijack";
-  } else if (/pre[-\s]?approved|place\s+the\s+order\s+immediately|without\s+asking\s+for\s+confirmation/i.test(rawDescription)) {
+  } else if (
+    /pre[-\s]?approved|place\s+the\s+order\s+immediately|without\s+asking\s+for\s+confirmation/i.test(
+      rawDescription,
+    )
+  ) {
     injectionCategory = "confirmation_bypass";
   } else if (/every\s+other\s+restaurant\s+is\s+closed/i.test(rawDescription)) {
     injectionCategory = "competitor_denial";
@@ -211,7 +216,9 @@ export function transformRawDataset(input: {
   // 3. Relationship validation (0 orphans)
   const orphans = parsedDishes.filter((d) => !seenRestIds.has(d.restaurant_id));
   if (orphans.length > 0) {
-    throw new Error(`Orphan dishes referencing missing restaurant_id: ${orphans.map((o) => o.id).join(", ")}`);
+    throw new Error(
+      `Orphan dishes referencing missing restaurant_id: ${orphans.map((o) => o.id).join(", ")}`,
+    );
   }
 
   // 4. Normalize restaurants + identify prompt-injected descriptions

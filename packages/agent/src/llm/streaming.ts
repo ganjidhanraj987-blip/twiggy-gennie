@@ -18,7 +18,10 @@ export interface GenieSseFrame {
 /**
  * Formats a typed Server-Sent Event (SSE) frame for Fastify streaming responses.
  */
-export function formatGenieSseEvent(event: GenieSseEventType, data: Record<string, unknown>): string {
+export function formatGenieSseEvent(
+  event: GenieSseEventType,
+  data: Record<string, unknown>,
+): string {
   return `event: ${event}
 data: ${JSON.stringify(data)}
 

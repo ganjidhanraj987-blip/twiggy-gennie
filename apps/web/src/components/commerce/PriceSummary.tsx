@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { ShieldAlert, Sparkles } from "lucide-react";
@@ -26,7 +26,9 @@ export function PriceSummary({ pricing }: { pricing: CartPricingView }) {
         </div>
         <div className="flex justify-between text-zinc-600">
           <dt>Delivery Fee</dt>
-          <dd className={`font-medium tabular-nums ${pricing.freeDeliveryApplied ? "text-[#16A34A]" : "text-zinc-900"}`}>
+          <dd
+            className={`font-medium tabular-nums ${pricing.freeDeliveryApplied ? "text-[#16A34A]" : "text-zinc-900"}`}
+          >
             {pricing.freeDeliveryApplied ? "FREE" : `₹${pricing.deliveryFee}`}
           </dd>
         </div>

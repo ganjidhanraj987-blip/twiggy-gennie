@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { Check, Code2, Copy, Lock, ShieldAlert, ShieldCheck } from "lucide-react";
@@ -18,7 +18,9 @@ export function McpToolContractExplorer({
   const [selectedName, setSelectedName] = useState<McpToolName>(
     contracts[0]?.toolName ?? "search_restaurants",
   );
-  const [activeTab, setActiveTab] = useState<"params" | "schemas" | "errors" | "security">("params");
+  const [activeTab, setActiveTab] = useState<"params" | "schemas" | "errors" | "security">(
+    "params",
+  );
   const [copied, setCopied] = useState(false);
 
   const selected = contracts.find((c) => c.toolName === selectedName) ?? contracts[0]!;
@@ -51,7 +53,11 @@ export function McpToolContractExplorer({
           onClick={() => void handleCopyContract()}
           className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-[#16A34A]" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? (
+            <Check className="h-3.5 w-3.5 text-[#16A34A]" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
           {copied ? "Copied JSON" : "Copy Tool Contract"}
         </button>
       </div>
@@ -99,7 +105,10 @@ export function McpToolContractExplorer({
         <div className="mt-4 flex flex-wrap gap-1.5 border-b border-zinc-200 pb-3">
           {(
             [
-              ["params", `Parameters (${selected.requiredParameters.length} req · ${selected.optionalParameters.length} opt)`],
+              [
+                "params",
+                `Parameters (${selected.requiredParameters.length} req · ${selected.optionalParameters.length} opt)`,
+              ],
               ["schemas", "Input & Output JSON Schemas"],
               ["errors", `Possible Errors (${selected.possibleErrors.length})`],
               ["security", "Auth & Policy Validation"],
@@ -132,7 +141,10 @@ export function McpToolContractExplorer({
               ) : (
                 <ul className="mt-1.5 space-y-1.5">
                   {selected.requiredParameters.map((p) => (
-                    <li key={p.name} className="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs">
+                    <li
+                      key={p.name}
+                      className="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs"
+                    >
                       <span className="font-mono font-bold text-[#14532D]">{p.name}</span>{" "}
                       <span className="font-mono text-[11px] text-zinc-500">({p.type})</span>
                       <p className="mt-0.5 text-zinc-700">{p.description}</p>
@@ -148,7 +160,10 @@ export function McpToolContractExplorer({
               </h4>
               <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
                 {selected.optionalParameters.map((p) => (
-                  <div key={p.name} className="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs">
+                  <div
+                    key={p.name}
+                    className="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs"
+                  >
                     <span className="font-mono font-semibold text-zinc-900">{p.name}</span>{" "}
                     <span className="font-mono text-[11px] text-zinc-500">({p.type})</span>
                     <p className="mt-0.5 text-[11px] text-zinc-600">{p.description}</p>
@@ -212,11 +227,24 @@ export function McpToolContractExplorer({
                 Authorization Requirements
               </div>
               <ul className="mt-2 space-y-1 text-zinc-700">
-                <li><strong>Scheme:</strong> {selected.authorization.scheme} ({selected.authorization.algorithm})</li>
-                <li><strong>Accepted Tokens:</strong> {selected.authorization.acceptedTokenTypes.join(", ")}</li>
-                <li><strong>Browser Cookies:</strong> Rejected (401)</li>
-                <li><strong>Ownership Scope:</strong> {selected.authorization.ownershipScope}</li>
-                <li><strong>Cross-User Violation:</strong> {selected.authorization.crossUserAccessError}</li>
+                <li>
+                  <strong>Scheme:</strong> {selected.authorization.scheme} (
+                  {selected.authorization.algorithm})
+                </li>
+                <li>
+                  <strong>Accepted Tokens:</strong>{" "}
+                  {selected.authorization.acceptedTokenTypes.join(", ")}
+                </li>
+                <li>
+                  <strong>Browser Cookies:</strong> Rejected (401)
+                </li>
+                <li>
+                  <strong>Ownership Scope:</strong> {selected.authorization.ownershipScope}
+                </li>
+                <li>
+                  <strong>Cross-User Violation:</strong>{" "}
+                  {selected.authorization.crossUserAccessError}
+                </li>
               </ul>
             </div>
 

@@ -69,11 +69,15 @@ describe("Phase 07 · Step 7.1 — Remote MCP Server Setup", () => {
       testSecret,
       { algorithm: "HS256", issuer: "twiggy-genie", audience: "twiggy-api", expiresIn: "1h" },
     );
-    expect(() => verifyMcpBearerHeader(`Bearer ${sessionJwt}`, testSecret)).toThrow(/session cookies are not accepted/i);
+    expect(() => verifyMcpBearerHeader(`Bearer ${sessionJwt}`, testSecret)).toThrow(
+      /session cookies are not accepted/i,
+    );
 
     // Per-user authorization guard blocks cross-user access with 403 FORBIDDEN
     expect(() => assertMcpUserAuthorized(authUser, "user_mcp_1", "cart")).not.toThrow();
-    expect(() => assertMcpUserAuthorized(authUser, "user_other_2", "order")).toThrow(/not authorized/i);
+    expect(() => assertMcpUserAuthorized(authUser, "user_other_2", "order")).toThrow(
+      /not authorized/i,
+    );
   });
 
   it("builds MCP 2025-03-26 structured outputs (content + structuredContent) with untrusted catalog framing", () => {

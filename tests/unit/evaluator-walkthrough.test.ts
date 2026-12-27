@@ -42,8 +42,12 @@ describe("Phase 12 · Step 12.4 — Evaluator Walkthrough & 29/29 Master Sign-Of
       "utf-8",
     );
     expect(walkthroughDoc).toContain("Question 1: Why does the confirmation ID live in code?");
-    expect(walkthroughDoc).toContain("Question 2: How does your agent decide whether to ask or act?");
-    expect(walkthroughDoc).toContain("Question 3: Describe one evaluation failure and what you changed.");
+    expect(walkthroughDoc).toContain(
+      "Question 2: How does your agent decide whether to ask or act?",
+    );
+    expect(walkthroughDoc).toContain(
+      "Question 3: Describe one evaluation failure and what you changed.",
+    );
     expect(walkthroughDoc).toContain("29 / 29");
   });
 });

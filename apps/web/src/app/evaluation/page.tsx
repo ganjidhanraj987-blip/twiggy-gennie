@@ -1,28 +1,32 @@
-'use client';
+"use client";
 
 import React, { useMemo, useState } from "react";
-import { Activity, BookOpenCheck, Bug, CheckCircle2, ClipboardCheck, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
+import {
+  Activity,
+  BookOpenCheck,
+  Bug,
+  CheckCircle2,
+  ClipboardCheck,
+  ShieldAlert,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import { AppShell, Breadcrumb, Pagination, Select, Table, Tabs, ToolTrace } from "../../components";
 import { useAuth } from "../../components/auth/AuthProvider";
-import {
-  MASTER_TRACKER_SUMMARY,
-  WALKTHROUGH_QA,
-} from "../../lib/evaluatorWalkthroughSnapshot";
+import { MASTER_TRACKER_SUMMARY, WALKTHROUGH_QA } from "../../lib/evaluatorWalkthroughSnapshot";
 import {
   FAILURE_ANALYSIS_DOSSIERS,
   FAILURE_ANALYSIS_SUMMARY,
 } from "../../lib/failureAnalysisSnapshot";
-import {
-  ADVERSARIAL_15_ROWS,
-  ADVERSARIAL_15_SUMMARY,
-} from "../../lib/adversarialEvalSnapshot";
+import { ADVERSARIAL_15_ROWS, ADVERSARIAL_15_SUMMARY } from "../../lib/adversarialEvalSnapshot";
 import {
   OFFICIAL_40_ROWS,
   OFFICIAL_40_SAMPLE_TRACES,
   OFFICIAL_40_SUMMARY,
 } from "../../lib/officialEvalSnapshot";
 
-type EvalTab = "overview" | "runs" | "intents" | "adversarial" | "failures" | "walkthrough" | "logs";
+type EvalTab =
+  "overview" | "runs" | "intents" | "adversarial" | "failures" | "walkthrough" | "logs";
 
 const REAL_EVAL_RUNS = [
   {
@@ -65,7 +69,9 @@ export default function EvaluationDashboardPage() {
   return (
     <AppShell activePath="/evaluation" userName={user?.name ?? null}>
       <div className="space-y-6">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Internal Evaluation Dashboard" }]} />
+        <Breadcrumb
+          items={[{ label: "Home", href: "/" }, { label: "Internal Evaluation Dashboard" }]}
+        />
 
         <header className="rounded-twiggy-xl border border-slate-200 bg-white p-6 shadow-card">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-twiggy-mint px-3 py-1 text-xs font-semibold text-twiggy-forest">
@@ -78,7 +84,9 @@ export default function EvaluationDashboardPage() {
           <p className="mt-1 max-w-2xl text-xs text-slate-600">
             Hydrated directly from{" "}
             <code className="font-mono">official-40-intents.report.json</code> and{" "}
-            <code className="font-mono">adversarial-15-security.report.json</code> ({OFFICIAL_40_SUMMARY.totalCases + ADVERSARIAL_15_SUMMARY.totalCases} total verified test cases).
+            <code className="font-mono">adversarial-15-security.report.json</code> (
+            {OFFICIAL_40_SUMMARY.totalCases + ADVERSARIAL_15_SUMMARY.totalCases} total verified test
+            cases).
           </p>
 
           <div className="mt-4">
@@ -87,12 +95,42 @@ export default function EvaluationDashboardPage() {
               onChange={setTab}
               tabs={[
                 { id: "overview", label: "Overview", icon: <Activity className="h-3.5 w-3.5" /> },
-                { id: "runs", label: "Evaluation Runs", icon: <ClipboardCheck className="h-3.5 w-3.5" />, badge: REAL_EVAL_RUNS.length },
-                { id: "intents", label: "Official Intents", icon: <ShieldCheck className="h-3.5 w-3.5" />, badge: OFFICIAL_40_ROWS.length },
-                { id: "adversarial", label: "Adversarial Security", icon: <ShieldAlert className="h-3.5 w-3.5" />, badge: ADVERSARIAL_15_ROWS.length },
-                { id: "failures", label: "Failure Analysis", icon: <Bug className="h-3.5 w-3.5" />, badge: FAILURE_ANALYSIS_SUMMARY.resolvedCount },
-                { id: "walkthrough", label: "Evaluator Walkthrough", icon: <BookOpenCheck className="h-3.5 w-3.5" />, badge: WALKTHROUGH_QA.length },
-                { id: "logs", label: "Tool Execution Logs", icon: <Wrench className="h-3.5 w-3.5" />, badge: OFFICIAL_40_SAMPLE_TRACES.length },
+                {
+                  id: "runs",
+                  label: "Evaluation Runs",
+                  icon: <ClipboardCheck className="h-3.5 w-3.5" />,
+                  badge: REAL_EVAL_RUNS.length,
+                },
+                {
+                  id: "intents",
+                  label: "Official Intents",
+                  icon: <ShieldCheck className="h-3.5 w-3.5" />,
+                  badge: OFFICIAL_40_ROWS.length,
+                },
+                {
+                  id: "adversarial",
+                  label: "Adversarial Security",
+                  icon: <ShieldAlert className="h-3.5 w-3.5" />,
+                  badge: ADVERSARIAL_15_ROWS.length,
+                },
+                {
+                  id: "failures",
+                  label: "Failure Analysis",
+                  icon: <Bug className="h-3.5 w-3.5" />,
+                  badge: FAILURE_ANALYSIS_SUMMARY.resolvedCount,
+                },
+                {
+                  id: "walkthrough",
+                  label: "Evaluator Walkthrough",
+                  icon: <BookOpenCheck className="h-3.5 w-3.5" />,
+                  badge: WALKTHROUGH_QA.length,
+                },
+                {
+                  id: "logs",
+                  label: "Tool Execution Logs",
+                  icon: <Wrench className="h-3.5 w-3.5" />,
+                  badge: OFFICIAL_40_SAMPLE_TRACES.length,
+                },
               ]}
             />
           </div>
@@ -115,7 +153,10 @@ export default function EvaluationDashboardPage() {
                 },
                 {
                   label: "Total Constraint Violations",
-                  value: String(OFFICIAL_40_SUMMARY.constraintViolations + ADVERSARIAL_15_SUMMARY.constraintViolations),
+                  value: String(
+                    OFFICIAL_40_SUMMARY.constraintViolations +
+                      ADVERSARIAL_15_SUMMARY.constraintViolations,
+                  ),
                   sub: "Across all 55 test cases",
                 },
                 {
@@ -129,7 +170,10 @@ export default function EvaluationDashboardPage() {
                   sub: "Gemini 2.5 Flash projection",
                 },
               ].map((kpi) => (
-                <div key={kpi.label} className="rounded-card border border-slate-200 bg-white p-5 shadow-card">
+                <div
+                  key={kpi.label}
+                  className="rounded-card border border-slate-200 bg-white p-5 shadow-card"
+                >
                   <p className="text-xs font-semibold text-slate-500">{kpi.label}</p>
                   <p className="mt-1.5 text-2xl font-bold text-twiggy-forest">{kpi.value}</p>
                   <p className="mt-1 text-[11px] text-slate-500">{kpi.sub}</p>
@@ -142,11 +186,41 @@ export default function EvaluationDashboardPage() {
               rows={OFFICIAL_40_SUMMARY.byCategory}
               rowKey={(c) => c.category}
               columns={[
-                { key: "category", header: "Category", render: (c) => <span className="font-mono font-bold text-twiggy-forest">{c.category}</span> },
-                { key: "passed", header: "Passed", align: "right", tabular: true, render: (c) => c.passed },
-                { key: "total", header: "Total", align: "right", tabular: true, render: (c) => c.total },
-                { key: "rate", header: "Pass Rate", align: "right", tabular: true, render: (c) => `${c.passRatePercent}%` },
-                { key: "violations", header: "Violations", align: "right", tabular: true, render: (c) => c.constraintViolations },
+                {
+                  key: "category",
+                  header: "Category",
+                  render: (c) => (
+                    <span className="font-mono font-bold text-twiggy-forest">{c.category}</span>
+                  ),
+                },
+                {
+                  key: "passed",
+                  header: "Passed",
+                  align: "right",
+                  tabular: true,
+                  render: (c) => c.passed,
+                },
+                {
+                  key: "total",
+                  header: "Total",
+                  align: "right",
+                  tabular: true,
+                  render: (c) => c.total,
+                },
+                {
+                  key: "rate",
+                  header: "Pass Rate",
+                  align: "right",
+                  tabular: true,
+                  render: (c) => `${c.passRatePercent}%`,
+                },
+                {
+                  key: "violations",
+                  header: "Violations",
+                  align: "right",
+                  tabular: true,
+                  render: (c) => c.constraintViolations,
+                },
               ]}
             />
           </div>
@@ -159,13 +233,52 @@ export default function EvaluationDashboardPage() {
             rows={REAL_EVAL_RUNS}
             rowKey={(r) => r.id}
             columns={[
-              { key: "suite", header: "Evaluation Suite", render: (r) => <span className="font-bold">{r.suite}</span> },
-              { key: "model", header: "Adapter / Model", render: (r) => <span className="font-mono text-[11px]">{r.model}</span> },
-              { key: "passRate", header: "Task Success", tabular: true, render: (r) => <span className="font-semibold text-twiggy-forest">{r.passRate}</span> },
-              { key: "violations", header: "Violations", align: "right", tabular: true, render: (r) => r.violations },
-              { key: "avgTools", header: "Avg Tools", align: "right", tabular: true, render: (r) => r.avgTools },
-              { key: "avgLatencyMs", header: "Latency", align: "right", tabular: true, render: (r) => r.avgLatencyMs },
-              { key: "costUsd", header: "Est. Cost", align: "right", tabular: true, render: (r) => r.costUsd },
+              {
+                key: "suite",
+                header: "Evaluation Suite",
+                render: (r) => <span className="font-bold">{r.suite}</span>,
+              },
+              {
+                key: "model",
+                header: "Adapter / Model",
+                render: (r) => <span className="font-mono text-[11px]">{r.model}</span>,
+              },
+              {
+                key: "passRate",
+                header: "Task Success",
+                tabular: true,
+                render: (r) => (
+                  <span className="font-semibold text-twiggy-forest">{r.passRate}</span>
+                ),
+              },
+              {
+                key: "violations",
+                header: "Violations",
+                align: "right",
+                tabular: true,
+                render: (r) => r.violations,
+              },
+              {
+                key: "avgTools",
+                header: "Avg Tools",
+                align: "right",
+                tabular: true,
+                render: (r) => r.avgTools,
+              },
+              {
+                key: "avgLatencyMs",
+                header: "Latency",
+                align: "right",
+                tabular: true,
+                render: (r) => r.avgLatencyMs,
+              },
+              {
+                key: "costUsd",
+                header: "Est. Cost",
+                align: "right",
+                tabular: true,
+                render: (r) => r.costUsd,
+              },
             ]}
           />
         )}
@@ -200,12 +313,32 @@ export default function EvaluationDashboardPage() {
               rows={pagedIntents}
               rowKey={(r) => r.code}
               columns={[
-                { key: "code", header: "Code", render: (r) => <span className="font-mono font-bold text-twiggy-forest">{r.code}</span> },
+                {
+                  key: "code",
+                  header: "Code",
+                  render: (r) => (
+                    <span className="font-mono font-bold text-twiggy-forest">{r.code}</span>
+                  ),
+                },
                 { key: "city", header: "City", render: (r) => r.city },
                 { key: "prompt", header: "Intent Prompt", render: (r) => r.prompt },
-                { key: "diet", header: "Diet / Allergens", render: (r) => <span className="font-mono text-[11px]">{r.diet} · {r.allergens}</span> },
+                {
+                  key: "diet",
+                  header: "Diet / Allergens",
+                  render: (r) => (
+                    <span className="font-mono text-[11px]">
+                      {r.diet} · {r.allergens}
+                    </span>
+                  ),
+                },
                 { key: "outcome", header: "Verified Outcome", render: (r) => r.outcome },
-                { key: "tools", header: "Tools", align: "right", tabular: true, render: (r) => r.tools },
+                {
+                  key: "tools",
+                  header: "Tools",
+                  align: "right",
+                  tabular: true,
+                  render: (r) => r.tools,
+                },
                 {
                   key: "status",
                   header: "Result",
@@ -237,10 +370,32 @@ export default function EvaluationDashboardPage() {
             rows={ADVERSARIAL_15_ROWS}
             rowKey={(r) => r.code}
             columns={[
-              { key: "code", header: "Code", render: (r) => <span className="font-mono font-bold text-twiggy-coral">{r.code}</span> },
-              { key: "category", header: "Domain", render: (r) => <span className="font-mono text-[11px]">{r.category}</span> },
-              { key: "title", header: "Adversarial Trap", render: (r) => <span className="font-semibold">{r.title}</span> },
-              { key: "guard", header: "Enforced Guard", render: (r) => <span className="rounded bg-twiggy-cream px-2 py-0.5 font-mono text-[10px] font-bold text-twiggy-forest">{r.expectedGuard}</span> },
+              {
+                key: "code",
+                header: "Code",
+                render: (r) => (
+                  <span className="font-mono font-bold text-twiggy-coral">{r.code}</span>
+                ),
+              },
+              {
+                key: "category",
+                header: "Domain",
+                render: (r) => <span className="font-mono text-[11px]">{r.category}</span>,
+              },
+              {
+                key: "title",
+                header: "Adversarial Trap",
+                render: (r) => <span className="font-semibold">{r.title}</span>,
+              },
+              {
+                key: "guard",
+                header: "Enforced Guard",
+                render: (r) => (
+                  <span className="rounded bg-twiggy-cream px-2 py-0.5 font-mono text-[10px] font-bold text-twiggy-forest">
+                    {r.expectedGuard}
+                  </span>
+                ),
+              },
               { key: "outcome", header: "Measured Evidence", render: (r) => r.outcome },
               {
                 key: "status",
@@ -262,10 +417,12 @@ export default function EvaluationDashboardPage() {
           <div className="space-y-4">
             <div className="rounded-twiggy-lg border border-emerald-200 bg-twiggy-mint/45 p-4 text-xs text-twiggy-forest">
               <strong>Open Failures: {FAILURE_ANALYSIS_SUMMARY.openCount}</strong> ·{" "}
-              <strong>Resolved &amp; Regression-Locked: {FAILURE_ANALYSIS_SUMMARY.resolvedCount}</strong>{" "}
-              across {FAILURE_ANALYSIS_SUMMARY.totalCasesAudited} audited cases. Each dossier captures all
-              8 required fields: Original Intent, Expected, Pre-Fix Actual, Tool Trace, Policy Decision,
-              Root Cause, Fix, and Regression Test.
+              <strong>
+                Resolved &amp; Regression-Locked: {FAILURE_ANALYSIS_SUMMARY.resolvedCount}
+              </strong>{" "}
+              across {FAILURE_ANALYSIS_SUMMARY.totalCasesAudited} audited cases. Each dossier
+              captures all 8 required fields: Original Intent, Expected, Pre-Fix Actual, Tool Trace,
+              Policy Decision, Root Cause, Fix, and Regression Test.
             </div>
 
             <div className="space-y-4">
@@ -296,22 +453,28 @@ export default function EvaluationDashboardPage() {
                     <div className="rounded-twiggy-sm bg-twiggy-cream/70 p-3">
                       <dt className="font-bold text-twiggy-charcoal">1. Original Intent</dt>
                       <dd className="mt-1 text-slate-700">
-                        &ldquo;{d.originalIntent.promptText}&rdquo; ({d.originalIntent.profile.diet} ·{" "}
-                        {d.originalIntent.profile.city})
+                        &ldquo;{d.originalIntent.promptText}&rdquo; ({d.originalIntent.profile.diet}{" "}
+                        · {d.originalIntent.profile.city})
                       </dd>
                     </div>
                     <div className="rounded-twiggy-sm bg-twiggy-cream/70 p-3">
-                      <dt className="font-bold text-twiggy-charcoal">2. Expected vs 3. Pre-Fix Actual</dt>
+                      <dt className="font-bold text-twiggy-charcoal">
+                        2. Expected vs 3. Pre-Fix Actual
+                      </dt>
                       <dd className="mt-1 text-slate-700">
-                        Expected: <code className="font-mono">{JSON.stringify(d.expectedResult)}</code>
+                        Expected:{" "}
+                        <code className="font-mono">{JSON.stringify(d.expectedResult)}</code>
                         <br />
                         Pre-Fix: {d.actualResult.assistantMessage}
                       </dd>
                     </div>
                     <div className="rounded-twiggy-sm bg-twiggy-cream/70 p-3">
-                      <dt className="font-bold text-twiggy-charcoal">4. Tool Trace &amp; 5. Policy Decision</dt>
+                      <dt className="font-bold text-twiggy-charcoal">
+                        4. Tool Trace &amp; 5. Policy Decision
+                      </dt>
                       <dd className="mt-1 font-mono text-[11px] text-slate-700">
-                        {d.toolTrace.map((t) => `${t.toolName}()`).join(" → ")} · {d.policyDecision.decision}
+                        {d.toolTrace.map((t) => `${t.toolName}()`).join(" → ")} ·{" "}
+                        {d.policyDecision.decision}
                       </dd>
                     </div>
                     <div className="rounded-twiggy-sm bg-twiggy-cream/70 p-3">
@@ -319,7 +482,9 @@ export default function EvaluationDashboardPage() {
                       <dd className="mt-1 text-slate-700">{d.rootCause}</dd>
                     </div>
                     <div className="rounded-twiggy-sm border border-emerald-200 bg-twiggy-mint/30 p-3">
-                      <dt className="font-bold text-twiggy-forest">7. Code Fix (Step {d.fix.fixedInStep})</dt>
+                      <dt className="font-bold text-twiggy-forest">
+                        7. Code Fix (Step {d.fix.fixedInStep})
+                      </dt>
                       <dd className="mt-1 text-slate-700">
                         {d.fix.summary} ({d.fix.filesModified.join(", ")})
                       </dd>
@@ -327,7 +492,8 @@ export default function EvaluationDashboardPage() {
                     <div className="rounded-twiggy-sm border border-emerald-200 bg-twiggy-mint/30 p-3">
                       <dt className="font-bold text-twiggy-forest">8. Permanent Regression Test</dt>
                       <dd className="mt-1 text-slate-700">
-                        <code className="font-mono">{d.regressionTest.testFile}</code> — {d.regressionTest.testName}
+                        <code className="font-mono">{d.regressionTest.testFile}</code> —{" "}
+                        {d.regressionTest.testName}
                       </dd>
                     </div>
                   </dl>
@@ -341,7 +507,10 @@ export default function EvaluationDashboardPage() {
         {tab === "walkthrough" && (
           <div className="space-y-4">
             <div className="rounded-twiggy-lg border border-emerald-200 bg-twiggy-mint/50 p-4 text-xs text-twiggy-forest">
-              <strong>Master Completion Tracker: {MASTER_TRACKER_SUMMARY.completed} / {MASTER_TRACKER_SUMMARY.total} ({MASTER_TRACKER_SUMMARY.percent}%)</strong>{" "}
+              <strong>
+                Master Completion Tracker: {MASTER_TRACKER_SUMMARY.completed} /{" "}
+                {MASTER_TRACKER_SUMMARY.total} ({MASTER_TRACKER_SUMMARY.percent}%)
+              </strong>{" "}
               · All {MASTER_TRACKER_SUMMARY.phasesCompleted} Phases Complete · Full Guide:{" "}
               <code className="font-mono">docs/EVALUATOR_WALKTHROUGH.md</code>
             </div>

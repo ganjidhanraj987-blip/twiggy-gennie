@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -21,12 +21,42 @@ import { dishesApi, type CatalogDishItem } from "../../lib/api";
 import { TwiggyImage } from "../media/TwiggyImage";
 
 const QUICK_ROUTES = [
-  { label: "Open Genie AI Workspace", href: "/genie", desc: "Multimodal chat, voice, Hinglish & live cart", icon: Bot },
-  { label: "Browse All 3,000 Dishes", href: "/dishes", desc: "Real food photos, filters & instant add", icon: UtensilsCrossed },
-  { label: "Explore 120 Kitchens", href: "/restaurants", desc: "6 Indian cities with deterministic ETA", icon: Compass },
-  { label: "Start Group Ordering Room", href: "/group", desc: "Share invite link & split cart bills", icon: Users },
-  { label: "MCP Inspector Playground", href: "/developer", desc: "Live 8-tool Streamable HTTP workbench", icon: Code2 },
-  { label: "Admin Operations Console", href: "/admin", desc: "KPIs, kitchen toggles & live simulator", icon: LayoutDashboard },
+  {
+    label: "Open Genie AI Workspace",
+    href: "/genie",
+    desc: "Multimodal chat, voice, Hinglish & live cart",
+    icon: Bot,
+  },
+  {
+    label: "Browse All 3,000 Dishes",
+    href: "/dishes",
+    desc: "Real food photos, filters & instant add",
+    icon: UtensilsCrossed,
+  },
+  {
+    label: "Explore 120 Kitchens",
+    href: "/restaurants",
+    desc: "6 Indian cities with deterministic ETA",
+    icon: Compass,
+  },
+  {
+    label: "Start Group Ordering Room",
+    href: "/group",
+    desc: "Share invite link & split cart bills",
+    icon: Users,
+  },
+  {
+    label: "MCP Inspector Playground",
+    href: "/developer",
+    desc: "Live 8-tool Streamable HTTP workbench",
+    icon: Code2,
+  },
+  {
+    label: "Admin Operations Console",
+    href: "/admin",
+    desc: "KPIs, kitchen toggles & live simulator",
+    icon: LayoutDashboard,
+  },
 ] as const;
 
 const AI_STARTER_INTENTS = [
@@ -76,7 +106,10 @@ export function AiCommandPalette() {
         .then((res) => {
           const seenPalette = new Set<string>();
           const unique = res.dishes.filter((d) => {
-            const base = d.name.replace(/\s*\((regular|large|combo|special)\)\s*$/i, "").trim().toLowerCase();
+            const base = d.name
+              .replace(/\s*\((regular|large|combo|special)\)\s*$/i, "")
+              .trim()
+              .toLowerCase();
             const key = `${d.restaurant.id}::${base}`;
             if (seenPalette.has(key)) return false;
             seenPalette.add(key);
@@ -205,7 +238,8 @@ export function AiCommandPalette() {
                   ) : (
                     !searching && (
                       <p className="rounded-twiggy-sm border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs text-slate-400">
-                        Press Enter to let Genie AI understand and search for &ldquo;{query.trim()}&rdquo;.
+                        Press Enter to let Genie AI understand and search for &ldquo;{query.trim()}
+                        &rdquo;.
                       </p>
                     )
                   )}
@@ -225,7 +259,10 @@ export function AiCommandPalette() {
                       className="flex items-center justify-between gap-2 rounded-twiggy-sm border border-slate-800 bg-slate-900/65 px-3 py-2 text-left text-xs text-slate-200 transition hover:border-emerald-400/50 hover:bg-slate-800"
                     >
                       <span className="truncate">{prompt}</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 text-emerald-400"
+                        aria-hidden="true"
+                      />
                     </button>
                   ))}
                 </div>

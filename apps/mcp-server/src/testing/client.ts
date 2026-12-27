@@ -194,11 +194,13 @@ export class TwiggyMcpTestClient {
    *   1. search_restaurants  2. get_menu         3. add_to_cart     4. view_cart
    *   5. preview_order       6. place_order      7. track_order     8. cancel_order
    */
-  public async runSmokeJourney(options: {
-    city?: DatasetCity;
-    maxBudget?: number;
-    skipCancel?: boolean;
-  } = {}): Promise<McpSmokeJourneyReport> {
+  public async runSmokeJourney(
+    options: {
+      city?: DatasetCity;
+      maxBudget?: number;
+      skipCancel?: boolean;
+    } = {},
+  ): Promise<McpSmokeJourneyReport> {
     const journeyStart = Date.now();
     const steps: McpSmokeStepReport[] = [];
 

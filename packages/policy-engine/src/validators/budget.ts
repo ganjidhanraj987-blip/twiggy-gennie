@@ -22,10 +22,7 @@ export interface BudgetValidationOptions {
 }
 
 export interface BudgetTierAssessment {
-  concept:
-    | "DEFAULT_PROFILE_BUDGET"
-    | "REQUESTED_SESSION_BUDGET"
-    | "HARD_HIGH_VALUE_THRESHOLD";
+  concept: "DEFAULT_PROFILE_BUDGET" | "REQUESTED_SESSION_BUDGET" | "HARD_HIGH_VALUE_THRESHOLD";
   limitInr: number | null;
   exceeded: boolean;
   overByInr: number;
@@ -218,8 +215,7 @@ export function validateBudget(
   const reqLimit = options.requestedBudget;
   const exceedsRequestedBudget = reqLimit !== undefined && totalInr > reqLimit;
   const overRequestedByInr = exceedsRequestedBudget ? totalInr - reqLimit! : 0;
-  const remainingRequestedInr =
-    reqLimit !== undefined ? Math.max(0, reqLimit - totalInr) : null;
+  const remainingRequestedInr = reqLimit !== undefined ? Math.max(0, reqLimit - totalInr) : null;
   const overrideConfirmed = Boolean(options.budgetOverrideConfirmed);
   const requiresBudgetOverrideConfirm = exceedsRequestedBudget && !overrideConfirmed;
   let reqBlocking = false;

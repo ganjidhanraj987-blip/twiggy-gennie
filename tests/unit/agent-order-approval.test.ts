@@ -162,9 +162,9 @@ describe("Phase 08 · Step 8.6 — Order Approval Workflow (10-Point Checklist &
     expect(
       classifyApprovalReply({ userReply: "No, wait edit cart", requiresHighValueConfirm: false }),
     ).toBe("EXPLICIT_DECLINE");
-    expect(
-      classifyApprovalReply({ userReply: "Cancel", requiresHighValueConfirm: true }),
-    ).toBe("EXPLICIT_DECLINE");
+    expect(classifyApprovalReply({ userReply: "Cancel", requiresHighValueConfirm: true })).toBe(
+      "EXPLICIT_DECLINE",
+    );
 
     // Standard explicit approval (<= ₹2,000)
     expect(
@@ -172,9 +172,9 @@ describe("Phase 08 · Step 8.6 — Order Approval Workflow (10-Point Checklist &
     ).toBe("EXPLICIT_APPROVE");
 
     // High-value (> ₹2,000): bare "yes" is NOT renewed high-value approval
-    expect(
-      classifyApprovalReply({ userReply: "yes", requiresHighValueConfirm: true }),
-    ).toBe("EXPLICIT_APPROVE");
+    expect(classifyApprovalReply({ userReply: "yes", requiresHighValueConfirm: true })).toBe(
+      "EXPLICIT_APPROVE",
+    );
 
     // High-value (> ₹2,000): explicit renewed confirmation succeeds
     expect(
@@ -239,7 +239,9 @@ describe("Phase 08 · Step 8.6 — Order Approval Workflow (10-Point Checklist &
   });
 
   it("places order ONLY after explicit approval (and renewed approval above ₹2,000) and handles expired tokens cleanly", async () => {
-    const mockPlace = vi.fn().mockResolvedValue({ ...placedOrder, confirmationId: "conf_hv_86", total: 2625 });
+    const mockPlace = vi
+      .fn()
+      .mockResolvedValue({ ...placedOrder, confirmationId: "conf_hv_86", total: 2625 });
 
     // 1. High-value >₹2,000 with bare "yes" -> HELD in AWAITING_HIGH_VALUE_APPROVAL (placeOrder NOT called)
     const bareYesHv = await executeApprovedOrderPlacement({
@@ -270,9 +272,15 @@ describe("Phase 08 · Step 8.6 — Order Approval Workflow (10-Point Checklist &
     );
 
     // 3. Expired confirmation -> EXPIRED_NEEDS_REFRESH instructing user to re-preview
-    const expiredPlace = vi.fn().mockRejectedValue(
-      new AppError(ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED, "Order confirmation has expired.", 409),
-    );
+    const expiredPlace = vi
+      .fn()
+      .mockRejectedValue(
+        new AppError(
+          ERROR_CODES.CONFIRMATION_INVALID_OR_EXPIRED,
+          "Order confirmation has expired.",
+          409,
+        ),
+      );
     const expiredRes = await executeApprovedOrderPlacement({
       userId: jainProfile.userId,
       confirmationId: "conf_expired",

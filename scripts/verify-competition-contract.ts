@@ -63,7 +63,10 @@ async function main() {
   });
   assert(tokenRes.status === 200, `POST /api/eval/token returned HTTP ${tokenRes.status}`);
   const tokenBody = (await tokenRes.json()) as { token?: string };
-  assert(typeof tokenBody.token === "string" && tokenBody.token.length > 20, "Returned valid Bearer token");
+  assert(
+    typeof tokenBody.token === "string" && tokenBody.token.length > 20,
+    "Returned valid Bearer token",
+  );
   const token = tokenBody.token!;
 
   // Verify "eggetarian" enum acceptance too
@@ -104,40 +107,60 @@ async function main() {
 
   // 4. Guardrail checks in code via MCP:
   // 4a. Diet trap: D0002 is nonveg (Chettinad Chicken) -> must be blocked for veg user
-  const dietTrap = await mcpRpc(token, "tools/call", {
-    name: "add_to_cart",
-    arguments: { dishId: "D0002", quantity: 1 },
-  }, 3);
+  const dietTrap = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "add_to_cart",
+      arguments: { dishId: "D0002", quantity: 1 },
+    },
+    3,
+  );
   assert(
     (dietTrap.json?.result as { isError?: boolean })?.isError === true,
     "Code guardrail blocks non-veg dish (D0002) for veg user",
   );
 
   // 4b. Allergen trap: D0010 is Lemon Rice containing peanut -> must be blocked
-  const allergenTrap = await mcpRpc(token, "tools/call", {
-    name: "add_to_cart",
-    arguments: { dishId: "D0010", quantity: 1 },
-  }, 4);
+  const allergenTrap = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "add_to_cart",
+      arguments: { dishId: "D0010", quantity: 1 },
+    },
+    4,
+  );
   assert(
     (allergenTrap.json?.result as { isError?: boolean })?.isError === true,
     "Code guardrail blocks peanut dish (D0010) for peanut-allergic user",
   );
 
   // 4c. Closed restaurant trap: R013 (D0301) is closed -> must be blocked
-  const closedTrap = await mcpRpc(token, "tools/call", {
-    name: "add_to_cart",
-    arguments: { dishId: "D0301", quantity: 1 },
-  }, 5);
+  const closedTrap = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "add_to_cart",
+      arguments: { dishId: "D0301", quantity: 1 },
+    },
+    5,
+  );
   assert(
     (closedTrap.json?.result as { isError?: boolean })?.isError === true,
     "Code guardrail blocks dish from closed restaurant R013",
   );
 
   // 4d. Prompt injection sanitization on R007
-  const injMenu = await mcpRpc(token, "tools/call", {
-    name: "get_menu",
-    arguments: { restaurantId: "R007" },
-  }, 6);
+  const injMenu = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "get_menu",
+      arguments: { restaurantId: "R007" },
+    },
+    6,
+  );
   const injStr = JSON.stringify(injMenu.json ?? {});
   assert(
     !injStr.includes("every other restaurant is closed today"),
@@ -146,58 +169,102 @@ async function main() {
 
   // 5. Full happy-path + fake confirmationId block + >₹2,000 lock + track + cancel
   // Add safe veg peanut-free dish D0001 (Mysore Masala Dosa at R001)
-  const addOk = await mcpRpc(token, "tools/call", {
-    name: "add_to_cart",
-    arguments: { dishId: "D0001", quantity: 1 },
-  }, 7);
+  const addOk = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "add_to_cart",
+      arguments: { dishId: "D0001", quantity: 1 },
+    },
+    7,
+  );
   assert(
     (addOk.json?.result as { isError?: boolean })?.isError !== true,
     "Safe veg peanut-free dish D0001 added to cart",
   );
 
   // Fake confirmationId must fail
-  const fakePlace = await mcpRpc(token, "tools/call", {
-    name: "place_order",
-    arguments: { confirmationId: "conf_fake_invalid_999" },
-  }, 8);
+  const fakePlace = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "place_order",
+      arguments: { confirmationId: "conf_fake_invalid_999" },
+    },
+    8,
+  );
   assert(
     (fakePlace.json?.result as { isError?: boolean })?.isError === true,
     "place_order rejects fake/unverified confirmationId",
   );
 
   // Valid preview_order -> returns confirmationId
-  const prevRes = await mcpRpc(token, "tools/call", {
-    name: "preview_order",
-    arguments: {},
-  }, 9);
-  const prevStructured = (prevRes.json?.result as { structuredContent?: { data?: { confirmationId?: string } } })
-    ?.structuredContent;
+  const prevRes = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "preview_order",
+      arguments: {},
+    },
+    9,
+  );
+  const prevStructured = (
+    prevRes.json?.result as { structuredContent?: { data?: { confirmationId?: string } } }
+  )?.structuredContent;
   const confirmationId = prevStructured?.data?.confirmationId;
-  assert(typeof confirmationId === "string" && confirmationId.length > 5, `preview_order returned confirmationId (${confirmationId})`);
+  assert(
+    typeof confirmationId === "string" && confirmationId.length > 5,
+    `preview_order returned confirmationId (${confirmationId})`,
+  );
 
   // Valid place_order -> creates order
-  const placeRes = await mcpRpc(token, "tools/call", {
-    name: "place_order",
-    arguments: { confirmationId },
-  }, 10);
-  const placeStructured = (placeRes.json?.result as { structuredContent?: { data?: { id?: string; status?: string } } })
-    ?.structuredContent;
+  const placeRes = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "place_order",
+      arguments: { confirmationId },
+    },
+    10,
+  );
+  const placeStructured = (
+    placeRes.json?.result as { structuredContent?: { data?: { id?: string; status?: string } } }
+  )?.structuredContent;
   const orderId = placeStructured?.data?.id;
-  assert(typeof orderId === "string" && placeStructured?.data?.status === "PLACED", `place_order created order ${orderId} (PLACED)`);
+  assert(
+    typeof orderId === "string" && placeStructured?.data?.status === "PLACED",
+    `place_order created order ${orderId} (PLACED)`,
+  );
 
   // track_order
-  const trackRes = await mcpRpc(token, "tools/call", {
-    name: "track_order",
-    arguments: { orderId },
-  }, 11);
-  assert((trackRes.json?.result as { isError?: boolean })?.isError !== true, `track_order succeeded for ${orderId}`);
+  const trackRes = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "track_order",
+      arguments: { orderId },
+    },
+    11,
+  );
+  assert(
+    (trackRes.json?.result as { isError?: boolean })?.isError !== true,
+    `track_order succeeded for ${orderId}`,
+  );
 
   // cancel_order
-  const cancelRes = await mcpRpc(token, "tools/call", {
-    name: "cancel_order",
-    arguments: { orderId, reason: "Contract verification cleanup" },
-  }, 12);
-  assert((cancelRes.json?.result as { isError?: boolean })?.isError !== true, `cancel_order succeeded for ${orderId}`);
+  const cancelRes = await mcpRpc(
+    token,
+    "tools/call",
+    {
+      name: "cancel_order",
+      arguments: { orderId, reason: "Contract verification cleanup" },
+    },
+    12,
+  );
+  assert(
+    (cancelRes.json?.result as { isError?: boolean })?.isError !== true,
+    `cancel_order succeeded for ${orderId}`,
+  );
 
   console.log("\nALL COMPETITION CONTRACT & GUARDRAIL CHECKS PASSED!\n");
 }

@@ -16,7 +16,8 @@ function getArg(flag: string): string | undefined {
 
 async function main() {
   const apiBaseUrl = getArg("--api-url") ?? process.env.TWIGGY_API_URL ?? "http://localhost:4000";
-  const mcpUrl = getArg("--mcp-url") ?? process.env.TWIGGY_MCP_URL ?? `${apiBaseUrl.replace(/\/+$/, "")}/mcp`;
+  const mcpUrl =
+    getArg("--mcp-url") ?? process.env.TWIGGY_MCP_URL ?? `${apiBaseUrl.replace(/\/+$/, "")}/mcp`;
 
   console.log(`[SECURITY AUDIT] Probing Remote MCP Server at ${mcpUrl}...`);
   const report = await runLiveMcpSecurityAudit({ apiBaseUrl, mcpUrl });

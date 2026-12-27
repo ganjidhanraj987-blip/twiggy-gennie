@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { ChevronRight, Receipt, XCircle } from "lucide-react";

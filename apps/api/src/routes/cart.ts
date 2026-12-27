@@ -59,6 +59,10 @@ export async function registerCartRoutes(app: FastifyInstance): Promise<void> {
     app.patch(`${prefix}/items/:id`, { preHandler: [requireAuth] }, handleUpdateCartItem);
     app.delete(`${prefix}/items/:id`, { preHandler: [requireAuth] }, handleRemoveCartItem);
     app.post(`${prefix}/validate`, { preHandler: [requireAuth] }, handleValidateCart);
-    app.post(`${prefix}/prune-incompatible`, { preHandler: [requireAuth] }, handlePruneIncompatibleCart);
+    app.post(
+      `${prefix}/prune-incompatible`,
+      { preHandler: [requireAuth] },
+      handlePruneIncompatibleCart,
+    );
   }
 }

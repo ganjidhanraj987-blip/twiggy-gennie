@@ -7,6 +7,7 @@
 ---
 
 ## 1. Conventions, Headers & Rate-Limit Tiers
+
 - **Correlation & Versioning:** Every response includes `x-correlation-id` and `X-API-Version: 1`.
 - **Error Envelope:** `{ "error": { "code": "<ERROR_CODE>", "message": "...", "correlationId": "...", "details"?: { ... } } }` (production 5xx stack details are masked behind `INTERNAL_ERROR`).
 - **5-Tier Rate Limiting (`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `Retry-After`):**
@@ -19,30 +20,33 @@
 ---
 
 ## 2. Core Mandatory Commerce Endpoints (Step 5.6)
-| Method | Endpoint | Auth | Purpose | Paired MCP Tool |
-| :--- | :--- | :---: | :--- | :--- |
-| `GET` | `/api/restaurants` | Optional | Search & filter restaurants (city, cuisine, veg/Jain, price, rating, ETA, open) | `search_restaurants` |
-| `GET` | `/api/restaurants/:id` | Optional | Restaurant detail with sanitized description & deterministic ETA | — |
-| `GET` | `/api/restaurants/:id/menu` | Optional | Category-grouped menu with dietary badges, honest allergen notices & spice | `get_menu` |
-| `GET` | `/api/cart` | Required | View authenticated user active cart, server pricing & validation state | `view_cart` |
-| `POST` | `/api/cart/items` | Required | Add dish after backend PolicyEngine validation | `add_to_cart` |
-| `PATCH` | `/api/cart/items/:id` | Owner | Update cart item quantity (`0` removes) & bump `cart.version` | — |
-| `DELETE` | `/api/cart/items/:id` | Owner | Remove dish from cart & invalidate pending confirmations | — |
-| `POST` | `/api/orders/preview` | Required | Revalidate cart & issue expiring single-use `confirmationId` (`300s` TTL) | `preview_order` |
-| `POST` | `/api/orders` | Required | Atomically place order using `confirmationId` inside Serializable TX | `place_order` |
-| `GET` | `/api/orders/:id` | Owner | Track deterministic order status & persistent event timeline | `track_order` |
-| `POST` | `/api/orders/:id/cancel` | Owner | Cancel eligible order (`PLACED` or `ACCEPTED` only) | `cancel_order` |
+
+| Method   | Endpoint                    |   Auth   | Purpose                                                                         | Paired MCP Tool      |
+| :------- | :-------------------------- | :------: | :------------------------------------------------------------------------------ | :------------------- |
+| `GET`    | `/api/restaurants`          | Optional | Search & filter restaurants (city, cuisine, veg/Jain, price, rating, ETA, open) | `search_restaurants` |
+| `GET`    | `/api/restaurants/:id`      | Optional | Restaurant detail with sanitized description & deterministic ETA                | —                    |
+| `GET`    | `/api/restaurants/:id/menu` | Optional | Category-grouped menu with dietary badges, honest allergen notices & spice      | `get_menu`           |
+| `GET`    | `/api/cart`                 | Required | View authenticated user active cart, server pricing & validation state          | `view_cart`          |
+| `POST`   | `/api/cart/items`           | Required | Add dish after backend PolicyEngine validation                                  | `add_to_cart`        |
+| `PATCH`  | `/api/cart/items/:id`       |  Owner   | Update cart item quantity (`0` removes) & bump `cart.version`                   | —                    |
+| `DELETE` | `/api/cart/items/:id`       |  Owner   | Remove dish from cart & invalidate pending confirmations                        | —                    |
+| `POST`   | `/api/orders/preview`       | Required | Revalidate cart & issue expiring single-use `confirmationId` (`300s` TTL)       | `preview_order`      |
+| `POST`   | `/api/orders`               | Required | Atomically place order using `confirmationId` inside Serializable TX            | `place_order`        |
+| `GET`    | `/api/orders/:id`           |  Owner   | Track deterministic order status & persistent event timeline                    | `track_order`        |
+| `POST`   | `/api/orders/:id/cancel`    |  Owner   | Cancel eligible order (`PLACED` or `ACCEPTED` only)                             | `cancel_order`       |
 
 ---
 
 ## 3. Complete Endpoint Catalog (`79` OpenAPI 3.1.0 Operations)
 
 ### Health, Readiness & Spec Discovery
+
 - `GET /api/health` — Liveness probe (`status: "ok"`, `mcpMounted: true`)
 - `GET /api/ready` — Production readiness probe verifying live PostgreSQL connectivity (`SELECT 1` → `200` / `503`)
 - `GET /api/openapi.json` — Live OpenAPI 3.1.0 specification
 
 ### Identity, Onboarding, Profile & Evaluation Token (Phase 04)
+
 - `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/change-password`, `POST /api/auth/mcp-token`
 - `POST /api/eval/token` — Provisions isolated eval user (`{ diet, allergens, city, budget }`) and returns `{ "token": "<HS256 JWT>" }`
 - `GET /api/profile`, `PATCH /api/profile`, `POST /api/profile/onboarding`
@@ -50,6 +54,7 @@
 - `GET/POST /api/preferences`, `DELETE /api/preferences/:id`
 
 ### Extended Discovery, Cart, Orders & Deterministic Simulator (Phases 05–06)
+
 - `GET /api/dishes/:id`, `GET /api/delivery/estimate`
 - `DELETE /api/cart`, `POST /api/cart/validate`, `POST /api/cart/prune-incompatible`
 - `GET /api/orders`, `PATCH /api/orders/:id/status`
@@ -57,6 +62,7 @@
 - `GET /api/orders/simulator/config`, `GET /api/orders/:id/lifecycle`, `POST /api/orders/:id/simulate-advance`
 
 ### Centralized Policy Engine Inspection & Audit (Phase 06)
+
 - `POST /api/policy/evaluate`, `GET /api/policy/audit`
 - `GET /api/policy/dietary/matrix`, `POST /api/policy/dietary/check`
 - `GET /api/policy/allergens/catalog`, `POST /api/policy/allergens/check`
@@ -64,10 +70,12 @@
 - `GET /api/policy/prompt-injection/rules`, `POST /api/policy/prompt-injection/inspect`
 
 ### Remote MCP Transport & Contracts (Phase 07)
+
 - `ALL /mcp` — Streamable HTTP Bearer JWT transport (see [`docs/MCP.md`](MCP.md))
 - `GET /mcp/info`, `GET /mcp/contracts`, `GET /mcp/contracts/:toolName`
 
 ### Genie AI Agent, Streaming, Clarification, Approval & Memory (Phase 08)
+
 - `GET /api/genie/model/status`, `POST /api/genie/model/probe`, `POST /api/genie/chat/stream` (SSE)
 - `GET /api/genie/architecture`, `POST /api/genie/orchestrate`, `POST /api/genie/intent/extract`
 - `POST /api/genie/conversations`, `GET /api/genie/conversations`, `GET /api/genie/conversations/:id`
@@ -76,6 +84,7 @@
 - `GET /api/genie/memory`, `POST /api/genie/memory/propose`, `POST /api/genie/memory/confirm`
 
 ### Advanced & Bonus Capabilities (Phase 10)
+
 - **Live Order Tracking SSE (`10.1`):** `GET /api/orders/stream`, `GET /api/orders/:id/stream`
 - **Usual-Order Preference Memory (`10.2`):** `GET /api/genie/memory/usual`, `POST /api/genie/memory/usual/reorder`
 - **Hinglish & Multilingual (`10.3`):** `POST /api/genie/multilingual/normalize`
@@ -89,6 +98,7 @@
 ## 4. Key Request / Response Examples
 
 ### Server-Verified Order Preview (`POST /api/orders/preview`)
+
 ```json
 {
   "confirmationId": "conf_cm5x9...",
@@ -96,13 +106,27 @@
   "expiresInSeconds": 300,
   "cartVersion": 3,
   "cartHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "restaurant": { "id": "R001", "name": "Chaat Hub 1", "city": "Bengaluru", "isOpen": true, "estimatedMinutes": 24 },
-  "pricing": { "currency": "INR", "subtotal": 200, "deliveryFee": 30, "taxAmount": 10, "total": 240, "requiresHighValueConfirm": false },
+  "restaurant": {
+    "id": "R001",
+    "name": "Chaat Hub 1",
+    "city": "Bengaluru",
+    "isOpen": true,
+    "estimatedMinutes": 24
+  },
+  "pricing": {
+    "currency": "INR",
+    "subtotal": 200,
+    "deliveryFee": 30,
+    "taxAmount": 10,
+    "total": 240,
+    "requiresHighValueConfirm": false
+  },
   "requiresHighValueConfirm": false
 }
 ```
 
 ### Confirm & Place Order (`POST /api/orders`)
+
 ```json
 {
   "confirmationId": "conf_cm5x9...",

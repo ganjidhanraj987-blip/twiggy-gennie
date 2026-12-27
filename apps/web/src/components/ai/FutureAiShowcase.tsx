@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -43,7 +43,8 @@ const SENSORY_MOODS = [
     id: "sattvic",
     title: "Pure Jain Sattvic",
     badge: "STRICT JAIN GUARDRAIL",
-    description: "Verified jainFriendly=true dishes enforced strictly in backend PolicyEngine code.",
+    description:
+      "Verified jainFriendly=true dishes enforced strictly in backend PolicyEngine code.",
     spiceTarget: "Balanced (1-2/5)",
     budgetTarget: "Under Rs 400",
     prompt: "Get me a light certified Jain lunch under Rs 400",
@@ -64,10 +65,26 @@ const SENSORY_MOODS = [
 ] as const;
 
 const FUTURE_CAPABILITIES = [
-  { icon: Brain, title: "Autonomous Multi-Turn Memory", detail: "Edits quantities, swaps dishes & remembers usuals safely" },
-  { icon: ShieldCheck, title: "Deterministic Safety Shield", detail: "Veg != Jain, fail-closed allergens & >Rs 2,000 re-confirm" },
-  { icon: Terminal, title: "Agent-to-Agent MCP Protocol", detail: "8 typed Streamable HTTP tools ready for Claude & Cursor" },
-  { icon: Radio, title: "Real-Time SSE Telemetry", detail: "Live order stage push notifications across every screen" },
+  {
+    icon: Brain,
+    title: "Autonomous Multi-Turn Memory",
+    detail: "Edits quantities, swaps dishes & remembers usuals safely",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Deterministic Safety Shield",
+    detail: "Veg != Jain, fail-closed allergens & >Rs 2,000 re-confirm",
+  },
+  {
+    icon: Terminal,
+    title: "Agent-to-Agent MCP Protocol",
+    detail: "8 typed Streamable HTTP tools ready for Claude & Cursor",
+  },
+  {
+    icon: Radio,
+    title: "Real-Time SSE Telemetry",
+    detail: "Live order stage push notifications across every screen",
+  },
 ] as const;
 
 export function FutureAiShowcase({ city }: { city: string }) {

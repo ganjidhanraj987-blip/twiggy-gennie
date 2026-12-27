@@ -10,9 +10,7 @@ import type {
  * Computes all 5 mandatory roadmap KPIs (Task Success, Constraint Violations,
  * Tool Calls, Latency [avg + p95], Estimated USD Cost) + per-category breakdown.
  */
-export function computeEvaluationMetrics(
-  results: readonly EvalCaseResult[],
-): EvalMetricsSummary {
+export function computeEvaluationMetrics(results: readonly EvalCaseResult[]): EvalMetricsSummary {
   const totalCases = results.length;
   if (totalCases === 0) {
     return {

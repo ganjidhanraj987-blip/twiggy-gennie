@@ -103,7 +103,11 @@ export function validateOrderConstraints(
   }
 
   for (const line of input.items) {
-    if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > CART_MAX_ITEM_QUANTITY) {
+    if (
+      !Number.isInteger(line.quantity) ||
+      line.quantity < 1 ||
+      line.quantity > CART_MAX_ITEM_QUANTITY
+    ) {
       violations.push({
         code: "VALIDATION_ERROR",
         category: "ORDER_CONSTRAINT",
@@ -144,7 +148,9 @@ export function validateOrderConstraints(
       });
     }
 
-    const dDiet = validateDietaryCompatibility(input.profile.diet, line.dish, { requestedDiet: input.requestedDiet });
+    const dDiet = validateDietaryCompatibility(input.profile.diet, line.dish, {
+      requestedDiet: input.requestedDiet,
+    });
     if (!dDiet.allowed && dDiet.code) {
       violations.push({
         code: dDiet.code,

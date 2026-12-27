@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -29,12 +29,7 @@ export interface RestaurantCardProps {
  * food photography (`600×400`), Framer Motion lift, honest representative photo caption,
  * Lucide Star ratings, and dataset-grounded Haversine ETA.
  */
-export function RestaurantCard({
-  restaurant,
-  href,
-  onSelect,
-  className,
-}: RestaurantCardProps) {
+export function RestaurantCard({ restaurant, href, onSelect, className }: RestaurantCardProps) {
   const theme = getCuisineVisualTheme(restaurant.cuisine);
   const visual = resolveRestaurantImage(restaurant.id, restaurant.cuisine, restaurant.name);
   const targetHref = href ?? `/restaurants/${restaurant.id}`;
@@ -66,9 +61,7 @@ export function RestaurantCard({
           <span
             className={cn(
               "rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-sm",
-              restaurant.isOpen
-                ? "bg-white/95 text-twiggy-forest"
-                : "bg-rose-950/90 text-rose-100",
+              restaurant.isOpen ? "bg-white/95 text-twiggy-forest" : "bg-rose-950/90 text-rose-100",
             )}
           >
             {restaurant.isOpen ? "Open now" : "Closed"}
@@ -123,9 +116,7 @@ export function RestaurantCard({
           <span className="text-slate-500 tabular-nums">
             {restaurant.distanceKm} km · {restaurant.openHours}
           </span>
-          <span className="font-bold text-twiggy-orange group-hover:underline">
-            Explore menu →
-          </span>
+          <span className="font-bold text-twiggy-orange group-hover:underline">Explore menu →</span>
         </div>
       </div>
     </MotionCard>
@@ -133,11 +124,7 @@ export function RestaurantCard({
 
   if (onSelect) {
     return (
-      <button
-        type="button"
-        onClick={() => onSelect(restaurant)}
-        className="block w-full text-left"
-      >
+      <button type="button" onClick={() => onSelect(restaurant)} className="block w-full text-left">
         {content}
       </button>
     );

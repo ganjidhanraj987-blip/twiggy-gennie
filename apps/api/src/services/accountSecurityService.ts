@@ -6,12 +6,7 @@ import {
 } from "@twiggy/contracts";
 import { prisma } from "@twiggy/database";
 import { AppError } from "@twiggy/shared";
-import {
-  getJwtExpiresIn,
-  hashPassword,
-  signAuthToken,
-  verifyPassword,
-} from "./authSecurity";
+import { getJwtExpiresIn, hashPassword, signAuthToken, verifyPassword } from "./authSecurity";
 
 export interface PasswordChangeResult {
   success: true;

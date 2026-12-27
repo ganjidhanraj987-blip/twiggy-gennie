@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState } from "react";
 import { Check, CheckCircle2, Copy, ShieldCheck, Terminal } from "lucide-react";
@@ -24,7 +24,10 @@ export function McpClientTestingGuide({
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanuts"],"city":"Hyderabad","budget":500}' | jq -r .token)`;
 
-  const snippets: Record<ClientTab, { title: string; subtitle: string; code: string; steps: string[] }> = {
+  const snippets: Record<
+    ClientTab,
+    { title: string; subtitle: string; code: string; steps: string[] }
+  > = {
     inspector: {
       title: "MCP Inspector (Official Interactive Debugger)",
       subtitle: "Test Streamable HTTP handshake, tools/list, and live PolicyEngine responses.",
@@ -140,7 +143,11 @@ pnpm mcp:test-client -- --api-url ${apiBaseUrl} --mcp-url ${mcpUrl} --city Hyder
             onClick={() => void handleCopy("token", tokenCmd)}
             className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-50"
           >
-            {copiedId === "token" ? <Check className="h-3 w-3 text-[#16A34A]" /> : <Copy className="h-3 w-3" />}
+            {copiedId === "token" ? (
+              <Check className="h-3 w-3 text-[#16A34A]" />
+            ) : (
+              <Copy className="h-3 w-3" />
+            )}
             {copiedId === "token" ? "Copied" : "Copy cURL"}
           </button>
         </div>
@@ -185,7 +192,11 @@ pnpm mcp:test-client -- --api-url ${apiBaseUrl} --mcp-url ${mcpUrl} --city Hyder
             onClick={() => void handleCopy(tab, active.code)}
             className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-50"
           >
-            {copiedId === tab ? <Check className="h-3 w-3 text-[#16A34A]" /> : <Copy className="h-3 w-3" />}
+            {copiedId === tab ? (
+              <Check className="h-3 w-3 text-[#16A34A]" />
+            ) : (
+              <Copy className="h-3 w-3" />
+            )}
             {copiedId === tab ? "Copied" : "Copy"}
           </button>
         </div>

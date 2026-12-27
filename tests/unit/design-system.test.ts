@@ -51,9 +51,10 @@ describe("Phase 09 · Step 9.1 — Twiggy Genie Premium Design System", () => {
     expect(audit).toHaveLength(9);
 
     for (const pair of audit) {
-      expect(pair.ratio, `${pair.label} contrast ${pair.ratio}:1 < ${pair.minRatioRequired}`).toBeGreaterThanOrEqual(
-        pair.minRatioRequired,
-      );
+      expect(
+        pair.ratio,
+        `${pair.label} contrast ${pair.ratio}:1 < ${pair.minRatioRequired}`,
+      ).toBeGreaterThanOrEqual(pair.minRatioRequired);
       expect(pair.passesAA).toBe(true);
     }
 

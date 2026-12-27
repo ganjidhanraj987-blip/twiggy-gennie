@@ -30,7 +30,10 @@ const DEFAULT_LIMIT = 20;
 const HARD_MAX_LIMIT = 50;
 
 export function normalizePagination(input: PaginationInput = {}): NormalizedPagination {
-  const maxLimit = Math.min(HARD_MAX_LIMIT, Math.max(1, Math.floor(input.maxLimit ?? HARD_MAX_LIMIT)));
+  const maxLimit = Math.min(
+    HARD_MAX_LIMIT,
+    Math.max(1, Math.floor(input.maxLimit ?? HARD_MAX_LIMIT)),
+  );
   const rawPage = Number.isFinite(input.page) ? Math.floor(input.page as number) : DEFAULT_PAGE;
   const rawLimit = Number.isFinite(input.limit) ? Math.floor(input.limit as number) : DEFAULT_LIMIT;
 

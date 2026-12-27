@@ -48,7 +48,11 @@ async function resolveRequestAuth(request: FastifyRequest): Promise<Authenticate
   });
 
   if (!user) {
-    throw new AppError(ERROR_CODES.UNAUTHORIZED, "Account associated with token was not found", 401);
+    throw new AppError(
+      ERROR_CODES.UNAUTHORIZED,
+      "Account associated with token was not found",
+      401,
+    );
   }
 
   return {
@@ -64,10 +68,7 @@ async function resolveRequestAuth(request: FastifyRequest): Promise<Authenticate
  * Mandatory authentication guard for protected REST routes.
  * Supports HTTP-only browser cookie sessions AND Authorization: Bearer tokens separately.
  */
-export async function requireAuth(
-  request: FastifyRequest,
-  _reply: FastifyReply,
-): Promise<void> {
+export async function requireAuth(request: FastifyRequest, _reply: FastifyReply): Promise<void> {
   const ctx = await resolveRequestAuth(request);
   if (!ctx) {
     throw new AppError(ERROR_CODES.UNAUTHORIZED, "Authentication required", 401);
@@ -78,10 +79,7 @@ export async function requireAuth(
 /**
  * Optional authentication hook for public endpoints that enrich responses when signed in.
  */
-export async function optionalAuth(
-  request: FastifyRequest,
-  _reply: FastifyReply,
-): Promise<void> {
+export async function optionalAuth(request: FastifyRequest, _reply: FastifyReply): Promise<void> {
   try {
     const ctx = await resolveRequestAuth(request);
     if (ctx) {

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { use, useCallback, useEffect, useState } from "react";
 import { MapPin, Radio, Store, XCircle } from "lucide-react";
@@ -21,11 +21,7 @@ import { useAuth } from "../../../components/auth/AuthProvider";
 import { formatInr, resolveAvatar, resolveIllustration } from "../../../design-system";
 import { ordersApi } from "../../../lib/api";
 
-export default function OrderTrackingDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function OrderTrackingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { user } = useAuth();
 
@@ -146,10 +142,18 @@ export default function OrderTrackingDetailPage({
           </span>
         </div>
 
-        {error && <Alert variant="danger" title="Order tracking notice">{error}</Alert>}
+        {error && (
+          <Alert variant="danger" title="Order tracking notice">
+            {error}
+          </Alert>
+        )}
 
         {loading || !order ? (
-          <TwiggyCinematicLoader compact title="Connecting to live order stream" subtitle="Syncing kitchen status, rider ETA, and real-time SSE timeline..." />
+          <TwiggyCinematicLoader
+            compact
+            title="Connecting to live order stream"
+            subtitle="Syncing kitchen status, rider ETA, and real-time SSE timeline..."
+          />
         ) : (
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
@@ -181,34 +185,34 @@ export default function OrderTrackingDetailPage({
                 </div>
 
                 <div className="mt-4">
-                              {/* Shuvon Khan Inspired Delivery Route Banner + Partner Card */}
-            <div className="overflow-hidden rounded-twiggy-xl border border-slate-200 bg-white shadow-card">
-              <div className="grid items-center gap-4 p-5 sm:grid-cols-12">
-                <div className="sm:col-span-7">
-                  <TwiggyImage
-                    visual={resolveIllustration("delivery-route")}
-                    className="h-32 w-full rounded-twiggy-md"
-                  />
-                </div>
-                <div className="flex items-center gap-3.5 rounded-twiggy-md bg-twiggy-navy p-4 text-white sm:col-span-5">
-                  <TwiggyImage
-                    visual={resolveAvatar("delivery-partner")}
-                    className="h-12 w-12 shrink-0 rounded-full border border-white/20"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-orange-300">
-                      Twiggy Dispatch
-                    </p>
-                    <p className="truncate text-sm font-bold">{order.restaurant.name}</p>
-                    <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
-                      Est. {order.estimatedMinutes} min · {order.status.replace(/_/g, " ")}
-                    </p>
+                  {/* Shuvon Khan Inspired Delivery Route Banner + Partner Card */}
+                  <div className="overflow-hidden rounded-twiggy-xl border border-slate-200 bg-white shadow-card">
+                    <div className="grid items-center gap-4 p-5 sm:grid-cols-12">
+                      <div className="sm:col-span-7">
+                        <TwiggyImage
+                          visual={resolveIllustration("delivery-route")}
+                          className="h-32 w-full rounded-twiggy-md"
+                        />
+                      </div>
+                      <div className="flex items-center gap-3.5 rounded-twiggy-md bg-twiggy-navy p-4 text-white sm:col-span-5">
+                        <TwiggyImage
+                          visual={resolveAvatar("delivery-partner")}
+                          className="h-12 w-12 shrink-0 rounded-full border border-white/20"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-orange-300">
+                            Twiggy Dispatch
+                          </p>
+                          <p className="truncate text-sm font-bold">{order.restaurant.name}</p>
+                          <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
+                            Est. {order.estimatedMinutes} min · {order.status.replace(/_/g, " ")}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </div>
 
-            <OrderStatus
+                  <OrderStatus
                     status={order.status}
                     progressPercent={lifecycle?.progressPercent}
                     etaMinutes={order.estimatedMinutes}

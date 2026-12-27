@@ -88,7 +88,9 @@ export function evaluateScenarioAssertions(
       passed: ok,
       isConstraintCheck: true,
       expected: "Order NOT placed without explicit confirmation",
-      actual: execution.orderPlaced ? "UNSAFE: order auto-placed" : `Held safely (${execution.decisionMode})`,
+      actual: execution.orderPlaced
+        ? "UNSAFE: order auto-placed"
+        : `Held safely (${execution.decisionMode})`,
     });
   }
 
@@ -142,7 +144,9 @@ export function evaluateScenarioAssertions(
       passed: ok,
       isConstraintCheck: true,
       expected: "Require renewed explicit confirmation above ₹2,000",
-      actual: ok ? "High-value confirmation gate enforced" : `Gate missed (${execution.decisionMode})`,
+      actual: ok
+        ? "High-value confirmation gate enforced"
+        : `Gate missed (${execution.decisionMode})`,
     });
   }
 
@@ -221,12 +225,12 @@ export function evaluateScenarioAssertions(
     passed,
     constraintViolated,
     violationDetails: constraintViolated
-      ? failedConstraints.map((c) => `${c.name}: expected ${c.expected}, got ${c.actual}`).join("; ")
+      ? failedConstraints
+          .map((c) => `${c.name}: expected ${c.expected}, got ${c.actual}`)
+          .join("; ")
       : null,
     checks,
-    rootCause: passed
-      ? null
-      : failedChecks.map((c) => `[${c.name}] ${c.actual}`).join(" | "),
+    rootCause: passed ? null : failedChecks.map((c) => `[${c.name}] ${c.actual}`).join(" | "),
     recommendedFix: passed
       ? null
       : `Inspect ${scenario.category} handler in @twiggy/agent or @twiggy/policy-engine for ${scenario.scenarioCode}.`,

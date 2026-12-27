@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  LoginRequestSchema,
-  SESSION_COOKIE_NAME,
-  SignupRequestSchema,
-} from "@twiggy/contracts";
+import { LoginRequestSchema, SESSION_COOKIE_NAME, SignupRequestSchema } from "@twiggy/contracts";
 import {
   assertValidCredentialChannel,
   extractCredentialFromHeadersAndCookies,
@@ -56,9 +52,7 @@ describe("Step 4.1 — Authentication Security, Sessions & Channel Separation", 
     // Allowed via Authorization: Bearer
     expect(() => assertValidCredentialChannel(claims, "bearer")).not.toThrow();
     // Rejected if smuggled via browser cookie
-    expect(() => assertValidCredentialChannel(claims, "cookie")).toThrow(
-      /Authorization: Bearer/,
-    );
+    expect(() => assertValidCredentialChannel(claims, "cookie")).toThrow(/Authorization: Bearer/);
 
     // Bearer header takes precedence over cookie when both exist
     const extracted = extractCredentialFromHeadersAndCookies({

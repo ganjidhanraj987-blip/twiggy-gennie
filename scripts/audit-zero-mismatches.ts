@@ -1,7 +1,10 @@
 ﻿import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { resolveDishImage, TWIGGY_IMAGE_ASSETS } from "../packages/shared/src/imageLibrary/index.ts";
+import {
+  resolveDishImage,
+  TWIGGY_IMAGE_ASSETS,
+} from "../packages/shared/src/imageLibrary/index.ts";
 
 const rests = JSON.parse(fs.readFileSync("dataset/raw/restaurants.json", "utf8")) as Array<{
   id: string;
@@ -46,9 +49,15 @@ const hashes = new Set(
 const shared = [...byAsset.entries()].filter(([, set]) => set.size > 1);
 
 console.log("=== ZERO-MISMATCH AUDIT REPORT ===");
-console.log(`Restaurants      : ${uniqueRestIds.size} / ${rests.length} unique IDs (Open: ${rests.filter((r) => r.is_open).length}, Closed: ${rests.filter((r) => !r.is_open).length})`);
-console.log(`Dishes           : ${uniqueDishIds.size} / ${dishes.length} unique IDs (Orphans: ${orphanDishes.length})`);
-console.log(`Registered Assets: ${TWIGGY_IMAGE_ASSETS.length} total (${foodAssets.length} food photos, ${hashes.size}/${foodAssets.length} SHA-256 unique)`);
+console.log(
+  `Restaurants      : ${uniqueRestIds.size} / ${rests.length} unique IDs (Open: ${rests.filter((r) => r.is_open).length}, Closed: ${rests.filter((r) => !r.is_open).length})`,
+);
+console.log(
+  `Dishes           : ${uniqueDishIds.size} / ${dishes.length} unique IDs (Orphans: ${orphanDishes.length})`,
+);
+console.log(
+  `Registered Assets: ${TWIGGY_IMAGE_ASSETS.length} total (${foodAssets.length} food photos, ${hashes.size}/${foodAssets.length} SHA-256 unique)`,
+);
 console.log(`Base Dishes      : ${byBase.size} / 46 mapped to dedicated real photos`);
 console.log(
   `Shared mappings  : ${shared.length === 0 ? "NONE" : shared.map(([k, s]) => `${k} -> [${[...s].join(", ")}]`).join(" | ")}`,

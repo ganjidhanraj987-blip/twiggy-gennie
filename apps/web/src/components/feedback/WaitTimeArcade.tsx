@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -45,19 +45,26 @@ const LOUNGE_TRIVIA = [
     q: "Which spice makes Mysore Masala Dosa red chutney distinctively fiery?",
     options: ["Byadgi red chillies & garlic", "Black pepper only", "Cinnamon bark"],
     answerIdx: 0,
-    detail: "Karnataka Byadgi chillies add deep crimson color and rich warmth without harsh bitterness.",
+    detail:
+      "Karnataka Byadgi chillies add deep crimson color and rich warmth without harsh bitterness.",
   },
   {
     q: "What makes Pav Bhaji butter melt so richly on a street tawa?",
     options: ["Cold water splash", "High-heat iron tawa mashing", "Freezing the bhaji"],
     answerIdx: 1,
-    detail: "Continuous mashing on a seasoned flat iron tawa emulsifies spiced vegetables with butter.",
+    detail:
+      "Continuous mashing on a seasoned flat iron tawa emulsifies spiced vegetables with butter.",
   },
   {
     q: "How does Twiggy Genie compute delivery ETA deterministically?",
-    options: ["Random guess", "Max parallel prep time + Haversine travel time", "Sum of all dish prep times"],
+    options: [
+      "Random guess",
+      "Max parallel prep time + Haversine travel time",
+      "Sum of all dish prep times",
+    ],
     answerIdx: 1,
-    detail: "Kitchen stations cook dishes in parallel, so ETA uses max(prepMinutes) plus distance travel.",
+    detail:
+      "Kitchen stations cook dishes in parallel, so ETA uses max(prepMinutes) plus distance travel.",
   },
   {
     q: "What is the main sweetener in traditional Peanut Chikki?",
@@ -69,13 +76,15 @@ const LOUNGE_TRIVIA = [
     q: "How long is a Twiggy backend checkout confirmationId valid?",
     options: ["300 seconds (5 minutes)", "24 hours", "Forever"],
     answerIdx: 0,
-    detail: "Every confirmationId expires in 300 seconds and invalidates immediately if cart contents change.",
+    detail:
+      "Every confirmationId expires in 300 seconds and invalidates immediately if cart contents change.",
   },
   {
     q: "Which cooking vessel inspired the name Kadai Paneer?",
     options: ["Heavy deep Indian wok (kadhai)", "Clay tandoor oven", "Bamboo steamer"],
     answerIdx: 0,
-    detail: "Freshly pounded coriander and dried chillies are tossed over high flame inside a heavy kadhai.",
+    detail:
+      "Freshly pounded coriander and dried chillies are tossed over high flame inside a heavy kadhai.",
   },
 ] as const;
 
@@ -94,7 +103,9 @@ export function WaitTimeArcade({
   const [combo, setCombo] = useState(0);
   const [bestScore, setBestScore] = useState(0);
   const [tokens, setTokens] = useState<FallingToken[]>([]);
-  const [feedback, setFeedback] = useState<string>("Tap safe dishes & bonuses. Dodge red policy traps!");
+  const [feedback, setFeedback] = useState<string>(
+    "Tap safe dishes & bonuses. Dodge red policy traps!",
+  );
   const nextIdRef = useRef(1);
 
   const [qIdx, setQIdx] = useState(0);
@@ -278,11 +289,13 @@ export function WaitTimeArcade({
                   <Sparkles className="h-6 w-6 text-white" aria-hidden="true" />
                 </span>
                 <p className="mt-3 text-sm font-extrabold text-white">
-                  {timeLeft === 0 ? `Final Score: ${score} pts!` : "Chef's Policy Catch (30s Sprint)"}
+                  {timeLeft === 0
+                    ? `Final Score: ${score} pts!`
+                    : "Chef's Policy Catch (30s Sprint)"}
                 </p>
                 <p className="mt-1 max-w-xs text-[11px] text-slate-300">
-                  Tap green safe dishes &amp; gold Jain bonuses for combos. Never tap red allergen or
-                  prompt-injection traps!
+                  Tap green safe dishes &amp; gold Jain bonuses for combos. Never tap red allergen
+                  or prompt-injection traps!
                 </p>
                 <button
                   type="button"
@@ -356,7 +369,12 @@ export function WaitTimeArcade({
                 }
               }
               return (
-                <button key={opt} type="button" onClick={() => handleTriviaPick(idx)} className={cls}>
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => handleTriviaPick(idx)}
+                  className={cls}
+                >
                   <span>{opt}</span>
                   {chosen !== null && isCorrect && (
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />

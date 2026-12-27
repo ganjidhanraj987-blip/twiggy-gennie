@@ -8,7 +8,10 @@ describe("Step 5.6 — Commerce API Contract & OpenAPI 3.1 Parity", () => {
     readFileSync(path.resolve(process.cwd(), "docs/openapi.json"), "utf-8"),
   ) as {
     openapi: string;
-    paths: Record<string, Record<string, { operationId?: string; responses?: Record<string, unknown> }>>;
+    paths: Record<
+      string,
+      Record<string, { operationId?: string; responses?: Record<string, unknown> }>
+    >;
   };
 
   it("covers all 11 mandatory Step 5.6 roadmap endpoints", () => {

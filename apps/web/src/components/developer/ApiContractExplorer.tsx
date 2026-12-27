@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useMemo, useState } from "react";
 import { Code2, FileJson, Globe, Lock, ShieldCheck } from "lucide-react";
@@ -49,7 +49,9 @@ export function ApiContractExplorer({ baseUrl = "http://localhost:4000" }: { bas
               type="button"
               onClick={() => setDomain(d)}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
-                domain === d ? "bg-[#14532D] text-white" : "border border-zinc-200 bg-white text-zinc-700"
+                domain === d
+                  ? "bg-[#14532D] text-white"
+                  : "border border-zinc-200 bg-white text-zinc-700"
               }`}
             >
               {d}
@@ -83,7 +85,11 @@ export function ApiContractExplorer({ baseUrl = "http://localhost:4000" }: { bas
                 )}
               </div>
               <span className="inline-flex items-center gap-1 rounded-lg bg-[#FAF8F5] px-2 py-0.5 text-[11px] text-zinc-600">
-                {ep.auth === "PUBLIC" || ep.auth === "OPTIONAL" ? <Globe className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
+                {ep.auth === "PUBLIC" || ep.auth === "OPTIONAL" ? (
+                  <Globe className="h-3 w-3" />
+                ) : (
+                  <Lock className="h-3 w-3" />
+                )}
                 {ep.auth}
               </span>
             </div>

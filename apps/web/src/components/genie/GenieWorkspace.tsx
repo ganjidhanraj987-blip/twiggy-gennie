@@ -1,14 +1,9 @@
-'use client';
+"use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  History,
-  ShoppingBag,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { History, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import type {
   CartView,
   ClarificationDecision,
@@ -58,11 +53,7 @@ import { resolveGenieInteractionState } from "./interactionStateMachine";
 import { GenieRightPanel } from "./GenieRightPanel";
 import { speakGenieText, stopGenieSpeech, VoiceControlBar } from "../voice";
 import { streamGenieChatTurn } from "./sseClient";
-import {
-  GENIE_STARTER_PROMPTS,
-  type GenieWorkspaceMode,
-  type WorkspaceChatItem,
-} from "./types";
+import { GENIE_STARTER_PROMPTS, type GenieWorkspaceMode, type WorkspaceChatItem } from "./types";
 
 function formatClock(date = new Date()): string {
   return date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
@@ -159,7 +150,9 @@ export function GenieWorkspace() {
 
   useEffect(() => {
     setMessages((prev) =>
-      prev.map((m) => (m.id === "welcome" && !m.timestamp ? { ...m, timestamp: formatClock() } : m)),
+      prev.map((m) =>
+        m.id === "welcome" && !m.timestamp ? { ...m, timestamp: formatClock() } : m,
+      ),
     );
   }, []);
 
@@ -216,13 +209,15 @@ export function GenieWorkspace() {
       {
         id: `welcome_${Date.now()}`,
         role: "assistant",
-        content:
-          "Started a fresh Genie conversation! What would you like to eat today?",
+        content: "Started a fresh Genie conversation! What would you like to eat today?",
         timestamp: formatClock(),
       },
     ]);
     try {
-      const created = await genieApi.createConversation({ title: "New Genie Order", channel: "web" });
+      const created = await genieApi.createConversation({
+        title: "New Genie Order",
+        channel: "web",
+      });
       setActiveConversationId(created.id);
       setConversations((prev) => [created, ...prev]);
     } catch {
@@ -245,7 +240,9 @@ export function GenieWorkspace() {
                 hour: "2-digit",
                 minute: "2-digit",
               }),
-              traces: Array.isArray(m.toolCalls) ? (m.toolCalls as GenieToolTraceEntry[]) : undefined,
+              traces: Array.isArray(m.toolCalls)
+                ? (m.toolCalls as GenieToolTraceEntry[])
+                : undefined,
             }))
           : [
               {
@@ -349,7 +346,11 @@ export function GenieWorkspace() {
             },
             onUsage: (u) => setLastUsage(u),
             onError: (e) => {
-              pushToast({ variant: "error", title: e.code ?? "Stream Error", description: e.message });
+              pushToast({
+                variant: "error",
+                title: e.code ?? "Stream Error",
+                description: e.message,
+              });
             },
           },
         );
@@ -421,7 +422,8 @@ export function GenieWorkspace() {
         timestamp: formatClock(),
         traces: orchRes.toolTraces,
         recommendations: orchRes.recommendations,
-        clarificationDecision: (orchRes.clarificationDecision ?? null) as ClarificationDecision | null,
+        clarificationDecision: (orchRes.clarificationDecision ??
+          null) as ClarificationDecision | null,
         approvalPacket: (orchRes.approvalPacket ?? null) as OrderApprovalPacket | null,
         extracted: extRes?.extracted ?? null,
         safetyConflicts: extRes?.safetyConflicts ?? [],
@@ -585,7 +587,10 @@ export function GenieWorkspace() {
   const handleReorderUsual = async (restaurantId: string) => {
     setReorderingRestId(restaurantId);
     try {
-      const res = await genieApi.reorderUsual({ restaurantId, replaceCartOnRestaurantMismatch: true });
+      const res = await genieApi.reorderUsual({
+        restaurantId,
+        replaceCartOnRestaurantMismatch: true,
+      });
       if (res.cart) setCart(res.cart);
       setPreview(null);
       setMessages((prev) => [
@@ -671,7 +676,8 @@ export function GenieWorkspace() {
           timestamp: formatClock(),
           traces: orch?.toolTraces,
           recommendations: orch?.recommendations,
-          clarificationDecision: (orch?.clarificationDecision ?? null) as ClarificationDecision | null,
+          clarificationDecision: (orch?.clarificationDecision ??
+            null) as ClarificationDecision | null,
           approvalPacket: (orch?.approvalPacket ?? null) as OrderApprovalPacket | null,
           placedOrder:
             orch?.orderResult && typeof orch.orderResult.id === "string"
@@ -886,7 +892,9 @@ export function GenieWorkspace() {
                           recommendations={msg.recommendations}
                           addingDishId={addingDishId}
                           onAddDish={(rec) => void handleAddRecommendation(rec)}
-                          onAskNewProposals={() => void handleSendMessage("Find another restaurant with fresh proposals")}
+                          onAskNewProposals={() =>
+                            void handleSendMessage("Find another restaurant with fresh proposals")
+                          }
                         />
                       )}
 
@@ -945,7 +953,16 @@ export function GenieWorkspace() {
                 abortRef.current?.abort();
                 setSending(false);
               }}
-              quickPrompts={messages.length <= 2 ? GENIE_STARTER_PROMPTS : ["Make it two", "Something less spicy", "Keep it under ₹300", "Preview my order"]}
+              quickPrompts={
+                messages.length <= 2
+                  ? GENIE_STARTER_PROMPTS
+                  : [
+                      "Make it two",
+                      "Something less spicy",
+                      "Keep it under ₹300",
+                      "Preview my order",
+                    ]
+              }
             />
           </div>
         </section>

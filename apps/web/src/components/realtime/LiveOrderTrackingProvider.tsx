@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, {
   createContext,
@@ -11,10 +11,7 @@ import React, {
 } from "react";
 import type { OrderNotificationItem, OrderTrackingSsePayload } from "@twiggy/contracts";
 import { useAuth } from "../auth/AuthProvider";
-import {
-  buildNotificationFromLivePayload,
-  connectOrderSseStream,
-} from "./orderSseClient";
+import { buildNotificationFromLivePayload, connectOrderSseStream } from "./orderSseClient";
 
 export type LiveConnectionState = "idle" | "connecting" | "connected" | "reconnecting";
 
@@ -55,9 +52,9 @@ export function LiveOrderTrackingProvider({ children }: { children: React.ReactN
   const { user } = useAuth();
   const [connectionState, setConnectionState] = useState<LiveConnectionState>("idle");
   const [notifications, setNotifications] = useState<OrderNotificationItem[]>([]);
-  const [latestByOrderId, setLatestByOrderId] = useState<
-    Record<string, OrderTrackingSsePayload>
-  >({});
+  const [latestByOrderId, setLatestByOrderId] = useState<Record<string, OrderTrackingSsePayload>>(
+    {},
+  );
 
   const listenersRef = useRef<Set<LiveUpdateListener>>(new Set());
   const seenEventsRef = useRef<Set<string>>(new Set());
@@ -162,10 +159,7 @@ export function LiveOrderTrackingProvider({ children }: { children: React.ReactN
     };
   }, []);
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.read).length,
-    [notifications],
-  );
+  const unreadCount = useMemo(() => notifications.filter((n) => !n.read).length, [notifications]);
 
   const value = useMemo<LiveOrderTrackingContextValue>(
     () => ({
@@ -191,9 +185,7 @@ export function LiveOrderTrackingProvider({ children }: { children: React.ReactN
   );
 
   return (
-    <LiveOrderTrackingContext.Provider value={value}>
-      {children}
-    </LiveOrderTrackingContext.Provider>
+    <LiveOrderTrackingContext.Provider value={value}>{children}</LiveOrderTrackingContext.Provider>
   );
 }
 

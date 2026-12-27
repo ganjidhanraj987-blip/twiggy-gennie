@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -40,9 +40,7 @@ export function NeuralThinkingBeam({ active }: { active: boolean }) {
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
           GENIE NEURAL PIPELINE EXECUTING
         </div>
-        <span className="font-mono text-[10px] text-slate-400">
-          PolicyEngine + MCP Live
-        </span>
+        <span className="font-mono text-[10px] text-slate-400">PolicyEngine + MCP Live</span>
       </div>
 
       <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-800">

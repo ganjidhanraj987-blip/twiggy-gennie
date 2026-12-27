@@ -123,8 +123,14 @@ describe("Step 6.3 — Strict Backend Allergen Protection", () => {
       totalInr: 290,
     });
     expect(decision.allowed).toBe(false);
-    expect(decision.violations.some((v) => v.code === "ALLERGEN_CONFLICT" && v.dishId === "D_PNUT")).toBe(true);
-    expect(decision.warnings.some((w) => w.code === "POLICY_ALLERGEN_DATA_MISSING" && w.dishId === "D_EMPTY")).toBe(true);
+    expect(
+      decision.violations.some((v) => v.code === "ALLERGEN_CONFLICT" && v.dishId === "D_PNUT"),
+    ).toBe(true);
+    expect(
+      decision.warnings.some(
+        (w) => w.code === "POLICY_ALLERGEN_DATA_MISSING" && w.dishId === "D_EMPTY",
+      ),
+    ).toBe(true);
 
     const audit = auditCartAllergenCompatibility("peanut".split(","), [
       { itemId: "ci_1", dish: peanutDish },

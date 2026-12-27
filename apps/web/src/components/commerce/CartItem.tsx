@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React from "react";
 import { AlertTriangle, Minus, Plus, Trash2 } from "lucide-react";
@@ -62,7 +62,9 @@ export function CartItem({ item, disabled = false, onUpdateQuantity, onRemove }:
             </div>
 
             <div className="text-right">
-              <p className="text-sm font-bold text-twiggy-charcoal tabular-nums">₹{item.lineTotal}</p>
+              <p className="text-sm font-bold text-twiggy-charcoal tabular-nums">
+                ₹{item.lineTotal}
+              </p>
               <button
                 type="button"
                 disabled={disabled}
