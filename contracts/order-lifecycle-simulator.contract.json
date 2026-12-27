@@ -1,0 +1,60 @@
+{
+  "step": "6.7",
+  "phase": "06",
+  "phase_signoff": true,
+  "module": "Order Lifecycle Simulator",
+  "simulator_file": "packages/commerce/src/orderLifecycleSimulator.ts",
+  "state_machine_file": "packages/commerce/src/orderStateMachine.ts",
+  "order_service_file": "packages/commerce/src/orderService.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/007_order_lifecycle_simulator.sql",
+  "stages": [
+    "PLACED",
+    "ACCEPTED",
+    "PREPARING",
+    "OUT_FOR_DELIVERY",
+    "DELIVERED"
+  ],
+  "cancellable_statuses": [
+    "PLACED",
+    "ACCEPTED"
+  ],
+  "terminal_statuses": [
+    "DELIVERED",
+    "CANCELLED"
+  ],
+  "default_intervals_seconds": {
+    "ACCEPTED": 15,
+    "PREPARING": 35,
+    "OUT_FOR_DELIVERY": 65,
+    "DELIVERED": 100
+  },
+  "env_knobs": [
+    "ORDER_SIMULATOR_SCALE",
+    "ORDER_SIM_ACCEPTED_SECONDS",
+    "ORDER_SIM_PREPARING_SECONDS",
+    "ORDER_SIM_OUT_FOR_DELIVERY_SECONDS",
+    "ORDER_SIM_DELIVERED_SECONDS"
+  ],
+  "rest_endpoints_added": [
+    "GET /api/orders/simulator/config",
+    "GET /api/orders/:id/lifecycle",
+    "POST /api/orders/:id/simulate-advance"
+  ],
+  "guarantees": [
+    "deterministic_timestamp_progression_crash_proof_across_restarts",
+    "configurable_per_stage_intervals_and_scale_multiplier_with_strict_monotonicity",
+    "atomic_intermediate_catch_up_persists_every_skipped_stage_in_serializable_tx",
+    "idempotent_unique_order_status_event_index_prevents_duplicate_events",
+    "valid_fsm_transitions_enforced_on_every_hop_no_skipping_or_terminal_mutation",
+    "cancellation_strictly_bounded_to_PLACED_and_ACCEPTED_after_live_sync"
+  ],
+  "phase_06_completed_steps": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7"
+  ]
+}

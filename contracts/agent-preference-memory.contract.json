@@ -1,0 +1,45 @@
+{
+  "step": "8.7",
+  "phase": "08",
+  "phase_signoff": true,
+  "module": "Preference Memory",
+  "package": "@twiggy/agent",
+  "engine_file": "packages/agent/src/orchestrator/preferenceMemory.ts",
+  "allowed_taste_categories": [
+    "cuisine",
+    "dish",
+    "restaurant",
+    "spice_level"
+  ],
+  "blocked_sensitive_categories": [
+    "health_condition",
+    "medical_restriction",
+    "allergen_inference",
+    "diet_inference",
+    "pregnancy_or_clinical"
+  ],
+  "privacy_invariants": {
+    "requires_explicit_user_consent": true,
+    "silent_health_or_sensitive_inference_blocked": true,
+    "excludes_cancelled_orders_and_unconfirmed_rows": true,
+    "soft_ranking_boost_bounded_max_points": 8,
+    "never_overrides_policy_engine_guardrails": true
+  },
+  "rest_endpoints_added": [
+    "GET /api/genie/memory",
+    "POST /api/genie/memory/propose",
+    "POST /api/genie/memory/confirm"
+  ],
+  "database_indexes_sql": "packages/database/prisma/sql/010_preference_memory_indexes.sql",
+  "phase_08_completed_steps": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.7"
+  ],
+  "next_phase": "09",
+  "next_step": "9.1"
+}

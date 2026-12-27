@@ -1,0 +1,32 @@
+{
+  "step": "10.5",
+  "phase": "10",
+  "phase_signoff": true,
+  "module": "Group Ordering",
+  "priority": "Medium",
+  "service_file": "packages/commerce/src/groupOrderService.ts",
+  "sql_extension_ddl": "packages/database/prisma/sql/011_group_ordering.sql",
+  "api_routes_file": "apps/api/src/routes/groupOrders.ts",
+  "ui_files": [
+    "apps/web/src/components/group/GroupOrderRoom.tsx",
+    "apps/web/src/app/group/page.tsx",
+    "apps/web/src/app/group/[code]/page.tsx"
+  ],
+  "six_required_group_capabilities": [
+    "Group creation bound to open restaurant",
+    "Shareable invite code & /group/[code] deep link",
+    "Participant-specific additions validated against each participant's own PolicyEngine profile",
+    "Shared cart with server totals & reconciled per-participant split breakdown",
+    "Cart ownership & participant authorization (non-member 403, peer-item edit 403, host-only preview/confirm/cancel)",
+    "Host-only final confirmation locked to expiring single-use confirmationId, SHA-256 cartHash & >\u20b92,000 gate"
+  ],
+  "phase_10_completed_steps": [
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5"
+  ],
+  "next_phase": "11",
+  "next_step": "11.1"
+}

@@ -1,0 +1,45 @@
+{
+  "step": "6.4",
+  "module": "Budget Protection",
+  "package": "@twiggy/policy-engine",
+  "validator_file": "packages/policy-engine/src/validators/budget.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/004_budget_protection.sql",
+  "three_budget_concepts": [
+    "DEFAULT_PROFILE_BUDGET",
+    "REQUESTED_SESSION_BUDGET",
+    "HARD_HIGH_VALUE_THRESHOLD"
+  ],
+  "high_value_threshold_inr": 2000,
+  "high_value_comparison": "strictly_greater_than_2000",
+  "never_silently_exceed_requested_budget": true,
+  "all_inclusive_budget_headroom_verified": {
+    "budget_300_max_subtotal_inr": 257,
+    "budget_350_max_subtotal_inr": 305,
+    "budget_500_max_subtotal_inr": 448,
+    "threshold_2000_max_subtotal_inr": 1905
+  },
+  "dataset_verified_price_stats": {
+    "total_dishes": 3000,
+    "min_price_inr": 92,
+    "median_price_inr": 277,
+    "mean_price_inr": 288.74,
+    "max_price_inr": 706,
+    "dishes_raw_le_300": 1798,
+    "dishes_all_inclusive_le_300": 1176,
+    "silent_fee_tax_creep_dishes_at_300": 622,
+    "dishes_all_inclusive_le_350": 1798,
+    "dishes_all_inclusive_le_500": 2727
+  },
+  "rest_endpoints_added": [
+    "GET /api/policy/budget/rules",
+    "POST /api/policy/budget/evaluate"
+  ],
+  "security_guarantees": [
+    "three_distinct_concepts_default_requested_and_hard_2000_threshold",
+    "requested_budget_never_silently_exceeded_blocks_preview_and_place_without_override",
+    "explicit_budget_override_transitions_to_audited_acknowledgment",
+    "orders_strictly_above_2000_always_require_renewed_highValueConfirmed_true_even_if_budget_higher",
+    "mcp_preview_order_and_place_order_enforce_identical_budget_and_high_value_rules",
+    "postgresql_check_constraints_sync_requires_high_value_confirm_and_total_arithmetic"
+  ]
+}

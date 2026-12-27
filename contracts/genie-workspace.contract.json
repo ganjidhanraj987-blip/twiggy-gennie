@@ -1,0 +1,61 @@
+{
+  "step": "9.4",
+  "phase": "09",
+  "module": "Genie Workspace \u2014 Signature Feature",
+  "package": "@twiggy/web",
+  "route": "/genie",
+  "layout": "three-panel-desktop-with-mobile-drawers",
+  "panels": {
+    "left_panel": {
+      "module": "apps/web/src/components/genie/GenieLeftPanel.tsx",
+      "width_desktop": "272px",
+      "features": [
+        "New conversation",
+        "Recent conversations",
+        "Saved orders",
+        "Profile & safety shortcut"
+      ]
+    },
+    "middle_panel": {
+      "module": "apps/web/src/components/genie/GenieWorkspace.tsx",
+      "width_desktop": "flex-1",
+      "features": [
+        "Streaming conversation (SSE) & 7-component orchestrated mode",
+        "Recommendation cards with 1-click Add to Cart",
+        "Clarification questions with 1-click quick-reply options",
+        "Collapsible live tool execution traces",
+        "Server-verified 10-point OrderApprovalCard & order confirmation messages"
+      ]
+    },
+    "right_panel": {
+      "module": "apps/web/src/components/genie/GenieRightPanel.tsx",
+      "width_desktop": "360px",
+      "features": [
+        "Live Cart syncing automatically as Genie works",
+        "Restaurant information & Haversine ETA",
+        "Item quantities & remove/clear actions",
+        "Server-calculated subtotal, delivery, GST & total",
+        "Inline server-verified CheckoutPreview + ConfirmationTokenTimerCard"
+      ]
+    },
+    "mobile_drawers": {
+      "module": "apps/web/src/components/genie/GenieDrawer.tsx",
+      "accessible_dialog_aria": true,
+      "escape_dismiss": true,
+      "drawers": [
+        "left_history_and_profile",
+        "right_live_cart_and_preview"
+      ]
+    }
+  },
+  "sse_client_module": "apps/web/src/components/genie/sseClient.ts",
+  "sse_events_parsed": [
+    "meta",
+    "text-delta",
+    "tool-call",
+    "tool-result",
+    "usage",
+    "done",
+    "error"
+  ]
+}

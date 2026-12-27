@@ -1,0 +1,47 @@
+{
+  "step": "11.5",
+  "phase": "11",
+  "phase_signoff": true,
+  "module": "End-to-End Testing (Playwright Consumer + Independent Remote MCP)",
+  "playwright_config": "playwright.config.ts",
+  "playwright_projects": [
+    "chromium-consumer",
+    "mcp-independent"
+  ],
+  "ten_required_consumer_e2e_flows": [
+    "1. Registration (/register)",
+    "2. Onboarding (/onboarding 6-step wizard)",
+    "3. Restaurant search (/restaurants + Filter Drawer)",
+    "4. Menu selection (/restaurants/[id] + honest allergen disclosure)",
+    "5. Cart modifications (/cart + increase/decrease quantity)",
+    "6. Preview (/checkout + server confirmationId + TTL timer)",
+    "7. Approval (/checkout explicit approval)",
+    "8. Order placement (/checkout -> OrderSuccessCard)",
+    "9. Tracking (/orders/[id] + OrderTimeline + Live SSE)",
+    "10. Cancellation (/orders/[id] + Cancel Order -> Cancelled)"
+  ],
+  "independent_mcp_e2e_spec": "tests/e2e/mcp-independent.spec.ts",
+  "independent_mcp_guarantees": {
+    "does_not_open_frontend": true,
+    "tests_unauthenticated_401_rejection": true,
+    "provisions_isolated_users_via_eval_token": true,
+    "verifies_all_8_mcp_tools": true,
+    "verifies_cross_user_cart_and_order_isolation": true,
+    "verifies_confirmation_hijack_and_replay_rejection": true
+  },
+  "e2e_scripts": [
+    "pnpm test:e2e",
+    "pnpm test:e2e:consumer",
+    "pnpm test:e2e:mcp",
+    "pnpm test:e2e:mock"
+  ],
+  "phase_11_completed_steps": [
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4",
+    "11.5"
+  ],
+  "next_phase": "12",
+  "next_step": "12.1"
+}

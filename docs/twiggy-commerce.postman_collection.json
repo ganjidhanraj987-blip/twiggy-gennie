@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "Twiggy Genie \u2014 Commerce & Policy API (Steps 5.1\u20136.1)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "bearerToken",
+      "value": ""
+    },
+    {
+      "key": "restaurantId",
+      "value": "R001"
+    },
+    {
+      "key": "dishId",
+      "value": "D0001"
+    },
+    {
+      "key": "cartItemId",
+      "value": ""
+    },
+    {
+      "key": "confirmationId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00. Provision Eval Token (POST /api/eval/token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"diet\": \"veg\", \"allergens\": [\"peanuts\"], \"city\": \"Hyderabad\", \"budget\": 500}"
+        },
+        "url": "{{baseUrl}}/api/eval/token"
+      }
+    },
+    {
+      "name": "01. Search Restaurants (GET /api/restaurants)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/restaurants?city=Hyderabad&vegOnly=true&maxEtaMinutes=35"
+      }
+    },
+    {
+      "name": "02. Restaurant Detail (GET /api/restaurants/:id)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/restaurants/{{restaurantId}}"
+      }
+    },
+    {
+      "name": "03. Restaurant Menu (GET /api/restaurants/:id/menu)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/restaurants/{{restaurantId}}/menu"
+      }
+    },
+    {
+      "name": "04. View Cart (GET /api/cart)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cart"
+      }
+    },
+    {
+      "name": "05. Add Dish (POST /api/cart/items)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"dishId\": \"{{dishId}}\", \"quantity\": 1}"
+        },
+        "url": "{{baseUrl}}/api/cart/items"
+      }
+    },
+    {
+      "name": "06. Change Quantity (PATCH /api/cart/items/:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 2}"
+        },
+        "url": "{{baseUrl}}/api/cart/items/{{cartItemId}}"
+      }
+    },
+    {
+      "name": "07. Preview Order (POST /api/orders/preview)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/orders/preview"
+      }
+    },
+    {
+      "name": "08. Place Order (POST /api/orders)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmationId\": \"{{confirmationId}}\"}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "09. Track Order (GET /api/orders/:id)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}"
+      }
+    },
+    {
+      "name": "10. Cancel Order (POST /api/orders/:id/cancel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"reason\": \"Changed plans\"}"
+        },
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+      }
+    },
+    {
+      "name": "11. Evaluate Policy (POST /api/policy/evaluate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/policy/evaluate"
+      }
+    }
+  ]
+}

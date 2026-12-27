@@ -1,0 +1,1820 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Twiggy Genie Commerce & Policy API",
+    "version": "1.0.0",
+    "description": "Single-source-of-truth Commerce & Trust Engine REST API powering Twiggy Web, Genie AI Agent, and Remote MCP Server."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "Local Development"
+    },
+    {
+      "url": "https://api.twiggygenie.app",
+      "description": "Production"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "SessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "twiggy_session"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "correlationId": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "Healthy"
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1.0 JSON"
+          }
+        }
+      }
+    },
+    "/api/restaurants": {
+      "get": {
+        "operationId": "searchRestaurants",
+        "tags": [
+          "Restaurants"
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated restaurant discovery list"
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/restaurants/{id}": {
+      "get": {
+        "operationId": "getRestaurantDetail",
+        "tags": [
+          "Restaurants"
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurant detail & ETA"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/restaurants/{id}/menu": {
+      "get": {
+        "operationId": "getRestaurantMenu",
+        "tags": [
+          "Restaurants"
+        ],
+        "responses": {
+          "200": {
+            "description": "Category-grouped restaurant menu"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/dishes/{id}": {
+      "get": {
+        "operationId": "getDishDetail",
+        "tags": [
+          "Restaurants"
+        ],
+        "responses": {
+          "200": {
+            "description": "Dish detail with variants"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/delivery/estimate": {
+      "get": {
+        "operationId": "estimateDelivery",
+        "tags": [
+          "Delivery"
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic ETA breakdown"
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "operationId": "viewCart",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Active cart view"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "clearCart",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empty cart"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/cart/items": {
+      "post": {
+        "operationId": "addCartItem",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Updated cart"
+          },
+          "409": {
+            "description": "Restaurant conflict / closed"
+          },
+          "422": {
+            "description": "Policy violation"
+          }
+        }
+      }
+    },
+    "/api/cart/items/{id}": {
+      "patch": {
+        "operationId": "updateCartItem",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated cart"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Version conflict"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeCartItem",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated cart"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/api/cart/validate": {
+      "post": {
+        "operationId": "validateCart",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Validated cart view"
+          }
+        }
+      }
+    },
+    "/api/orders/preview": {
+      "post": {
+        "operationId": "previewOrder",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Expiring confirmationId & server totals"
+          },
+          "422": {
+            "description": "Cart invalid"
+          }
+        }
+      }
+    },
+    "/api/orders": {
+      "post": {
+        "operationId": "placeOrder",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Order placed with immutable snapshots"
+          },
+          "409": {
+            "description": "Expired/used confirmation"
+          },
+          "422": {
+            "description": "Policy / >\u20b92,000 approval required"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listOrders",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated order history"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "operationId": "trackOrder",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order tracking & timeline"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/cancel": {
+      "post": {
+        "operationId": "cancelOrder",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order cancelled"
+          },
+          "409": {
+            "description": "Cancellation window expired"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "operationId": "updateOrderStatus",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status updated"
+          },
+          "409": {
+            "description": "Invalid FSM transition"
+          }
+        }
+      }
+    },
+    "/api/policy/evaluate": {
+      "post": {
+        "operationId": "evaluatePolicy",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PolicyDecision result"
+          }
+        }
+      }
+    },
+    "/api/policy/audit": {
+      "get": {
+        "operationId": "listPolicyAudit",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User-scoped policy audit log"
+          }
+        }
+      }
+    },
+    "/api/cart/prune-incompatible": {
+      "post": {
+        "operationId": "pruneIncompatibleCartItems",
+        "tags": [
+          "Cart"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pruned cart items violating current dietary profile"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/policy/dietary/matrix": {
+      "get": {
+        "operationId": "getDietaryMatrix",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical backend dietary protection matrix and strictness hierarchy"
+          }
+        }
+      }
+    },
+    "/api/policy/dietary/check": {
+      "post": {
+        "operationId": "checkDietaryCompatibility",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dietary compatibility verdict across requested dishes"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/policy/allergens/catalog": {
+      "get": {
+        "operationId": "getAllergenCatalog",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical 7 allergens, Indian/Hinglish alias map & fail-closed rules"
+          }
+        }
+      }
+    },
+    "/api/policy/allergens/check": {
+      "post": {
+        "operationId": "checkAllergenSafety",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Allergen safety evaluation across requested dishes"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/policy/budget/rules": {
+      "get": {
+        "operationId": "getBudgetRules",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Three-concept budget protection rules, \u20b92,000 threshold & all-inclusive headroom"
+          }
+        }
+      }
+    },
+    "/api/policy/budget/evaluate": {
+      "post": {
+        "operationId": "evaluateBudgetGuardrails",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "3-tier budget assessment for live cart or custom total"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/policy/prompt-injection/rules": {
+      "get": {
+        "operationId": "getPromptInjectionRules",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Prompt-injection invariants, 6 threat categories & untrusted data framing contract"
+          }
+        }
+      }
+    },
+    "/api/policy/prompt-injection/inspect": {
+      "post": {
+        "operationId": "inspectPromptInjection",
+        "tags": [
+          "Policy"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Threat inspection, sentence-level sanitization & untrusted prompt framing report"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/orders/confirmations": {
+      "get": {
+        "operationId": "listConfirmations",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated user's confirmation records, statuses & invariants"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/orders/confirmations/{confirmationId}": {
+      "get": {
+        "operationId": "getConfirmation",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live confirmation token state, remaining TTL & cart-drift alignment"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 belongs to another user"
+          },
+          "404": {
+            "description": "Confirmation not found"
+          }
+        }
+      }
+    },
+    "/api/orders/confirmations/{confirmationId}/revoke": {
+      "post": {
+        "operationId": "revokeConfirmation",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Active confirmation revoked before expiry"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 belongs to another user"
+          },
+          "404": {
+            "description": "Confirmation not found"
+          },
+          "409": {
+            "description": "Confirmation already consumed by an order"
+          }
+        }
+      }
+    },
+    "/api/orders/simulator/config": {
+      "get": {
+        "operationId": "getOrderSimulatorConfig",
+        "tags": [
+          "Orders"
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic order lifecycle simulator configuration, intervals & stages"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/lifecycle": {
+      "get": {
+        "operationId": "getOrderLifecycle",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synced order with complete persistent event history & lifecycle schedule projection"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 belongs to another user"
+          },
+          "404": {
+            "description": "Order not found"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/simulate-advance": {
+      "post": {
+        "operationId": "simulateAdvanceOrder",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order deterministically advanced by one valid FSM stage"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 belongs to another user"
+          },
+          "404": {
+            "description": "Order not found"
+          },
+          "409": {
+            "description": "Invalid transition or terminal order state"
+          }
+        }
+      }
+    },
+    "/mcp/info": {
+      "get": {
+        "operationId": "getMcpServerInfo",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Remote MCP Server capabilities, Streamable HTTP transport config & 8 registered tools"
+          }
+        }
+      }
+    },
+    "/mcp/contracts": {
+      "get": {
+        "operationId": "getMcpToolContracts",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Formal machine-readable contracts for all 8 Twiggy MCP tools"
+          }
+        }
+      }
+    },
+    "/mcp/contracts/{toolName}": {
+      "get": {
+        "operationId": "getMcpToolContractByName",
+        "tags": [
+          "Policy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Formal contract specification for a single MCP tool"
+          },
+          "404": {
+            "description": "Unknown MCP tool name"
+          }
+        }
+      }
+    },
+    "/api/genie/model/status": {
+      "get": {
+        "operationId": "getGenieModelStatus",
+        "tags": [
+          "Genie"
+        ],
+        "responses": {
+          "200": {
+            "description": "Active LLM provider, fallback chain, key readiness (masked) & 8 bound tools"
+          }
+        }
+      }
+    },
+    "/api/genie/model/probe": {
+      "post": {
+        "operationId": "probeGenieModel",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured output & model readiness probe succeeded"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "503": {
+            "description": "Model provider unavailable or API key missing"
+          }
+        }
+      }
+    },
+    "/api/genie/chat/stream": {
+      "post": {
+        "operationId": "streamGenieChat",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events stream (meta, text-delta, tool-call, tool-result, usage, done)"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Model rate limited"
+          },
+          "503": {
+            "description": "Model provider unavailable"
+          }
+        }
+      }
+    },
+    "/api/genie/architecture": {
+      "get": {
+        "operationId": "getGenieArchitecture",
+        "tags": [
+          "Genie"
+        ],
+        "responses": {
+          "200": {
+            "description": "7-component orchestrated Genie Agent specification & ask-vs-act rules"
+          }
+        }
+      }
+    },
+    "/api/genie/orchestrate": {
+      "post": {
+        "operationId": "orchestrateGenieTurn",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured 7-component orchestrated Genie turn response & component trace"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/intent/extract": {
+      "post": {
+        "operationId": "extractGenieIntent",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Extracted canonical intent, monotonic constraints, safety conflicts & optional catalog matches"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/conversations": {
+      "post": {
+        "operationId": "createGenieConversation",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created persistent multi-turn Genie conversation"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listGenieConversations",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated user's recent Genie conversations"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/conversations/{id}": {
+      "get": {
+        "operationId": "getGenieConversationById",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Genie conversation detail with ordered multi-turn messages & activeOrderId"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 belongs to another user"
+          },
+          "404": {
+            "description": "Conversation not found"
+          }
+        }
+      }
+    },
+    "/api/genie/clarify": {
+      "post": {
+        "operationId": "evaluateGenieClarification",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ask-vs-Act ClarificationDecision (at most 1 question + quick-reply options) & Evaluator Q2 summary"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/approval/prepare": {
+      "post": {
+        "operationId": "prepareGenieOrderApproval",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-verified 10-point OrderApprovalPacket & backend confirmationId"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Blocked by PolicyEngine (empty cart, diet, allergen, or budget)"
+          }
+        }
+      }
+    },
+    "/api/genie/approval/confirm": {
+      "post": {
+        "operationId": "confirmGenieOrderApproval",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Approval evaluated (placed order, declined/revoked, or awaiting renewed approval)"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 cross-user confirmation"
+          },
+          "409": {
+            "description": "Expired, already used, or cart modified after preview"
+          },
+          "422": {
+            "description": "Policy violation or high-value confirmation required"
+          }
+        }
+      }
+    },
+    "/api/genie/memory": {
+      "get": {
+        "operationId": "getGeniePreferenceMemory",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Confirmed user-approved preference memory summary & privacy policy"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/memory/propose": {
+      "post": {
+        "operationId": "proposeGeniePreferenceMemory",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Non-sensitive preference proposals (silentAutoSavedCount=0) & blocked sensitive attempts"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/memory/confirm": {
+      "post": {
+        "operationId": "confirmGeniePreferenceMemory",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Explicitly user-approved taste preference saved"
+          },
+          "400": {
+            "description": "Validation error (explicitUserConsent: true required)"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Blocked sensitive health/medical/allergen/diet content"
+          }
+        }
+      }
+    },
+    "/api/orders/stream": {
+      "get": {
+        "operationId": "streamUserOrders",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/event-stream pushing authenticated user's live order transitions"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/stream": {
+      "get": {
+        "operationId": "streamOrderById",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/event-stream pushing deterministic lifecycle transitions for a single owned order"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden \u2014 order belongs to another user"
+          },
+          "404": {
+            "description": "Order not found"
+          }
+        }
+      }
+    },
+    "/api/genie/memory/usual": {
+      "get": {
+        "operationId": "getGenieUsualOrders",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified usual-order suggestions re-checked against live availability and current PolicyEngine rules"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/memory/usual/reorder": {
+      "post": {
+        "operationId": "reorderGenieUsualOrder",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified eligible items added to cart (never auto-placed); skipped items reported honestly"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "No historical order found for requested restaurant"
+          },
+          "422": {
+            "description": "Restaurant closed or all usual items blocked by current safety policy"
+          }
+        }
+      }
+    },
+    "/api/genie/multilingual/normalize": {
+      "post": {
+        "operationId": "normalizeGenieMultilingual",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized multilingual query (EN/Hindi/Hinglish), parsed Indian currency expressions, regional food matches & extracted constraints"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/genie/voice/turn": {
+      "post": {
+        "operationId": "runGenieVoiceTurn",
+        "tags": [
+          "Genie"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Voice turn executed via identical approval/PolicyEngine workflow with TTS-ready speechReplyText"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/group-orders": {
+      "post": {
+        "operationId": "createGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Group session created with shareable invite code"
+          },
+          "422": {
+            "description": "Restaurant closed"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listGroupOrders",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Group orders hosted or joined by user"
+          }
+        }
+      }
+    },
+    "/api/group-orders/invite/{inviteCode}": {
+      "get": {
+        "operationId": "getGroupInvitePreview",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Invite metadata"
+          },
+          "404": {
+            "description": "Unknown invite"
+          },
+          "410": {
+            "description": "Expired invite"
+          }
+        }
+      }
+    },
+    "/api/group-orders/join": {
+      "post": {
+        "operationId": "joinGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Joined group session"
+          },
+          "409": {
+            "description": "Group full or closed"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}": {
+      "get": {
+        "operationId": "getGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shared group cart"
+          },
+          "403": {
+            "description": "Not a participant"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}/items": {
+      "post": {
+        "operationId": "addGroupOrderItem",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item added after participant PolicyEngine validation"
+          },
+          "422": {
+            "description": "Policy violation"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}/items/{itemId}": {
+      "patch": {
+        "operationId": "updateGroupOrderItem",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item quantity updated"
+          },
+          "403": {
+            "description": "Not item owner or host"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeGroupOrderItem",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item removed"
+          },
+          "403": {
+            "description": "Not item owner or host"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}/preview": {
+      "post": {
+        "operationId": "previewGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Host-only server confirmation preview"
+          },
+          "403": {
+            "description": "Host only"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}/confirm": {
+      "post": {
+        "operationId": "confirmGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Group order confirmed & placed"
+          },
+          "403": {
+            "description": "Host only"
+          },
+          "422": {
+            "description": "Invalid/expired confirmation or >\u20b92,000 gate"
+          }
+        }
+      }
+    },
+    "/api/group-orders/{id}/cancel": {
+      "post": {
+        "operationId": "cancelGroupOrder",
+        "tags": [
+          "GroupOrders"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Group session cancelled"
+          },
+          "403": {
+            "description": "Host only"
+          }
+        }
+      }
+    },
+    "/api/ready": {
+      "get": {
+        "operationId": "getApiReadiness",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service ready \u2014 PostgreSQL connected and /mcp mounted"
+          },
+          "503": {
+            "description": "Service degraded \u2014 database unreachable"
+          }
+        }
+      }
+    },
+    "/api/restaurants/contextual": {
+      "get": {
+        "operationId": "getContextualRestaurantSuggestions",
+        "tags": [
+          "Discovery",
+          "Bonus"
+        ],
+        "responses": {
+          "200": {
+            "description": "Weather and time-of-day policy-filtered dish suggestions"
+          }
+        }
+      }
+    },
+    "/api/genie/contextual": {
+      "get": {
+        "operationId": "getGenieContextualSuggestions",
+        "tags": [
+          "Genie",
+          "Bonus"
+        ],
+        "responses": {
+          "200": {
+            "description": "Genie contextual dish suggestions with starter prompts"
+          }
+        }
+      }
+    },
+    "/api/admin/overview": {
+      "get": {
+        "operationId": "getAdminOverview",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Admin KPIs & order analytics"
+          }
+        }
+      }
+    },
+    "/api/admin/restaurants/{id}/status": {
+      "patch": {
+        "operationId": "adminToggleRestaurantStatus",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurant status updated"
+          }
+        }
+      }
+    },
+    "/api/admin/dishes/{id}/availability": {
+      "patch": {
+        "operationId": "adminToggleDishAvailability",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Dish availability updated"
+          }
+        }
+      }
+    },
+    "/api/admin/images": {
+      "get": {
+        "operationId": "listAdminImageAssets",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Curated image assets & Unsplash attributions"
+          }
+        }
+      }
+    },
+    "/api/admin/audit-logs": {
+      "get": {
+        "operationId": "listAdminAuditLogs",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Admin audit trail"
+          }
+        }
+      }
+    }
+  }
+}

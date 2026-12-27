@@ -1,0 +1,54 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "04",
+  "step": "4.3",
+  "title": "Mandatory Competition Evaluation Token & MCP Bearer Verification Contract",
+  "generated_at_ist": "2026-12-23T21:45:00+05:30",
+  "endpoint": {
+    "method": "POST",
+    "primary_path": "/api/eval/token",
+    "versioned_alias": "/api/v1/eval/token",
+    "auth": "public",
+    "rate_limit": "120 req/min",
+    "status_success": 200
+  },
+  "request_example": {
+    "diet": "veg",
+    "allergens": [
+      "peanuts"
+    ],
+    "city": "Hyderabad",
+    "budget": 500
+  },
+  "response_example": {
+    "token": "<HS256 signed JWT with tokenType='eval'>"
+  },
+  "provisioning_behavior": {
+    "creates_fresh_user_every_call": true,
+    "is_eval_user": true,
+    "password_login_blocked": true,
+    "cookie_channel_blocked": true,
+    "allergen_alias_normalization": true,
+    "default_budget_when_omitted_inr": 500,
+    "coordinate_assignment": "Deterministic CITY_CENTROIDS[city] from dataset/raw/restaurants.json",
+    "tables_written_atomically": [
+      "users",
+      "user_profiles",
+      "user_addresses",
+      "carts"
+    ]
+  },
+  "mcp_verification": {
+    "endpoint": "/mcp",
+    "header": "Authorization: Bearer <token>",
+    "accepted_token_types": [
+      "eval",
+      "bearer"
+    ],
+    "rejected_token_types": [
+      "session"
+    ],
+    "verifies_live_db_user": true,
+    "isolation_mode": "Stateless per-request McpServer bound strictly to verified authUser.userId"
+  }
+}

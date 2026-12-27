@@ -1,0 +1,51 @@
+{
+  "milestone": "chat_3",
+  "module": "Flagship Genie Workspace Redesign (BiteBerry + EatEasy) + Weather & Time-of-Day Contextual Bonus Engine",
+  "twelve_genie_interaction_states": [
+    "WELCOME",
+    "UNDERSTANDING_REQUEST",
+    "EXTRACTING_CONSTRAINTS",
+    "CLARIFICATION_REQUIRED",
+    "SEARCHING",
+    "RECOMMENDATIONS_READY",
+    "CART_UPDATING",
+    "POLICY_VALIDATION",
+    "ORDER_PREVIEW",
+    "AWAITING_USER_APPROVAL",
+    "ORDER_PLACED",
+    "TRACKING"
+  ],
+  "contextual_bonus_service": "packages/commerce/src/contextualDiscoveryService.ts",
+  "contextual_api_endpoints": [
+    "GET /api/restaurants/contextual",
+    "GET /api/genie/contextual"
+  ],
+  "openapi_operations_total": 74,
+  "supported_weather_conditions": [
+    "rainy",
+    "hot",
+    "cool",
+    "pleasant",
+    "cloudy"
+  ],
+  "supported_time_of_day_slots": [
+    "breakfast",
+    "lunch",
+    "evening_snack",
+    "dinner",
+    "late_night"
+  ],
+  "safety_invariants": {
+    "strict_policy_engine_diet_and_allergen_filtering": true,
+    "open_restaurants_and_available_dishes_only": true,
+    "never_bypasses_checkout_approval": true
+  },
+  "ui_upgrades": [
+    "apps/web/src/components/genie/interactionStateMachine.ts",
+    "apps/web/src/components/genie/GenieStateProgressBar.tsx",
+    "apps/web/src/components/genie/GenieRecommendationStrip.tsx",
+    "apps/web/src/components/ai/ChatMessage.tsx",
+    "apps/web/src/components/discovery/ContextualCravingsBar.tsx"
+  ],
+  "next_chat": "chat_4"
+}

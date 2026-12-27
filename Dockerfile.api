@@ -1,0 +1,48 @@
+# ==============================================================================
+# Twiggy Genie — Production Persistent Node Container (Commerce API + /mcp)
+# Supports long-lived Streamable HTTP MCP (/mcp) & SSE order/chat streams.
+# Target hosts: Railway, Render, Fly.io, or any persistent Docker/Kubernetes host.
+# ==============================================================================
+FROM node:22-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
+
+FROM base AS deps
+WORKDIR /app
+COPY package.json pnpm-workspace.yaml tsconfig.base.json turbo.json ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/mcp-server/package.json apps/mcp-server/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/shared/package.json packages/shared/package.json
+COPY packages/database/package.json packages/database/package.json
+COPY packages/policy-engine/package.json packages/policy-engine/package.json
+COPY packages/commerce/package.json packages/commerce/package.json
+COPY packages/agent/package.json packages/agent/package.json
+RUN pnpm install --no-frozen-lockfile
+
+FROM deps AS runtime
+WORKDIR /app
+COPY packages/ ./packages/
+COPY apps/api/ ./apps/api/
+COPY apps/mcp-server/ ./apps/mcp-server/
+COPY dataset/processed/ ./dataset/processed/
+COPY docs/openapi.json ./docs/openapi.json
+
+# Generate Prisma Client for PostgreSQL 16 (Neon / Supabase)
+RUN pnpm --filter @twiggy/database db:generate
+
+# Run as least-privilege non-root user
+RUN addgroup -S twiggy && adduser -S twiggy -G twiggy && chown -R twiggy:twiggy /app
+USER twiggy
+
+ENV NODE_ENV=production
+ENV APP_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=4000
+EXPOSE 4000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:4000/api/health || exit 1
+
+CMD ["pnpm", "--filter", "@twiggy/api", "start"]

@@ -1,0 +1,29 @@
+{
+  "step": "8.5",
+  "phase": "08",
+  "module": "Clarification Engine",
+  "package": "@twiggy/agent",
+  "engine_file": "packages/agent/src/orchestrator/clarificationEngine.ts",
+  "orchestrator_file": "packages/agent/src/orchestrator/orchestrator.ts",
+  "max_questions_per_turn": 1,
+  "never_ask_unnecessary_questions": true,
+  "canonical_roadmap_example": {
+    "trigger": "DIETARY_JAIN_VS_VEG_AMBIGUITY",
+    "question": "Would you prefer a Jain meal or a regular vegetarian meal?",
+    "options": [
+      "Jain meal (strict Jain-friendly)",
+      "Regular vegetarian meal"
+    ]
+  },
+  "clarification_triggers": [
+    "DIETARY_JAIN_VS_VEG_AMBIGUITY",
+    "UNDERSPECIFIED_REQUEST",
+    "MISSING_ORDER_ID",
+    "MISSING_CART_REFERENCE",
+    "RESTAURANT_SWITCH_CONFLICT",
+    "DISH_SAFETY_ALTERNATIVE_CHOICE",
+    "BUDGET_OVERRIDE_DECISION"
+  ],
+  "evaluator_walkthrough_q2_addressed": true,
+  "rest_endpoint_added": "POST /api/genie/clarify"
+}

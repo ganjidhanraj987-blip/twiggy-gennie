@@ -1,0 +1,376 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "02",
+  "step": "2.1",
+  "title": "Locked Technology Stack, Compatibility Matrix & Deployment Contract",
+  "generated_at_ist": "2026-12-23T20:35:00+05:30",
+  "runtime_engines": {
+    "node": ">=20.18.0 <23.0.0",
+    "pnpm": "^9.15.0",
+    "typescript": "^5.7.2",
+    "python_for_audit_scripts": ">=3.10"
+  },
+  "layers": [
+    {
+      "layer": "Frontend",
+      "technology": "Next.js 15 (App Router) + React 19 + TypeScript",
+      "packages": {
+        "next": "^15.1.6",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+      },
+      "requirements_served": [
+        "M1",
+        "M4",
+        "G1",
+        "G3",
+        "B1",
+        "B2",
+        "B4"
+      ],
+      "rationale": "App Router streaming routes, Server Components, seamless Vercel AI SDK integration, and zero-config Vercel production hosting."
+    },
+    {
+      "layer": "Styling",
+      "technology": "Tailwind CSS v3.4 + CSS Variables (Forest/Mint/Cream/Charcoal/Coral tokens)",
+      "packages": {
+        "tailwindcss": "^3.4.17",
+        "postcss": "^8.4.49",
+        "autoprefixer": "^10.4.20",
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^2.6.0"
+      },
+      "requirements_served": [
+        "M4",
+        "G1"
+      ],
+      "rationale": "Tailwind v3.4 avoids v4 PostCSS/shadcn compatibility friction while delivering full design-token control and compact production CSS."
+    },
+    {
+      "layer": "UI Components",
+      "technology": "shadcn/ui (Radix UI primitives + CVA)",
+      "packages": {
+        "class-variance-authority": "^0.7.1",
+        "@radix-ui/react-dialog": "^1.1.4",
+        "@radix-ui/react-tabs": "^1.1.2",
+        "@radix-ui/react-slot": "^1.1.1"
+      },
+      "requirements_served": [
+        "M1",
+        "M4",
+        "G1",
+        "G3"
+      ],
+      "rationale": "Accessible, composable primitives owned directly in apps/web/components/ui with zero heavy runtime overhead."
+    },
+    {
+      "layer": "Icons",
+      "technology": "Lucide React",
+      "packages": {
+        "lucide-react": "^0.469.0"
+      },
+      "requirements_served": [
+        "M4"
+      ],
+      "rationale": "Tree-shakeable crisp vector icons matching modern SaaS & food-commerce UX."
+    },
+    {
+      "layer": "Backend",
+      "technology": "Node.js + Fastify v5 + TypeScript",
+      "packages": {
+        "fastify": "^5.2.0",
+        "@fastify/cors": "^10.0.1",
+        "@fastify/cookie": "^11.0.2",
+        "@fastify/helmet": "^12.0.1",
+        "@fastify/rate-limit": "^10.2.0"
+      },
+      "requirements_served": [
+        "M1",
+        "M2",
+        "M3",
+        "M5",
+        "G3"
+      ],
+      "rationale": "Low-overhead schema-first HTTP server with built-in Pino structured JSON logging, app.inject() integration testing, and reply.hijack() raw Node HTTP access for MCP Streamable HTTP and SSE."
+    },
+    {
+      "layer": "Database",
+      "technology": "PostgreSQL 16 (Neon Managed Postgres)",
+      "packages": {
+        "pg": "^8.13.1"
+      },
+      "requirements_served": [
+        "M1",
+        "M2",
+        "M3",
+        "M5",
+        "M6",
+        "G2"
+      ],
+      "rationale": "Persistent ACID relational store supporting serializable/row-locked checkout transactions, unique confirmationId idempotency locks, native String[] allergens, and free always-available branching through Jan 31, 2027."
+    },
+    {
+      "layer": "ORM",
+      "technology": "Prisma ORM v6",
+      "packages": {
+        "prisma": "^6.1.0",
+        "@prisma/client": "^6.1.0"
+      },
+      "requirements_served": [
+        "M1",
+        "M2",
+        "M5"
+      ],
+      "rationale": "Type-safe relational queries, interactive $transaction() support for atomic place_order, repeatable migrations, and clean seed scripts."
+    },
+    {
+      "layer": "AI & Agent",
+      "technology": "Vercel AI SDK v4 + Gemini 2.5 Flash (primary) + Groq/OpenRouter (fallback)",
+      "packages": {
+        "ai": "^4.3.0",
+        "@ai-sdk/google": "^1.2.0",
+        "@ai-sdk/openai": "^1.3.0",
+        "@ai-sdk/react": "^1.2.0"
+      },
+      "requirements_served": [
+        "M4",
+        "M6",
+        "G1",
+        "G2",
+        "B2"
+      ],
+      "rationale": "Native multi-step tool calling (maxSteps), UI streaming with structured tool-invocation traces (G1), low latency, and economical token cost for 40-intent evaluation sweeps."
+    },
+    {
+      "layer": "MCP",
+      "technology": "Official MCP TypeScript SDK (@modelcontextprotocol/sdk) \u2014 Streamable HTTP",
+      "packages": {
+        "@modelcontextprotocol/sdk": "^1.12.0"
+      },
+      "requirements_served": [
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "rationale": "Official protocol-compliant McpServer + StreamableHTTPServerTransport (stateless per-request user binding) ensuring 100% compatibility with Claude Desktop, Cursor, MCP Inspector, and automated hidden tests."
+    },
+    {
+      "layer": "Validation",
+      "technology": "Zod v3.24 (Shared Contracts)",
+      "packages": {
+        "zod": "^3.24.2"
+      },
+      "requirements_served": [
+        "M1",
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "rationale": "Single runtime + static TypeScript schema source across REST API, MCP tool input/output schemas, PolicyEngine, and env validation. Pinned to v3.24.x for full compatibility with MCP SDK & Vercel AI SDK."
+    },
+    {
+      "layer": "Auth & Cryptography",
+      "technology": "bcryptjs + jsonwebtoken + Node crypto (SHA-256)",
+      "packages": {
+        "bcryptjs": "^2.4.3",
+        "jsonwebtoken": "^9.0.2"
+      },
+      "requirements_served": [
+        "M1",
+        "M3",
+        "M5"
+      ],
+      "rationale": "Pure-JS bcrypt avoids native C++ build tool failures on Windows; HS256 JWTs authenticate both browser cookies and /mcp Bearer tokens; SHA-256 generates deterministic cartHash."
+    },
+    {
+      "layer": "Realtime",
+      "technology": "Server-Sent Events (SSE) over Fastify raw response",
+      "packages": {},
+      "requirements_served": [
+        "G3"
+      ],
+      "rationale": "Unidirectional server-to-client order status updates work cleanly over standard HTTPS proxies without WebSocket upgrade fragility."
+    },
+    {
+      "layer": "Testing & Quality",
+      "technology": "Vitest + Fastify inject() + Playwright + MCP Inspector + ESLint/Prettier",
+      "packages": {
+        "vitest": "^2.1.8",
+        "@playwright/test": "^1.49.0",
+        "tsx": "^4.19.2",
+        "eslint": "^9.17.0",
+        "prettier": "^3.4.2"
+      },
+      "requirements_served": [
+        "M2",
+        "M3",
+        "M5",
+        "M6"
+      ],
+      "rationale": "Fast TypeScript unit/security/integration tests via Vitest + Fastify inject() without needing open TCP ports, plus real MCP client verification via MCP Inspector."
+    },
+    {
+      "layer": "Deployment",
+      "technology": "Vercel (apps/web) + Persistent Node Host (Railway / Render / Fly.io for API + /mcp) + Neon PostgreSQL",
+      "packages": {},
+      "requirements_served": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "rationale": "MCP Streamable HTTP & SSE MUST run on persistent Node infrastructure (never short-lived serverless functions). Unified runtime option serves /api/* and /mcp from one persistent process while keeping apps/api and apps/mcp-server cleanly separated in source."
+    }
+  ],
+  "mcp_hosting_constraint": {
+    "allow_serverless_for_mcp": false,
+    "transport": "StreamableHTTPServerTransport",
+    "session_mode": "stateless_per_request_bearer_isolation",
+    "fastify_bridge": "reply.hijack() -> transport.handleRequest(req.raw, reply.raw, req.body)",
+    "keep_alive_endpoint": "GET /api/health",
+    "uptime_retention_until": "2027-01-31"
+  },
+  "workspace_topology": {
+    "apps": [
+      "apps/web",
+      "apps/api",
+      "apps/mcp-server"
+    ],
+    "packages": [
+      "packages/contracts",
+      "packages/shared",
+      "packages/database",
+      "packages/policy-engine",
+      "packages/commerce",
+      "packages/agent",
+      "packages/evaluation"
+    ],
+    "deployment_units": {
+      "unit_1_web": {
+        "app": "apps/web",
+        "host": "Vercel",
+        "connects_to": [
+          "unit_2_backend"
+        ]
+      },
+      "unit_2_backend": {
+        "apps": [
+          "apps/api",
+          "apps/mcp-server"
+        ],
+        "runtime_mode": "unified_persistent_node_process_with_standalone_mcp_entry",
+        "routes": [
+          "/api/*",
+          "/mcp"
+        ],
+        "host": "Railway / Render / Fly.io (Persistent Node 20+)",
+        "connects_to": [
+          "unit_3_db"
+        ]
+      },
+      "unit_3_db": {
+        "service": "Neon PostgreSQL 16",
+        "persistent_until": "2027-01-31"
+      }
+    }
+  },
+  "compatibility_guards": [
+    {
+      "id": "COMPAT-01",
+      "rule": "Pin Zod to ^3.24.2 (do NOT upgrade to Zod v4 mid-sprint)",
+      "reason": "@modelcontextprotocol/sdk and Vercel AI SDK v4 schema converters rely on Zod v3 internals."
+    },
+    {
+      "id": "COMPAT-02",
+      "rule": "Use bcryptjs (pure JS) instead of native node-bcrypt",
+      "reason": "Eliminates node-gyp / Visual Studio C++ Build Tools failures on Windows development machines."
+    },
+    {
+      "id": "COMPAT-03",
+      "rule": "Use Fastify reply.hijack() when handing /mcp and SSE /api/orders/:id/stream to raw Node ServerResponse",
+      "reason": "Prevents Fastify from attempting double-send headers after StreamableHTTPServerTransport or SSE writes to res.raw."
+    },
+    {
+      "id": "COMPAT-04",
+      "rule": "Run unified Fastify server mounting both /api/* and /mcp in local dev & production (while keeping apps/mcp-server runnable standalone)",
+      "reason": "Cuts memory usage on 8 GB RAM Windows dev laptops, eliminates duplicate DB pools, and guarantees one single PolicyEngine + Commerce spine."
+    }
+  ],
+  "environment_variables": {
+    "database": [
+      "DATABASE_URL",
+      "DIRECT_URL"
+    ],
+    "auth": [
+      "JWT_SECRET",
+      "COOKIE_SECRET",
+      "JWT_EXPIRES_IN"
+    ],
+    "ai": [
+      "LLM_PROVIDER",
+      "GOOGLE_GENERATIVE_AI_API_KEY",
+      "GROQ_API_KEY",
+      "OPENROUTER_API_KEY",
+      "LLM_MODEL"
+    ],
+    "server": [
+      "NODE_ENV",
+      "PORT",
+      "HOST",
+      "CORS_ORIGIN",
+      "PUBLIC_API_URL",
+      "PUBLIC_MCP_URL",
+      "DELIVERY_SPEED_KMH"
+    ],
+    "web": [
+      "NEXT_PUBLIC_API_URL",
+      "NEXT_PUBLIC_MCP_URL",
+      "INTERNAL_API_URL"
+    ],
+    "evals": [
+      "EVAL_TARGET_API_URL",
+      "EVAL_TARGET_MCP_URL",
+      "EVAL_CONCURRENCY"
+    ]
+  },
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "TypeScript Monorepo with pnpm Workspaces",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-002",
+      "title": "Fastify v5 Backend with Raw HTTP Bridge for Streamable HTTP MCP & SSE",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-003",
+      "title": "Neon Managed PostgreSQL 16 + Prisma v6 ORM",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-004",
+      "title": "Stateless Per-Request Bearer Auth on /mcp (Zero Cross-User Session Leak)",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-005",
+      "title": "Vercel AI SDK v4 + Gemini 2.5 Flash Primary with OpenAI-Compatible Fallback",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-006",
+      "title": "Zod v3.24 Shared Contracts & Pure-JS bcryptjs for Windows/Linux Parity",
+      "status": "Accepted"
+    },
+    {
+      "id": "ADR-007",
+      "title": "Persistent Node Hosting for API+/mcp + Vercel for Web (No Serverless MCP)",
+      "status": "Accepted"
+    }
+  ]
+}

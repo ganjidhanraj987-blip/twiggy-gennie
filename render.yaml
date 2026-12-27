@@ -1,0 +1,44 @@
+# ==============================================================================
+# Twiggy Genie — Render Blueprint (Persistent Node Host for Commerce API + /mcp)
+# Supports long-lived Streamable HTTP MCP & SSE connections (never serverless).
+# ==============================================================================
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    region: singapore
+    plan: starter
+    healthCheckPath: /api/ready
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: COOKIE_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: PUBLIC_MCP_URL
+        sync: false
+      - key: LLM_PROVIDER
+        value: google
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: GOOGLE_GENERATIVE_AI_API_KEY
+        sync: false

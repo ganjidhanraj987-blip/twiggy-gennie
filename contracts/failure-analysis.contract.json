@@ -1,0 +1,30 @@
+{
+  "step": "11.4",
+  "phase": "11",
+  "module": "Failure Analysis and Regression Suite",
+  "engine_file": "packages/evaluation/src/reports/failureAnalysis.ts",
+  "runner_file": "packages/evaluation/src/runner/failureAnalysisReport.ts",
+  "regression_suite_file": "tests/unit/evaluation-regressions.test.ts",
+  "eight_mandatory_fields": [
+    "originalIntent",
+    "expectedResult",
+    "actualResult",
+    "toolTrace",
+    "policyDecision",
+    "rootCause",
+    "fix",
+    "regressionTest"
+  ],
+  "resolved_failure_ids": [
+    "FA-01",
+    "FA-02",
+    "FA-03",
+    "FA-04"
+  ],
+  "open_failures_count": 0,
+  "report_artifacts": [
+    "packages/evaluation/reports/failure-analysis.report.json",
+    "packages/evaluation/reports/failure-analysis.report.md",
+    "apps/web/src/lib/failureAnalysisSnapshot.ts"
+  ]
+}

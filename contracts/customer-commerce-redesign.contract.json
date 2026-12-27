@@ -1,0 +1,70 @@
+{
+  "milestone": "chat_2",
+  "module": "Customer Commerce UI Redesign (Reference Images 01-10)",
+  "redesigned_surfaces": [
+    {
+      "route": "/",
+      "file": "apps/web/src/app/page.tsx",
+      "reference_inspiration": "Aahaaram + Gastronomie + Spicy Vihaar",
+      "key_features": [
+        "Editorial dark-navy hero with real WebP background & city/dish quick search",
+        "Floating 4-dish Indian culinary photo mosaic with INR pricing",
+        "4-column Featured Gourmet Dishes real-photo grid",
+        "All 4 mandatory public sections preserved (#how-it-works, #features, #discovery, #mcp)"
+      ]
+    },
+    {
+      "route": "/restaurants",
+      "file": "apps/web/src/app/restaurants/page.tsx",
+      "reference_inspiration": "FoodGo",
+      "key_features": [
+        "Top city selector, wide search bar, Filter Drawer & 8 Cuisine Chips",
+        "Compact horizontal 'Restaurants nearby' strip with circular photos & Free >= \u20b9499 badge",
+        "3-column 'Popular orders today' real-photo dish showcase grid"
+      ]
+    },
+    {
+      "route": "/restaurants/[id]",
+      "file": "apps/web/src/app/restaurants/[id]/page.tsx",
+      "reference_inspiration": "Rao's & Co.",
+      "key_features": [
+        "Full-bleed real restaurant cover photo with editorial dark scrim",
+        "Warm-cream 'Signature Creations' top-3 dish spotlight with BESTSELLER/SIGNATURE chips",
+        "Grounded Allergen & Dietary Disclosure + DishCard real photos & specs modal"
+      ]
+    },
+    {
+      "route": "/cart",
+      "file": "apps/web/src/app/cart/page.tsx",
+      "reference_inspiration": "YumBites + Shuvon Khan",
+      "key_features": [
+        "Spacious 2-column layout with circular dish photos & coral-orange pill steppers",
+        "Custom empty-cart SVG illustration & dashed 'Add More Items' CTA",
+        "Sticky PriceSummary, BudgetGuardrailMeter & server-preview checkout CTA"
+      ]
+    },
+    {
+      "route": "/orders & /orders/[id]",
+      "file": "apps/web/src/app/orders/page.tsx",
+      "reference_inspiration": "NutriBite + Shuvon Khan",
+      "key_features": [
+        "4-tab status filter (All Orders, Ongoing, Completed, Cancelled) with live SSE updates",
+        "Circular food thumbnails on every order row + 'Order Again' & 'View Details ->'",
+        "Right-hand Order Summary KPIs card + direct Order ID Track Your Order lookup",
+        "Delivery route SVG banner & Dispatch partner card on /orders/[id]"
+      ]
+    },
+    {
+      "route": "/profile",
+      "file": "apps/web/src/components/profile/ProfileSettingsShell.tsx",
+      "reference_inspiration": "CookUnity Taste Profile",
+      "key_features": [
+        "CookUnity-inspired Taste Profile dark header with customer avatar",
+        "1-click 'No allergies' toggle alongside canonical allergen pills & visual diet cards"
+      ]
+    }
+  ],
+  "zero_emojis_or_unicode_stars_verified": true,
+  "playwright_selectors_preserved": true,
+  "next_chat": "chat_3"
+}

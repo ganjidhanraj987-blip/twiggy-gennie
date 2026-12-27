@@ -1,0 +1,33 @@
+{
+  "step": "10.2",
+  "phase": "10",
+  "module": "Preference Memory \u2014 Usual Order Reorder",
+  "priority": "High",
+  "canonical_roadmap_prompt": "Your usual order from Meghana's?",
+  "engine_file": "packages/agent/src/orchestrator/usualOrderMemory.ts",
+  "rest_endpoints": [
+    "GET /api/genie/memory/usual",
+    "POST /api/genie/memory/usual/reorder"
+  ],
+  "ui_component": "apps/web/src/components/ai/UsualOrderCard.tsx",
+  "item_verification_statuses": [
+    "ELIGIBLE",
+    "PRICE_CHANGED",
+    "UNAVAILABLE",
+    "BLOCKED_BY_SAFETY_POLICY"
+  ],
+  "readiness_statuses": [
+    "READY",
+    "PARTIALLY_AVAILABLE",
+    "RESTAURANT_CLOSED",
+    "BLOCKED_BY_SAFETY",
+    "NO_HISTORY_FOUND"
+  ],
+  "safety_and_freshness_invariants": {
+    "retrieves_actual_confirmed_non_cancelled_orders_only": true,
+    "verifies_live_restaurant_open_status": true,
+    "verifies_live_dish_availability_and_current_prices": true,
+    "reapplies_current_dietary_and_allergen_policy_engine_rules": true,
+    "never_auto_places_order_without_preview_and_explicit_approval": true
+  }
+}

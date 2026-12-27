@@ -1,0 +1,116 @@
+name: Twiggy Genie CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  contracts-and-dataset:
+    name: Phase Contracts & Dataset Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Python contract & standards validators
+        run: |
+          python3 scripts/audit_dataset.py
+          python3 scripts/validate_personas.py
+          python3 scripts/validate_journeys.py
+          python3 scripts/validate_prd.py
+          python3 scripts/validate_tech_stack.py
+          python3 scripts/validate_monorepo.py
+          python3 scripts/validate_engineering_standards.py
+          python3 scripts/validate_environments.py
+          python3 scripts/inspect_dataset.py
+          python3 scripts/validate_pipeline.py
+          python3 scripts/validate_database_design.py
+          python3 scripts/validate_database_performance.py
+          python3 scripts/validate_auth.py
+          python3 scripts/validate_onboarding.py
+          python3 scripts/validate_eval_token.py
+          python3 scripts/validate_profile_settings.py
+          python3 scripts/validate_discovery.py
+          python3 scripts/validate_menu.py
+          python3 scripts/validate_delivery.py
+          python3 scripts/validate_cart.py
+          python3 scripts/validate_orders.py
+          python3 scripts/validate_commerce_api.py
+          python3 scripts/validate_policy_engine.py
+          python3 scripts/validate_dietary_protection.py
+          python3 scripts/validate_allergen_protection.py
+          python3 scripts/validate_budget_protection.py
+          python3 scripts/validate_prompt_injection_protection.py
+          python3 scripts/validate_secure_confirmation.py
+          python3 scripts/validate_order_lifecycle_simulator.py
+          python3 scripts/validate_mcp_server_setup.py
+          python3 scripts/validate_mcp_eight_tools.py
+          python3 scripts/validate_mcp_tool_contracts.py
+          python3 scripts/validate_mcp_testing.py
+          python3 scripts/validate_mcp_security.py
+          python3 scripts/validate_agent_model_integration.py
+          python3 scripts/validate_agent_architecture.py
+          python3 scripts/validate_agent_intent_extraction.py
+          python3 scripts/validate_agent_multi_turn.py
+          python3 scripts/validate_agent_clarification.py
+          python3 scripts/validate_agent_order_approval.py
+          python3 scripts/validate_agent_preference_memory.py
+          python3 scripts/validate_design_system.py
+          python3 scripts/validate_component_architecture.py
+          python3 scripts/validate_page_inventory.py
+          python3 scripts/validate_genie_workspace.py
+          python3 scripts/validate_food_discovery_ux.py
+          python3 scripts/validate_cart_checkout_ux.py
+          python3 scripts/validate_live_order_tracking.py
+          python3 scripts/validate_usual_order_memory.py
+          python3 scripts/validate_hinglish_multilingual.py
+          python3 scripts/validate_voice_ordering.py
+          python3 scripts/validate_group_ordering.py
+          python3 scripts/validate_evaluation_framework.py
+          python3 scripts/validate_official_intents_eval.py
+          python3 scripts/validate_adversarial_security_eval.py
+          python3 scripts/validate_failure_analysis.py
+          python3 scripts/validate_e2e_testing.py
+          python3 scripts/validate_deployment_architecture.py
+          python3 scripts/scan_secrets.py
+          python3 scripts/validate_production_configuration.py
+          python3 scripts/validate_documentation.py
+          python3 scripts/validate_evaluator_walkthrough.py
+          python3 scripts/validate_image_library_design_overhaul.py
+          python3 scripts/validate_customer_commerce_redesign.py
+          python3 scripts/validate_genie_contextual_bonus.py
+          python3 scripts/validate_mcp_playground_and_admin.py
+          python3 scripts/validate_final_release_qa.py
+          python3 scripts/validate_zero_bugs.py
+
+  build-lint-test:
+    name: Lint, Typecheck, Unit Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Format check
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Remote MCP live-HTTP integration tests
+        run: pnpm test:mcp
+      - name: Adversarial MCP security tests
+        run: pnpm test:security
+      - name: Build workspace
+        run: pnpm build

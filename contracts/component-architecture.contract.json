@@ -1,0 +1,103 @@
+{
+  "step": "9.2",
+  "phase": "09",
+  "module": "Reusable Component Architecture",
+  "package": "@twiggy/web",
+  "root_barrel": "apps/web/src/components/index.ts",
+  "registry_module": "apps/web/src/components/registry.ts",
+  "showcase_route": "/components",
+  "total_component_groups": 9,
+  "total_canonical_components": 29,
+  "component_groups": [
+    {
+      "id": "layout",
+      "group": "Layout",
+      "components": [
+        "AppShell",
+        "Sidebar",
+        "Header",
+        "Footer"
+      ]
+    },
+    {
+      "id": "navigation",
+      "group": "Navigation",
+      "components": [
+        "Breadcrumb",
+        "Tabs",
+        "MobileNav"
+      ]
+    },
+    {
+      "id": "forms",
+      "group": "Forms",
+      "components": [
+        "Input",
+        "Select",
+        "Checkbox",
+        "Radio"
+      ]
+    },
+    {
+      "id": "feedback",
+      "group": "Feedback",
+      "components": [
+        "Toast",
+        "Alert",
+        "Modal",
+        "Tooltip"
+      ]
+    },
+    {
+      "id": "food",
+      "group": "Food",
+      "components": [
+        "RestaurantCard",
+        "DishCard",
+        "FoodBadge"
+      ]
+    },
+    {
+      "id": "ai",
+      "group": "AI",
+      "components": [
+        "ChatMessage",
+        "ChatInput",
+        "ToolTrace"
+      ]
+    },
+    {
+      "id": "commerce",
+      "group": "Commerce",
+      "components": [
+        "CartItem",
+        "PriceSummary",
+        "CheckoutPreview"
+      ]
+    },
+    {
+      "id": "orders",
+      "group": "Orders",
+      "components": [
+        "OrderTimeline",
+        "OrderStatus"
+      ]
+    },
+    {
+      "id": "data",
+      "group": "Data",
+      "components": [
+        "Table",
+        "Pagination",
+        "EmptyState"
+      ]
+    }
+  ],
+  "enforced_principles": [
+    "Single reusable component library shared across all 30 screens (no duplicate per-page UI)",
+    "All components consume Step 9.1 Tailwind & CSS design tokens (Forest, Fresh, Mint, Cream, Charcoal, White, Citrus, Coral)",
+    "DishCard & FoodBadge strictly display dataset-grounded fields and never fabricate allergen-free claims",
+    "CheckoutPreview & PriceSummary display server-generated pricing & confirmation IDs only",
+    "WCAG 2.1 keyboard/ARIA compliance (Escape modals/drawers, role=tablist, aria-current, role=alert)"
+  ]
+}

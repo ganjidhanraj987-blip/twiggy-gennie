@@ -1,0 +1,32 @@
+{
+  "step": "5.4",
+  "module": "Cart Service",
+  "single_source_service": "packages/commerce/src/cartService.ts",
+  "rest_endpoints": [
+    "GET /api/cart",
+    "POST /api/cart/items",
+    "PATCH /api/cart/items/:id",
+    "DELETE /api/cart/items/:id",
+    "DELETE /api/cart",
+    "POST /api/cart/validate"
+  ],
+  "mcp_tools_wired": [
+    "add_to_cart",
+    "view_cart"
+  ],
+  "pricing_rules": {
+    "currency": "INR",
+    "default_delivery_fee_inr": 30,
+    "free_delivery_threshold_inr": 499,
+    "default_tax_rate_percent": 5,
+    "high_value_threshold_inr": 2000
+  },
+  "invariants": [
+    "single_active_cart_per_user",
+    "single_restaurant_per_cart_unless_explicit_replace",
+    "serializable_transaction_on_every_mutation",
+    "optimistic_version_increment_and_sha256_cart_hash",
+    "auto_invalidate_unconsumed_confirmations_on_mutation",
+    "policy_engine_enforced_before_write"
+  ]
+}

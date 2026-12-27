@@ -1,0 +1,90 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "04",
+  "step": "4.2",
+  "title": "6-Step User Onboarding Wizard & Profile API Contract",
+  "generated_at_ist": "2026-12-23T21:40:00+05:30",
+  "wizard_route": "/onboarding",
+  "completion_redirect": "/genie",
+  "steps": [
+    {
+      "id": 1,
+      "key": "personal",
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "location",
+      "fields": [
+        "city",
+        "address",
+        "addressLabel",
+        "postalCode",
+        "lat?",
+        "lng?"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "diet",
+      "fields": [
+        "diet (veg | jain | eggetarian | nonveg)"
+      ]
+    },
+    {
+      "id": 4,
+      "key": "allergens",
+      "fields": [
+        "allergens[] (7 canonical allergens)"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "budget",
+      "fields": [
+        "defaultBudget (\u20b9100..\u20b950,000)"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "complete",
+      "action": "POST /api/profile/onboarding -> redirect /genie"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "paths": [
+        "/api/profile",
+        "/api/v1/profile"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "PATCH",
+      "paths": [
+        "/api/profile",
+        "/api/v1/profile"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/profile/onboarding",
+        "/api/v1/profile/onboarding"
+      ],
+      "auth": "requireAuth"
+    }
+  ],
+  "safety_guarantees": [
+    "All allergen aliases normalized to sorted canonical keys via normalizeAllergens()",
+    "Deterministic CITY_CENTROIDS fallback applied when city changes without explicit coordinates",
+    "Default UserAddress synchronized atomically with UserProfile inside Prisma transaction",
+    "All active unconsumed OrderConfirmations invalidated when diet, allergens, city, address, coords, or budget changes",
+    "Explicit UI warning distinguishing Vegetarian from Jain-friendly and avoiding unverified allergen-free claims"
+  ]
+}

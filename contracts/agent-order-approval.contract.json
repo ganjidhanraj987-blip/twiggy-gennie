@@ -1,0 +1,41 @@
+{
+  "step": "8.6",
+  "phase": "08",
+  "module": "Order Approval Workflow",
+  "package": "@twiggy/agent",
+  "workflow_file": "packages/agent/src/orchestrator/orderApprovalWorkflow.ts",
+  "confirmation_manager_file": "packages/agent/src/orchestrator/confirmationManager.ts",
+  "required_10_point_checklist": [
+    "cartCompleted",
+    "showsItems",
+    "showsQuantities",
+    "showsUnitPrices",
+    "showsSubtotalAndTotal",
+    "showsRestaurant",
+    "showsEta",
+    "showsDietaryInfo",
+    "asksForApproval",
+    "requiresExplicitApprovalAndValidConfirmation"
+  ],
+  "approval_states": [
+    "AWAITING_APPROVAL",
+    "AWAITING_HIGH_VALUE_APPROVAL",
+    "APPROVED_PLACED",
+    "DECLINED_BY_USER",
+    "EXPIRED_NEEDS_REFRESH",
+    "BLOCKED_BY_POLICY"
+  ],
+  "reply_verdicts": [
+    "EXPLICIT_APPROVE",
+    "EXPLICIT_HIGH_VALUE_APPROVE",
+    "EXPLICIT_DECLINE",
+    "AMBIGUOUS_NOT_APPROVAL"
+  ],
+  "high_value_threshold_inr": 2000,
+  "never_calls_place_order_on_ambiguous_comment": true,
+  "revokes_pending_confirmation_on_decline": true,
+  "rest_endpoints_added": [
+    "POST /api/genie/approval/prepare",
+    "POST /api/genie/approval/confirm"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "step": "10.1",
+  "phase": "10",
+  "module": "Live Order Tracking (SSE)",
+  "priority": "High",
+  "backend_event_bus": "packages/commerce/src/liveOrderEventBus.ts",
+  "sse_endpoints": [
+    "GET /api/orders/stream",
+    "GET /api/orders/:id/stream"
+  ],
+  "sse_event_types": [
+    "connected",
+    "order-snapshot",
+    "order-status",
+    "heartbeat",
+    "error"
+  ],
+  "four_required_live_surfaces": [
+    {
+      "surface": "active_order_page",
+      "file": "apps/web/src/app/orders/[id]/page.tsx"
+    },
+    {
+      "surface": "genie_chat",
+      "file": "apps/web/src/components/genie/GenieWorkspace.tsx"
+    },
+    {
+      "surface": "order_history",
+      "file": "apps/web/src/app/orders/page.tsx"
+    },
+    {
+      "surface": "notification_interface",
+      "file": "apps/web/src/components/realtime/NotificationBell.tsx"
+    }
+  ],
+  "security_invariants": {
+    "strict_user_scoped_event_bus": true,
+    "ownership_verified_before_sse_hijack": true,
+    "http_only_cookie_or_bearer_required": true,
+    "automatic_cleanup_on_disconnect_and_terminal_state": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "step": "8.1",
+  "phase": "08",
+  "module": "AI Model Integration",
+  "package": "@twiggy/agent",
+  "sdk": "ai@^4.3.0",
+  "providers_supported": [
+    "google",
+    "openai",
+    "groq",
+    "openrouter"
+  ],
+  "primary_provider": "google",
+  "primary_model": "gemini-2.5-flash",
+  "fallback_chain_default": [
+    "google",
+    "groq",
+    "openrouter",
+    "openai"
+  ],
+  "capabilities": {
+    "api_key_management": "packages/agent/src/llm/apiKeys.ts",
+    "provider_resolution_and_fallback": "packages/agent/src/llm/provider.ts",
+    "streaming_sse_responses": "packages/agent/src/llm/streaming.ts",
+    "tool_calling_8_commerce_tools": "packages/agent/src/llm/tools.ts",
+    "structured_outputs_zod": "packages/agent/src/llm/structured.ts",
+    "token_usage_and_cost_usd": "packages/agent/src/llm/usage.ts",
+    "model_error_classification_and_retry": "packages/agent/src/llm/errors.ts",
+    "intent_smoke_benchmark": "packages/agent/src/llm/benchmark.ts"
+  },
+  "sse_event_types": [
+    "meta",
+    "text-delta",
+    "tool-call",
+    "tool-result",
+    "usage",
+    "done",
+    "error"
+  ],
+  "bound_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "view_cart",
+    "preview_order",
+    "place_order",
+    "track_order",
+    "cancel_order"
+  ],
+  "rest_endpoints_added": [
+    "GET /api/genie/model/status",
+    "POST /api/genie/model/probe",
+    "POST /api/genie/chat/stream"
+  ],
+  "database_indexes_sql": "packages/database/prisma/sql/009_genie_model_telemetry.sql",
+  "cli_smoke_script": "scripts/llm-tool-smoke.ts"
+}

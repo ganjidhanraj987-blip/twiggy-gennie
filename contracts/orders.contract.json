@@ -1,0 +1,40 @@
+{
+  "step": "5.5",
+  "module": "Order Service",
+  "single_source_service": "packages/commerce/src/orderService.ts",
+  "state_machine_module": "packages/commerce/src/orderStateMachine.ts",
+  "rest_endpoints": [
+    "POST /api/orders/preview",
+    "POST /api/orders",
+    "GET /api/orders",
+    "GET /api/orders/:id",
+    "POST /api/orders/:id/cancel",
+    "PATCH /api/orders/:id/status"
+  ],
+  "mcp_tools_wired": [
+    "preview_order",
+    "place_order",
+    "track_order",
+    "cancel_order"
+  ],
+  "lifecycle_states": [
+    "PLACED",
+    "ACCEPTED",
+    "PREPARING",
+    "OUT_FOR_DELIVERY",
+    "DELIVERED",
+    "CANCELLED"
+  ],
+  "customer_cancellable_states": [
+    "PLACED",
+    "ACCEPTED"
+  ],
+  "confirmation_ttl_seconds": 300,
+  "invariants": [
+    "backend_owned_confirmation_id_single_use_and_expiring",
+    "unique_confirmation_id_lock_in_postgresql",
+    "immutable_order_item_price_and_allergen_snapshots",
+    "strict_user_ownership_isolation_on_track_and_cancel",
+    "renewed_explicit_approval_above_2000_inr"
+  ]
+}

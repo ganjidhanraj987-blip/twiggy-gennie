@@ -1,0 +1,26 @@
+{
+  "step": "10.3",
+  "phase": "10",
+  "module": "Hinglish & Multilingual Intent Interpretation",
+  "priority": "Medium",
+  "normalizer_file": "packages/agent/src/orchestrator/multilingualNormalizer.ts",
+  "rest_endpoint": "POST /api/genie/multilingual/normalize",
+  "ui_component": "apps/web/src/components/ai/LanguageModeBadge.tsx",
+  "supported_languages": [
+    "en",
+    "hi",
+    "hinglish"
+  ],
+  "five_required_test_dimensions": [
+    "English natural language",
+    "Hindi (Devanagari script + Devanagari numerals \u0966-\u096f)",
+    "Hinglish (Romanized Hindi + code-switched English)",
+    "Indian currency expressions (\u20b9, Rs., /-, rupaye, dedh sau, dhai sau, teen sau, paanch sau, 1k, 2k)",
+    "Regional Indian food terminology (golgappe/puchka, chole bhature, rajma chawal, pesarattu, bisi bele bath, payasam, mithai, jhinga, tahari)"
+  ],
+  "safety_invariants": {
+    "preserves_monotonic_diet_and_allergens_across_all_languages": true,
+    "devanagari_allergens_enforced": true,
+    "hinglish_allergen_postpositions_enforced": true
+  }
+}

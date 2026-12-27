@@ -1,0 +1,85 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "02",
+  "step": "2.4",
+  "title": "Three-Environment Separation & Credential Isolation Contract",
+  "generated_at_ist": "2026-12-23T20:45:00+05:30",
+  "environments": [
+    {
+      "id": "local_development",
+      "app_env": "development",
+      "node_env": "development",
+      "templates": [
+        ".env.development.example",
+        "apps/web/.env.development.example"
+      ],
+      "local_override_files_gitignored": [
+        ".env.development.local",
+        "apps/web/.env.local"
+      ],
+      "database_target": "Local PostgreSQL 16 (docker-compose.yml -> twiggy_dev) OR dedicated Neon 'dev' branch",
+      "api_url": "http://localhost:4000",
+      "mcp_url": "http://localhost:4000/mcp",
+      "web_url": "http://localhost:3000",
+      "log_level": "debug",
+      "secret_policy": "Dev-only secrets prefixed dev-local-; never accepted in staging or production"
+    },
+    {
+      "id": "staging_and_testing",
+      "app_env": "staging",
+      "test_sub_profile": "test",
+      "node_env": "production (staging) / test (automated tests)",
+      "templates": [
+        ".env.staging.example",
+        ".env.test.example",
+        "apps/web/.env.staging.example"
+      ],
+      "local_override_files_gitignored": [
+        ".env.staging.local",
+        ".env.test.local"
+      ],
+      "database_target": "Dedicated Neon 'staging' branch (sslmode=require) for staging; isolated local 'twiggy_test' DB for automated tests",
+      "api_url": "https://twiggy-api-staging.up.railway.app",
+      "mcp_url": "https://twiggy-api-staging.up.railway.app/mcp",
+      "web_url": "https://twiggy-genie-staging.vercel.app",
+      "log_level": "info (staging) / silent (test)",
+      "secret_policy": "Distinct 64-char hex JWT_SECRET & COOKIE_SECRET stored in host secret manager; zero overlap with dev or production"
+    },
+    {
+      "id": "production",
+      "app_env": "production",
+      "node_env": "production",
+      "templates": [
+        ".env.production.example",
+        "apps/web/.env.production.example"
+      ],
+      "local_override_files_gitignored": [
+        ".env.production.local"
+      ],
+      "database_target": "Dedicated Neon 'production' branch (twiggy_prod, sslmode=require, retained through Jan 31, 2027)",
+      "api_url": "https://twiggy-api.up.railway.app",
+      "mcp_url": "https://twiggy-api.up.railway.app/mcp",
+      "web_url": "https://twiggy-genie.vercel.app",
+      "log_level": "info",
+      "secret_policy": "Distinct 64-char hex JWT_SECRET & COOKIE_SECRET + dedicated production LLM API key; TLS + HTTPS strictly enforced by parseServerEnv()"
+    }
+  ],
+  "isolation_invariants": [
+    "No real .env or .env.*.local file is ever committed to Git (.gitignore enforces deny-by-default with !.env*.example allowlist).",
+    "Each environment uses an isolated database name/branch (twiggy_dev, twiggy_test, twiggy_staging, twiggy_prod).",
+    "JWT_SECRET and COOKIE_SECRET must be >= 32 chars, non-placeholder, and distinct from each other in staging and production.",
+    "Staging and production require sslmode=require on DATABASE_URL and https:// on PUBLIC_API_URL and PUBLIC_MCP_URL.",
+    "Remote /mcp stays hosted on persistent Node infrastructure in both staging and production (never short-lived serverless)."
+  ],
+  "phase_02_signoff_gate": {
+    "steps_completed": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4"
+    ],
+    "next_phase": "03",
+    "next_step": "3.1",
+    "ready_for_dataset_and_database_engineering": true
+  }
+}

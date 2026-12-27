@@ -1,0 +1,112 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "04",
+  "step": "4.4",
+  "title": "User Profile Settings, Multi-Address CRUD, Preference History & Account Security Contract (Phase 04 Sign-Off)",
+  "generated_at_ist": "2026-12-23T21:52:00+05:30",
+  "settings_route": "/profile",
+  "required_capabilities": [
+    "Profile editing (name, phone)",
+    "Dietary preferences (veg, jain, eggetarian, nonveg)",
+    "Allergen preferences (7 canonical allergens + alias normalization)",
+    "Address management (list, create, update, set default, delete + UserProfile sync)",
+    "Default budget (slider, presets, exact input + \u20b92,000 high-value callout)",
+    "Preference history (explicit confirmed cuisine/dish/restaurant/spice_level CRUD)",
+    "Account security (change password with session rotation + personal MCP Bearer token generator)"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "paths": [
+        "/api/addresses",
+        "/api/v1/addresses"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/addresses",
+        "/api/v1/addresses"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "PATCH",
+      "paths": [
+        "/api/addresses/:id",
+        "/api/v1/addresses/:id"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/addresses/:id/default",
+        "/api/v1/addresses/:id/default"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "DELETE",
+      "paths": [
+        "/api/addresses/:id",
+        "/api/v1/addresses/:id"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "GET",
+      "paths": [
+        "/api/preferences",
+        "/api/v1/preferences"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/preferences",
+        "/api/v1/preferences"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "DELETE",
+      "paths": [
+        "/api/preferences/:id",
+        "/api/v1/preferences/:id"
+      ],
+      "auth": "requireAuth"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/auth/change-password",
+        "/api/v1/auth/change-password"
+      ],
+      "auth": "requireAuth",
+      "rate_limit": "10/min"
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/auth/mcp-token",
+        "/api/v1/auth/mcp-token"
+      ],
+      "auth": "requireAuth",
+      "rate_limit": "10/min"
+    }
+  ],
+  "phase_04_signoff_gate": {
+    "steps_completed": [
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.4"
+    ],
+    "next_phase": "05",
+    "next_step": "5.1",
+    "ready_for_commerce_backend": true
+  }
+}

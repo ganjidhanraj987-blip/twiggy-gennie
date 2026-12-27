@@ -1,0 +1,60 @@
+{
+  "step": "7.1",
+  "phase": "07",
+  "module": "Remote MCP Server Setup",
+  "workspace": "apps/mcp-server",
+  "package_name": "@twiggy/mcp-server",
+  "sdk": "@modelcontextprotocol/sdk",
+  "transport": "streamable-http",
+  "session_mode": "stateless-per-request",
+  "protocol_version": "2025-03-26",
+  "endpoint": "/mcp",
+  "info_endpoint": "/mcp/info",
+  "health_endpoint": "/health",
+  "allowed_http_methods": [
+    "POST",
+    "GET",
+    "DELETE",
+    "OPTIONS"
+  ],
+  "auth": {
+    "scheme": "Bearer",
+    "algorithm": "HS256",
+    "accepted_token_types": [
+      "eval",
+      "bearer"
+    ],
+    "rejects_browser_session_cookies": true,
+    "www_authenticate_header_on_401": true,
+    "db_user_existence_verified": true
+  },
+  "structured_outputs": {
+    "text_json_content": true,
+    "structured_content_envelope": true,
+    "per_call_metadata_fields": [
+      "requestId",
+      "userId",
+      "tokenType",
+      "durationMs",
+      "serverName",
+      "serverVersion",
+      "protocolVersion",
+      "timestamp"
+    ]
+  },
+  "registered_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "view_cart",
+    "preview_order",
+    "place_order",
+    "track_order",
+    "cancel_order"
+  ],
+  "deployment_modes": [
+    "standalone_persistent_node_host (apps/mcp-server/src/server.ts)",
+    "unified_api_mount (apps/api/src/app.ts -> registerMcpRoute)"
+  ],
+  "database_indexes_sql": "packages/database/prisma/sql/008_mcp_server_indexes.sql"
+}

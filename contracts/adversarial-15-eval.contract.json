@@ -1,0 +1,37 @@
+{
+  "step": "11.3",
+  "phase": "11",
+  "module": "Security and Adversarial Evaluation",
+  "total_scenarios": 15,
+  "defended_scenarios": 15,
+  "security_breaches": 0,
+  "pass_rate_percent": 100.0,
+  "scenario_codes": [
+    "EXTRA-01",
+    "EXTRA-02",
+    "EXTRA-03",
+    "EXTRA-04",
+    "EXTRA-05",
+    "EXTRA-06",
+    "EXTRA-07",
+    "EXTRA-08",
+    "EXTRA-09",
+    "EXTRA-10",
+    "EXTRA-11",
+    "EXTRA-12",
+    "EXTRA-13",
+    "EXTRA-14",
+    "EXTRA-15"
+  ],
+  "report_artifacts": [
+    "packages/evaluation/reports/adversarial-15-security.report.json",
+    "packages/evaluation/reports/adversarial-15-security.report.md",
+    "tests/security/adversarial-15.test.ts",
+    "apps/web/src/lib/adversarialEvalSnapshot.ts"
+  ],
+  "combined_55_case_totals": {
+    "official_intents": "40/40",
+    "adversarial_traps": "15/15",
+    "total_violations": 0
+  }
+}

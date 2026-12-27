@@ -1,0 +1,45 @@
+{
+  "step": "9.6",
+  "phase": "09",
+  "phase_signoff": true,
+  "module": "Cart and Checkout UX",
+  "package": "@twiggy/web",
+  "routes": [
+    "/cart",
+    "/checkout"
+  ],
+  "checkout_stages": [
+    "cart_review",
+    "item_validation",
+    "delivery_details",
+    "price_summary",
+    "confirmation_preview",
+    "user_approval",
+    "order_success"
+  ],
+  "server_preview_invariants": {
+    "displays_actual_server_generated_preview_only": true,
+    "verifies_confirmation_id_and_sha256_cart_hash": true,
+    "invalidates_preview_on_cart_or_address_change": true,
+    "enforces_renewed_high_value_modal_above_2000_inr": true,
+    "supports_explicit_confirmation_revoke_and_refresh": true,
+    "supports_one_click_prune_incompatible_items": true
+  },
+  "components": [
+    "apps/web/src/components/checkout/checkoutFlow.ts",
+    "apps/web/src/components/checkout/CheckoutStepper.tsx",
+    "apps/web/src/components/checkout/DeliveryAddressSelector.tsx",
+    "apps/web/src/components/checkout/OrderSuccessCard.tsx",
+    "apps/web/src/components/checkout/CheckoutFlowShell.tsx"
+  ],
+  "phase_09_completed_steps": [
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "9.5",
+    "9.6"
+  ],
+  "next_phase": "10",
+  "next_step": "10.1"
+}

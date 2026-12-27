@@ -1,0 +1,29 @@
+{
+  "step": "6.1",
+  "module": "Central Policy Engine",
+  "package": "@twiggy/policy-engine",
+  "policy_version": "1.0.0",
+  "required_validators": [
+    "validateDietaryCompatibility",
+    "validateAllergens",
+    "validateBudget",
+    "validateRestaurantAvailability",
+    "validateDishAvailability",
+    "validateOrderConstraints"
+  ],
+  "prompt_injection_guards": [
+    "detectUntrustedPromptInjection",
+    "sanitizeUntrustedDescription"
+  ],
+  "rest_endpoints": [
+    "POST /api/policy/evaluate",
+    "GET /api/policy/audit"
+  ],
+  "critical_guarantees": [
+    "jain_never_confused_with_generic_veg",
+    "missing_allergen_metadata_fails_closed_for_allergic_users",
+    "canonical_allergen_alias_normalization",
+    "three_tier_budget_protection_with_2000_inr_hard_threshold",
+    "structured_policy_audit_trail"
+  ]
+}

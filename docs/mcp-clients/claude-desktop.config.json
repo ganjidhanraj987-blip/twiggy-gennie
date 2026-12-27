@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "url": "http://localhost:4000/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_EVAL_OR_PERSONAL_MCP_TOKEN"
+      }
+    }
+  }
+}

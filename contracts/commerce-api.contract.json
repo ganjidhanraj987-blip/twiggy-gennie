@@ -1,0 +1,26 @@
+{
+  "step": "5.6",
+  "module": "Commerce API Contract",
+  "openapi_version": "3.1.0",
+  "openapi_file": "docs/openapi.json",
+  "api_markdown": "docs/API.md",
+  "postman_collection": "docs/twiggy-commerce.postman_collection.json",
+  "version_prefixes": [
+    "/api",
+    "/api/v1"
+  ],
+  "mandatory_endpoints_count": 11,
+  "total_endpoints_documented": 79,
+  "phase_05_signoff_gate": {
+    "steps_completed": [
+      "5.1",
+      "5.2",
+      "5.3",
+      "5.4",
+      "5.5",
+      "5.6"
+    ],
+    "ai_dependencies": 0,
+    "all_8_mcp_tools_wired_to_shared_commerce": true
+  }
+}

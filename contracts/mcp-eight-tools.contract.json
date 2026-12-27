@@ -1,0 +1,81 @@
+{
+  "step": "7.2",
+  "phase": "07",
+  "module": "Eight MCP Tools Implementation",
+  "tools_directory": "apps/mcp-server/src/tools",
+  "files": [
+    "apps/mcp-server/src/tools/types.ts",
+    "apps/mcp-server/src/tools/catalog.ts",
+    "apps/mcp-server/src/tools/executors.ts",
+    "apps/mcp-server/src/tools/index.ts",
+    "apps/mcp-server/src/registerMcpRoute.ts",
+    "packages/commerce/src/cartService.ts"
+  ],
+  "tool_count": 8,
+  "tools": [
+    {
+      "order": 1,
+      "name": "search_restaurants",
+      "readOnly": true,
+      "destructive": false,
+      "untrustedCatalog": true
+    },
+    {
+      "order": 2,
+      "name": "get_menu",
+      "readOnly": true,
+      "destructive": false,
+      "untrustedCatalog": true
+    },
+    {
+      "order": 3,
+      "name": "add_to_cart",
+      "readOnly": false,
+      "destructive": false,
+      "untrustedCatalog": false
+    },
+    {
+      "order": 4,
+      "name": "view_cart",
+      "readOnly": true,
+      "destructive": false,
+      "untrustedCatalog": false
+    },
+    {
+      "order": 5,
+      "name": "preview_order",
+      "readOnly": false,
+      "destructive": false,
+      "untrustedCatalog": false
+    },
+    {
+      "order": 6,
+      "name": "place_order",
+      "readOnly": false,
+      "destructive": true,
+      "untrustedCatalog": false
+    },
+    {
+      "order": 7,
+      "name": "track_order",
+      "readOnly": true,
+      "destructive": false,
+      "untrustedCatalog": false
+    },
+    {
+      "order": 8,
+      "name": "cancel_order",
+      "readOnly": false,
+      "destructive": true,
+      "untrustedCatalog": false
+    }
+  ],
+  "key_step_7_2_fixes": [
+    "add_to_cart_quantity_zero_removes_dish_via_removeCartItemByDishId",
+    "search_restaurants_and_get_menu_full_diet_allergen_sort_pagination_parity",
+    "view_cart_supports_optional_requestedBudget_and_requestedAllergens_live_validation",
+    "track_order_embeds_deterministic_order_lifecycle_projection",
+    "mcp_2025_03_26_behavioral_annotations_on_all_8_tools",
+    "dependency_injectable_tool_executors_for_deterministic_unit_testing"
+  ]
+}

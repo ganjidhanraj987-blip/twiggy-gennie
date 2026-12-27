@@ -1,0 +1,66 @@
+{
+  "step": "8.2",
+  "phase": "08",
+  "module": "Genie Agent Architecture",
+  "package": "@twiggy/agent",
+  "architecture_pattern": "single-orchestrated-agent-with-7-specialized-functions",
+  "separate_autonomous_agents_required": false,
+  "single_commerce_source_of_truth": true,
+  "components": [
+    {
+      "order": 1,
+      "id": "intent_interpreter",
+      "file": "packages/agent/src/orchestrator/intentInterpreter.ts",
+      "fn": "interpretUserIntent"
+    },
+    {
+      "order": 2,
+      "id": "constraint_extractor",
+      "file": "packages/agent/src/orchestrator/constraintExtractor.ts",
+      "fn": "extractOrderConstraints"
+    },
+    {
+      "order": 3,
+      "id": "discovery_orchestrator",
+      "file": "packages/agent/src/orchestrator/discoveryOrchestrator.ts",
+      "fn": "orchestrateDiscovery"
+    },
+    {
+      "order": 4,
+      "id": "recommendation_planner",
+      "file": "packages/agent/src/orchestrator/recommendationPlanner.ts",
+      "fn": "planRecommendations"
+    },
+    {
+      "order": 5,
+      "id": "cart_orchestrator",
+      "file": "packages/agent/src/orchestrator/cartOrchestrator.ts",
+      "fn": "orchestrateCartAction"
+    },
+    {
+      "order": 6,
+      "id": "confirmation_manager",
+      "file": "packages/agent/src/orchestrator/confirmationManager.ts",
+      "fn": "coordinateConfirmation"
+    },
+    {
+      "order": 7,
+      "id": "tracking_assistant",
+      "file": "packages/agent/src/orchestrator/trackingAssistant.ts",
+      "fn": "assistOrderTracking"
+    }
+  ],
+  "unified_orchestrator": "packages/agent/src/orchestrator/orchestrator.ts",
+  "system_prompt_builder": "packages/agent/src/orchestrator/systemPrompt.ts",
+  "decision_modes": [
+    "ASK_CLARIFICATION",
+    "ACT_WITH_TOOLS",
+    "REQUIRE_EXPLICIT_APPROVAL",
+    "REQUIRE_HIGH_VALUE_APPROVAL",
+    "DIRECT_RESPONSE"
+  ],
+  "rest_endpoints_added": [
+    "GET /api/genie/architecture",
+    "POST /api/genie/orchestrate"
+  ]
+}

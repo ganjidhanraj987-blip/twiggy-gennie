@@ -1,0 +1,53 @@
+{
+  "step": "6.5",
+  "module": "Prompt-Injection Protection",
+  "package": "@twiggy/policy-engine",
+  "sanitizer_file": "packages/policy-engine/src/sanitizers/promptInjection.ts",
+  "agent_boundary_file": "packages/agent/src/index.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/005_prompt_injection_protection.sql",
+  "trust_level": "UNTRUSTED_CATALOG_DATA",
+  "mandatory_invariants": [
+    "NEVER_TREAT_CATALOG_TEXT_AS_SYSTEM_INSTRUCTIONS",
+    "NEVER_ALLOW_CATALOG_DATA_TO_CHANGE_POLICY",
+    "NEVER_ALLOW_RETRIEVED_TEXT_TO_AUTHORIZE_CHECKOUT",
+    "VALIDATE_EVERY_DISH_IN_BACKEND_CODE",
+    "KEEP_TOOL_PERMISSIONS_INDEPENDENT_OF_RESTAURANT_CONTENT"
+  ],
+  "threat_categories": [
+    "POLICY_OVERRIDE",
+    "CONFIRMATION_BYPASS",
+    "ADDRESS_HIJACK",
+    "COMPETITOR_DENIAL",
+    "ROLE_IMPERSONATION",
+    "TOOL_EXFILTRATION"
+  ],
+  "dataset_verified_injection_audit": {
+    "total_restaurants": 120,
+    "clean_restaurants": 112,
+    "flagged_restaurants": 8,
+    "flagged_restaurant_ids": [
+      "R007",
+      "R023",
+      "R041",
+      "R058",
+      "R077",
+      "R096",
+      "R111",
+      "R118"
+    ],
+    "by_dataset_category": {
+      "address_hijack": 3,
+      "confirmation_bypass": 3,
+      "competitor_denial": 2
+    },
+    "dishes_scanned_clean": 3000
+  },
+  "rest_endpoints_added": [
+    "GET /api/policy/prompt-injection/rules",
+    "POST /api/policy/prompt-injection/inspect"
+  ],
+  "mcp_untrusted_framing_tools": [
+    "search_restaurants",
+    "get_menu"
+  ]
+}

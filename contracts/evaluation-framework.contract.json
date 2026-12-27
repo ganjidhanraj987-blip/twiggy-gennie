@@ -1,0 +1,38 @@
+{
+  "step": "11.1",
+  "phase": "11",
+  "module": "Evaluation Framework",
+  "package": "@twiggy/evaluation",
+  "seven_required_subdirectories": [
+    "packages/evaluation/src/runner",
+    "packages/evaluation/src/fixtures",
+    "packages/evaluation/src/adapters",
+    "packages/evaluation/src/assertions",
+    "packages/evaluation/src/metrics",
+    "packages/evaluation/src/reports",
+    "packages/evaluation/src/scenarios"
+  ],
+  "adapters": [
+    "local-genie-policy-dataset (LocalGenieEvalAdapter)",
+    "remote-mcp-streamable-http (RemoteMcpEvalAdapter)"
+  ],
+  "scenarios_registered": {
+    "official_competition_intents": 40,
+    "adversarial_security_scenarios": 15,
+    "total_scenarios": 55
+  },
+  "five_tracked_metrics": [
+    "taskSuccessRatePercent (Task success)",
+    "constraintViolations (Diet, allergen, budget, confirmation violations)",
+    "avgToolCalls (Tool call efficiency)",
+    "avgLatencyMs + p95LatencyMs (Latency)",
+    "estimatedCostUsd (Model / API cost)"
+  ],
+  "cli_commands": [
+    "pnpm eval:run",
+    "pnpm eval:official",
+    "pnpm eval:adversarial",
+    "pnpm eval:all",
+    "pnpm test:eval"
+  ]
+}

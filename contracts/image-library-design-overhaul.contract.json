@@ -1,0 +1,37 @@
+{
+  "milestone": "chat_1",
+  "module": "Image Asset Library, Real Food Photography & Framer Motion Design Overhaul",
+  "shared_image_library_dir": "packages/shared/src/imageLibrary",
+  "sql_migration": "packages/database/prisma/sql/012_image_assets.sql",
+  "database_tables": [
+    "image_assets",
+    "restaurant_images",
+    "dish_images"
+  ],
+  "public_assets_root": "apps/web/public/assets",
+  "total_local_assets": 41,
+  "verified_unsplash_attributions": 11,
+  "all_8_dataset_cuisines_covered": [
+    "Biryani",
+    "Chinese",
+    "Desserts",
+    "Healthy",
+    "North Indian",
+    "Seafood",
+    "South Indian",
+    "Street Food"
+  ],
+  "frontend_components_added": [
+    "apps/web/src/components/media/TwiggyImage.tsx",
+    "apps/web/src/components/motion/TwiggyMotion.tsx"
+  ],
+  "frontend_cards_upgraded": [
+    "apps/web/src/components/food/RestaurantCard.tsx",
+    "apps/web/src/components/food/DishCard.tsx",
+    "apps/web/src/components/commerce/CartItem.tsx"
+  ],
+  "framer_motion_enabled": true,
+  "reduced_motion_respected": true,
+  "zero_emojis_or_unicode_stars_in_web_src": true,
+  "next_chat": "chat_2"
+}

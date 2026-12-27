@@ -1,0 +1,39 @@
+{
+  "step": "9.5",
+  "phase": "09",
+  "module": "Food Discovery UX",
+  "package": "@twiggy/web",
+  "routes": [
+    "/restaurants",
+    "/restaurants/[id]",
+    "/search"
+  ],
+  "components": [
+    "apps/web/src/components/discovery/discoveryFilters.ts",
+    "apps/web/src/components/discovery/CuisineChipsBar.tsx",
+    "apps/web/src/components/discovery/ActiveFilterPills.tsx",
+    "apps/web/src/components/discovery/DiscoveryFilterDrawer.tsx",
+    "apps/web/src/components/food/RestaurantCard.tsx",
+    "apps/web/src/components/food/DishCard.tsx"
+  ],
+  "consumer_discovery_capabilities": [
+    "Search (restaurant name, dish name, cuisine) with URL query sync",
+    "Slide-over Filter Drawer (City, Diet, Allergen exclusions, Price band \u20b9\u2013\u20b9\u20b9\u20b9, Max dish budget, Min rating, Max Haversine ETA, Spice level, Open status)",
+    "Cuisine Chips grounded in all 8 real dataset cuisines (120 restaurants)",
+    "Restaurant Cards with cuisine hero photography, rating, Haversine ETA, distance, price range, opening status & matching dish chips",
+    "Pagination with Showing X\u2013Y of Z tabular summary",
+    "In-menu search, max price, available-only & my-profile eligibility filters",
+    "Honest dataset-grounded allergen disclosures (875/3,000 empty-allergen dishes never claim allergen-free)"
+  ],
+  "dataset_cuisines_verified": [
+    "South Indian",
+    "North Indian",
+    "Biryani",
+    "Chinese",
+    "Street Food",
+    "Healthy",
+    "Desserts",
+    "Seafood"
+  ],
+  "grounded_honesty_invariant": true
+}

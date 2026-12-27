@@ -1,0 +1,47 @@
+{
+  "step": "6.6",
+  "module": "Secure Confirmation System",
+  "service_file": "packages/commerce/src/confirmationService.ts",
+  "order_service_file": "packages/commerce/src/orderService.ts",
+  "crypto_file": "packages/shared/src/crypto.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/006_secure_confirmation_system.sql",
+  "ttl_seconds": 300,
+  "high_value_threshold_inr": 2000,
+  "confirmation_statuses": [
+    "ACTIVE",
+    "CONSUMED",
+    "INVALIDATED",
+    "EXPIRED"
+  ],
+  "required_record_fields": [
+    "id (confirmationId)",
+    "userId",
+    "restaurantId",
+    "cartVersion",
+    "cartHash (SHA-256)",
+    "subtotal",
+    "deliveryFee",
+    "taxAmount",
+    "total",
+    "requiresHighValueConfirm",
+    "highValueConfirmedAt",
+    "expiresAt",
+    "consumedAt",
+    "invalidatedAt"
+  ],
+  "security_invariants": [
+    "BACKEND_OWNED_AND_PERSISTED_IN_POSTGRESQL",
+    "STRICTLY_BOUND_TO_AUTHENTICATED_USER_ID",
+    "BOUND_TO_CART_VERSION_SHA256_HASH_AND_FINAL_AMOUNT",
+    "TIME_BOUND_TTL_300_SECONDS",
+    "ATOMIC_SINGLE_USE_LOCK_WITH_UNIQUE_ORDER_FK",
+    "MATERIAL_CART_OR_PROFILE_CHANGE_INVALIDATES_PENDING_TOKENS",
+    "LIVE_PRICE_STOCK_AVAILABILITY_AND_POLICY_REVALIDATED_AT_PLACEMENT"
+  ],
+  "rest_endpoints_added": [
+    "GET /api/orders/confirmations",
+    "GET /api/orders/confirmations/:confirmationId",
+    "POST /api/orders/confirmations/:confirmationId/revoke"
+  ],
+  "evaluator_walkthrough_q1_addressed": true
+}

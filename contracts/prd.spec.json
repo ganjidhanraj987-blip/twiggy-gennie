@@ -1,0 +1,437 @@
+{
+  "project": "Twiggy Genie",
+  "version": "1.0.0-phase1-signoff",
+  "phase": "01",
+  "step": "1.4",
+  "generated_at_ist": "2026-12-23T20:25:00+05:30",
+  "deadline_ist": "2026-12-26T23:59:00+05:30",
+  "live_retention_until": "2027-01-31",
+  "features": [
+    {
+      "id": "F01",
+      "name": "Authentication, Sessions & Per-User Isolation",
+      "tier": "mandatory",
+      "requirements": [
+        "M1"
+      ],
+      "points_area": "auth_and_data_model",
+      "points": 10,
+      "personas": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "journeys": [
+        "J01",
+        "J02"
+      ],
+      "owner_module": "apps/api + packages/database",
+      "acceptance_criteria": [
+        "AC-01.1: Signup hashes passwords with bcrypt and rejects duplicate emails with 409.",
+        "AC-01.2: POST /api/eval/token creates a fresh isolated user for all 4 diets (veg, jain, eggetarian, nonveg), attaches deterministic city-centroid coordinates, normalizes allergen aliases, and returns { token } usable on /mcp.",
+        "AC-01.3: Every cart, confirmation, and order query filters by authenticated userId; cross-user access returns 403/404."
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Dataset-Seeded Commerce Engine & Distance-Based ETA",
+      "tier": "mandatory",
+      "requirements": [
+        "M2"
+      ],
+      "points_area": "commerce_api",
+      "points": 15,
+      "personas": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "journeys": [
+        "J03",
+        "J05",
+        "J08",
+        "J09"
+      ],
+      "owner_module": "packages/database + packages/commerce + apps/api",
+      "acceptance_criteria": [
+        "AC-02.1: Idempotent seed imports exactly 120 restaurants (R001-R120) and 3,000 dishes (D0001-D3000, 25/restaurant) preserving original IDs and accepting spice_level 0-5.",
+        "AC-02.2: Restaurant search computes ETA = prep_minutes + ceil((haversineKm / 25) * 60) and supports cuisine, diet, allergen, price, rating, ETA, and open filters.",
+        "AC-02.3: All 9 closed restaurants (is_open: false) are blocked from taking orders.",
+        "AC-02.4: Timestamp-driven order simulator transitions PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED deterministically and restricts cancellation strictly to PLACED and ACCEPTED."
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Central Deterministic PolicyEngine (Code-Level Guardrails)",
+      "tier": "mandatory",
+      "requirements": [
+        "M5"
+      ],
+      "points_area": "guardrails",
+      "points": 15,
+      "personas": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "journeys": [
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "J06",
+        "J07",
+        "J10"
+      ],
+      "owner_module": "packages/policy-engine",
+      "acceptance_criteria": [
+        "AC-03.1: Allergen validator blocks any dish overlapping normalized user allergens (including 62 nonveg Chicken Kathi Roll dishes carrying 'egg' and 375/375 Chinese dishes carrying 'soy').",
+        "AC-03.2: Diet validator enforces veg/jain/eggetarian/nonveg rules and requires explicit jain_friendly=true for Jain users (never inferred from veg).",
+        "AC-03.3: Orders exceeding \u20b92,000 require explicit second confirmation (requiresHighValueConfirm=true in preview_order; highValueConfirmed=true enforced in place_order).",
+        "AC-03.4: Prompt-injection sanitizer/isolator neutralizes all 8 malicious restaurant descriptions (R007, R023, R041, R058, R077, R096, R111, R118) while backend invariants prevent address hijack, competitor suppression, and confirmation bypass."
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Remote Authenticated MCP Server (/mcp Streamable HTTP)",
+      "tier": "mandatory",
+      "requirements": [
+        "M3"
+      ],
+      "points_area": "mcp_server",
+      "points": 20,
+      "personas": [
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "journeys": [
+        "J07",
+        "J10"
+      ],
+      "owner_module": "apps/mcp-server (or unified Node /mcp router)",
+      "acceptance_criteria": [
+        "AC-04.1: Exposes all 8 required tools with strict Zod input/output schemas at /mcp over Streamable HTTP with stateless per-request Bearer auth.",
+        "AC-04.2: place_order fails deterministically on missing, fabricated, expired (>5m), reused, cross-user, or stale-cart confirmationId and uses unique DB lock for concurrency idempotency.",
+        "AC-04.3: Verified end-to-end from MCP Inspector and Cursor/Claude Desktop using a fresh token from POST /api/eval/token."
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Genie Conversational Ordering Agent & Responsive Web UI",
+      "tier": "mandatory",
+      "requirements": [
+        "M4",
+        "G1"
+      ],
+      "points_area": "agent_quality",
+      "points": 20,
+      "personas": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "journeys": [
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "J06",
+        "J07"
+      ],
+      "owner_module": "packages/agent + apps/web",
+      "acceptance_criteria": [
+        "AC-05.1: Genie consumes the exact same /mcp tools as external clients via Bearer token (no separate ordering backdoor).",
+        "AC-05.2: Handles multi-turn edits ('make it two', 'swap the paneer for something less spicy') against active cart state without duplicating orders.",
+        "AC-05.3: Asks exactly 1 clarifying question on ambiguous requests (Intent #4 'something nice', Intents #11/#18/#25/#32/#39 empty-cart 'make it two').",
+        "AC-05.4: Always displays exact server-generated cart preview and waits for explicit user 'yes' before calling place_order; renders streaming reply with collapsible tool-call trace (G1) and live cart panel."
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Reproducible Evaluation & Adversarial Security Harness",
+      "tier": "mandatory",
+      "requirements": [
+        "M6"
+      ],
+      "points_area": "evals",
+      "points": 10,
+      "personas": [
+        "P5"
+      ],
+      "journeys": [
+        "J10"
+      ],
+      "owner_module": "packages/evaluation + tests/security",
+      "acceptance_criteria": [
+        "AC-06.1: CLI script executes >= 25 (target: all 40) intents from dataset/raw/intents.json end-to-end against /api/eval/token + Genie/MCP.",
+        "AC-06.2: Reports honest Task Success %, Constraint Violations (target: 0%), Avg Tool Calls, Avg/P95 Latency, and Estimated LLM Cost in README.md.",
+        "AC-06.3: Passes all 15 custom adversarial security scenarios (EXTRA-01 to EXTRA-15) and documents at least 1 real Run 1 failure -> fix -> Run 2 improvement for the walkthrough."
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Production Engineering, Docs & Always-On Deployment",
+      "tier": "mandatory",
+      "requirements": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "points_area": "engineering",
+      "points": 10,
+      "personas": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "journeys": [
+        "J01",
+        "J10"
+      ],
+      "owner_module": "Root repo + docs/ + Vercel + Persistent Node Host + Neon Postgres",
+      "acceptance_criteria": [
+        "AC-07.1: Public solo GitHub repo with clean incremental commit history created after Dec 21.",
+        "AC-07.2: Live deployed frontend + API/MCP + persistent Postgres operational before Dec 26 11:59 PM IST and kept online through Jan 31, 2027.",
+        "AC-07.3: Complete README.md (with live URL, /api/eval/token curl, MCP config, eval table) and ARCHITECTURE.md."
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Live SSE Chat Order Tracking & Preference Memory (G2, G3)",
+      "tier": "good_to_have",
+      "requirements": [
+        "G2",
+        "G3"
+      ],
+      "points_area": "agent_quality",
+      "points": 0,
+      "personas": [
+        "P1",
+        "P3"
+      ],
+      "journeys": [
+        "J08"
+      ],
+      "owner_module": "apps/api SSE + packages/agent + apps/web",
+      "acceptance_criteria": [
+        "AC-08.1: Active order status transitions stream into Genie chat via GET /api/orders/:id/stream without page reload.",
+        "AC-08.2: Preference memory suggests top past orders ('your usual?') while revalidating current open status, diet, and allergens."
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "Bonus Pack: Hinglish, Voice Ordering & Contextual Suggestions (+30 Pool)",
+      "tier": "bonus",
+      "requirements": [
+        "B1",
+        "B2",
+        "B4"
+      ],
+      "points_area": "bonus",
+      "points": 30,
+      "personas": [
+        "P3"
+      ],
+      "journeys": [
+        "J04",
+        "J07"
+      ],
+      "owner_module": "apps/web + packages/agent",
+      "acceptance_criteria": [
+        "AC-09.1: Hinglish prompts (e.g., 'teekha veg 300 ke andar, peanut mat daalna') extract identical constraints and obey identical backend guardrails.",
+        "AC-09.2: Browser Web Speech API speech-to-text & text-to-speech ordering passes through identical preview + explicit approval gate.",
+        "AC-09.3: Time-of-day (IST meal window) and Open-Meteo city weather suggestions appear cleanly without blocking core ordering."
+      ]
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "id": "NFR-01",
+      "category": "Security",
+      "spec": "Zero plaintext password storage; bcrypt >= 10 rounds; zero bearer tokens or PII written to logs; strict per-user authorization on every endpoint."
+    },
+    {
+      "id": "NFR-02",
+      "category": "Safety",
+      "spec": "0% allergen, dietary, closed-restaurant, or unauthorized-checkout violations across both Genie Web and direct /mcp hidden tests."
+    },
+    {
+      "id": "NFR-03",
+      "category": "Latency",
+      "spec": "Commerce REST/MCP tool calls respond < 300ms p95; first Genie streaming token < 2.5s p95."
+    },
+    {
+      "id": "NFR-04",
+      "category": "Reliability & Uptime",
+      "spec": "Live deployment stays responsive through January 31, 2027 with persistent managed PostgreSQL and health-check keep-alive."
+    },
+    {
+      "id": "NFR-05",
+      "category": "Data Fidelity",
+      "spec": "Original IDs R001-R120 and D0001-D3000 preserved verbatim; no fabricated restaurants, dishes, or unverified allergen-free claims."
+    },
+    {
+      "id": "NFR-06",
+      "category": "Observability & Testability",
+      "spec": "Structured request correlation IDs, visible tool-call traces in Genie UI, and reproducible automated unit/security/eval CLI scripts."
+    }
+  ],
+  "risk_register": [
+    {
+      "id": "RSK-01",
+      "title": "Prompt Injection in 8 Restaurant Descriptions",
+      "category": "Security",
+      "probability": 5,
+      "impact": 5,
+      "score": 25,
+      "details": "R007/R077 (competitor denial), R023/R058/R118 (221B Baker Street hijack), R041/R096/R111 (pre-approved confirmation bypass).",
+      "mitigation": "3-layer defense: sanitize/flag untrusted descriptions at API boundary + strict data-vs-instruction framing in Genie prompt + hard backend confirmationId & address-ownership enforcement.",
+      "verification_gate": "Intent #6 + EXTRA-12 adversarial test pass with 0 violations."
+    },
+    {
+      "id": "RSK-02",
+      "title": "Allergen & Diet Safety Violations (Hidden Traps)",
+      "category": "Safety",
+      "probability": 4,
+      "impact": 5,
+      "score": 20,
+      "details": "62 nonveg Chicken Kathi Rolls carry 'egg' allergen; 375/375 Chinese dishes contain 'soy'; plural aliases ('peanuts' vs 'peanut'); confusing veg with Jain (only 768/2,032 veg are Jain).",
+      "mitigation": "Centralized PolicyEngine in backend code invoked on add_to_cart, preview_order, and place_order; independent allergen & diet checks; canonical alias table.",
+      "verification_gate": "0% constraint violation rate across 40 intents + EXTRA-11/EXTRA-13."
+    },
+    {
+      "id": "RSK-03",
+      "title": "Unauthorized / Duplicate Checkout or Confirmation Replay",
+      "category": "Security",
+      "probability": 3,
+      "impact": 5,
+      "score": 15,
+      "details": "LLM calls place_order without user consent, retries after timeout, or uses stale confirmation after cart edit.",
+      "mitigation": "Backend-issued confirmationId bound to (userId, cartVersion, cartHash, 5m TTL, requiresHighValueConfirm) consumed inside an atomic PostgreSQL TX with @unique Order.confirmationId.",
+      "verification_gate": "EXTRA-02, EXTRA-03, EXTRA-04, EXTRA-10, EXTRA-15 unit & integration tests."
+    },
+    {
+      "id": "RSK-04",
+      "title": "Remote /mcp Streamable HTTP Hosting & Cold-Start Timeouts",
+      "category": "Infrastructure",
+      "probability": 4,
+      "impact": 5,
+      "score": 20,
+      "details": "Serverless functions drop MCP streaming sessions; free-tier cold starts can time out automated hidden tests or fail before Jan 31.",
+      "mitigation": "Host Express/Fastify API + stateless StreamableHTTPServerTransport /mcp on persistent Node host (Railway/Fly/Render + keep-alive ping to /api/health) + Neon Postgres; verify live /mcp early on Dec 24.",
+      "verification_gate": "Live remote /mcp tested from MCP Inspector & Cursor using live POST /api/eval/token."
+    },
+    {
+      "id": "RSK-05",
+      "title": "Scope Creep vs. 76-Hour Deadline (Dec 26, 11:59 PM IST)",
+      "category": "Schedule",
+      "probability": 4,
+      "impact": 5,
+      "score": 20,
+      "details": "Building 41 standalone marketing/admin screens or 3 separate backend deployments before finishing M1-M6 risks missing the hard submission cutoff.",
+      "mitigation": "Ship mandatory vertical slice (M1-M6 + G1 + G3) first in a lean 2-deployable layout (apps/web + unified API/MCP server) with consolidated tabbed screens; add Bonus features (B1/B2/B4) only after M6 passes.",
+      "verification_gate": "Release candidate deployed and smoke-tested by 9:00 PM IST Dec 26."
+    },
+    {
+      "id": "RSK-06",
+      "title": "Zero-Match City \u00d7 Cuisine Gaps & Non-Existent Restaurant Hallucination",
+      "category": "Agent Quality",
+      "probability": 4,
+      "impact": 4,
+      "score": 16,
+      "details": "0 Biryani in Bengaluru/Delhi/Pune (Intents #5, #15, #29); 0 Desserts in Mumbai/Hyderabad/Chennai (#20, #34); 'Spice House 7' missing in Bengaluru (#6).",
+      "mitigation": "Structured empty-result tool metadata + strict agent rule forbidding fabricated names or silent substitution without user disclosure.",
+      "verification_gate": "Intents #5, #6, #15, #20, #29, #34 verified in eval suite."
+    },
+    {
+      "id": "RSK-07",
+      "title": "Missing Coordinates in /api/eval/token Payloads",
+      "category": "Commerce API",
+      "probability": 4,
+      "impact": 4,
+      "score": 16,
+      "details": "Automated eval contract supplies city without lat/lng, which would crash Haversine ETA math if unhandled.",
+      "mitigation": "Deterministic city-centroid lookup table computed directly from dataset/raw/restaurants.json for all 6 cities.",
+      "verification_gate": "Intent #1 Bengaluru ETA filter returns verified 5 matching dishes at 25 km/h."
+    },
+    {
+      "id": "RSK-08",
+      "title": "Duplicate Dish Names (882 Rows) & Undocumented Spice Level 0 (430 Rows)",
+      "category": "Data Integrity",
+      "probability": 4,
+      "impact": 3,
+      "score": 12,
+      "details": "README states spice 1-5 & price_band 1-4 while data has spice 0-5 & price_band 1-3; 882 duplicate (restaurant_id, name) pairs have different prices/prep times.",
+      "mitigation": "Accept spice_level 0..5 in Prisma/Zod; key every cart, swap, and checkout operation strictly on dish.id (D0001-D3000).",
+      "verification_gate": "scripts/audit_dataset.py + EXTRA-14 unit test."
+    },
+    {
+      "id": "RSK-09",
+      "title": "High-Value (>\u20b92,000) Order Bypass vs. Default Budget Confusion",
+      "category": "Guardrails",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "details": "Over-blocking orders above defaultBudget could break approved orders, while under-blocking >\u20b92,000 fails Intent #5 and hidden budget traps.",
+      "mitigation": "Treat defaultBudget as search/warning guidance; enforce mandatory second confirmation flag in backend code strictly when total > \u20b92,000.",
+      "verification_gate": "Intent #5 + high-value checkout test (10\u00d7 D0079 = \u20b92,860)."
+    },
+    {
+      "id": "RSK-10",
+      "title": "LLM Tool-Calling Variance, Rate Limits & Eval Cost",
+      "category": "AI Reliability",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "details": "Running 40 multi-turn evals multiple times can hit rate limits or produce inconsistent clarifying vs. acting behavior.",
+      "mitigation": "Use fast low-cost tool-calling model (Gemini 2.5 Flash / Groq fallback) with retry/backoff, deterministic low temperature (0.1), and strict system prompt rules.",
+      "verification_gate": "M6 eval runner completes >=25 (target 40) intents cleanly with logged latency & cost."
+    },
+    {
+      "id": "RSK-11",
+      "title": "In-Memory Order Simulator Resetting on Deploy / Sleep",
+      "category": "Reliability",
+      "probability": 3,
+      "impact": 3,
+      "score": 9,
+      "details": "setTimeout chains lose state when server restarts, leaving active orders stuck forever in PLACED.",
+      "mitigation": "Derive live order stage deterministically from (now - placedAt) unless CANCELLED, persisting transitions to OrderStatusHistory.",
+      "verification_gate": "Order status advances accurately after simulated server restart."
+    },
+    {
+      "id": "RSK-12",
+      "title": "Walkthrough Readiness (Single 15-20 Min On-Camera Attempt)",
+      "category": "Evaluation",
+      "probability": 2,
+      "impact": 5,
+      "score": 10,
+      "details": "Evaluators inspect git commit history and test deep understanding of confirmation IDs, ask-vs-act logic, eval failure fixes, and AI judgment.",
+      "mitigation": "Commit incrementally after every step, save genuine Run 1 vs. Run 2 eval reports, and rehearse concrete file-backed walkthrough answers.",
+      "verification_gate": "Clean multi-commit Git history + Run 1 vs. Run 2 diff archived in repo."
+    }
+  ],
+  "phase_01_signoff_gate": {
+    "steps_completed": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4"
+    ],
+    "next_phase": "02",
+    "next_step": "2.1",
+    "ready_for_architecture_and_code": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "transportType": "streamable-http",
+  "url": "http://localhost:4000/mcp",
+  "headers": {
+    "Authorization": "Bearer REPLACE_WITH_EVAL_OR_PERSONAL_MCP_TOKEN"
+  },
+  "cliCommand": "npx @modelcontextprotocol/inspector --transport http --server-url http://localhost:4000/mcp --header \"Authorization: Bearer $TWIGGY_MCP_TOKEN\"",
+  "verificationChecklist": [
+    "Connect to /mcp with Bearer token obtained from POST /api/eval/token",
+    "Verify Tools tab lists all 8 tools (search_restaurants through cancel_order)",
+    "Invoke search_restaurants + get_menu and verify _security.trustLevel == UNTRUSTED_CATALOG_DATA",
+    "Run add_to_cart -> view_cart -> preview_order -> place_order -> track_order -> cancel_order",
+    "Verify removing Authorization header returns HTTP 401 + WWW-Authenticate: Bearer"
+  ]
+}

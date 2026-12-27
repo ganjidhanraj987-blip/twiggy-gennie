@@ -1,0 +1,40 @@
+# ==============================================================================
+# Twiggy Genie — Standalone Persistent Node Streamable HTTP MCP Server Container
+# Optional split-host container when running @twiggy/mcp-server independently on :4001
+# ==============================================================================
+FROM node:22-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
+
+WORKDIR /app
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
+COPY apps/mcp-server/package.json apps/mcp-server/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/shared/package.json packages/shared/package.json
+COPY packages/database/package.json packages/database/package.json
+COPY packages/policy-engine/package.json packages/policy-engine/package.json
+COPY packages/commerce/package.json packages/commerce/package.json
+RUN pnpm install --no-frozen-lockfile
+
+COPY packages/contracts ./packages/contracts
+COPY packages/shared ./packages/shared
+COPY packages/database ./packages/database
+COPY packages/policy-engine ./packages/policy-engine
+COPY packages/commerce ./packages/commerce
+COPY apps/mcp-server ./apps/mcp-server
+RUN pnpm --filter @twiggy/database db:generate
+
+RUN addgroup -S twiggy && adduser -S twiggy -G twiggy && chown -R twiggy:twiggy /app
+USER twiggy
+
+ENV NODE_ENV=production
+ENV APP_ENV=production
+ENV HOST=0.0.0.0
+ENV MCP_PORT=4001
+EXPOSE 4001
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:4001/mcp/info || exit 1
+
+CMD ["pnpm", "--filter", "@twiggy/mcp-server", "start"]

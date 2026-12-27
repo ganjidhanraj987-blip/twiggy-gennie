@@ -1,0 +1,36 @@
+{
+  "name": "@twiggy/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx src/seed.ts",
+    "lint": "eslint src",
+    "db:transform": "tsx src/pipeline/cli.ts",
+    "db:seed:dry": "tsx src/seed.ts --dry-run",
+    "db:indexes": "prisma db execute --file prisma/sql/001_performance_indexes.sql --schema prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.1.0",
+    "@twiggy/contracts": "workspace:*",
+    "@twiggy/shared": "workspace:*",
+    "@twiggy/policy-engine": "workspace:*",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "prisma": "^6.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

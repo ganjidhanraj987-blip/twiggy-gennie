@@ -1,0 +1,54 @@
+{
+  "step": "8.4",
+  "phase": "08",
+  "module": "Multi-Turn Intelligence",
+  "package": "@twiggy/agent",
+  "context_engine_file": "packages/agent/src/orchestrator/multiTurnContext.ts",
+  "orchestrator_file": "packages/agent/src/orchestrator/orchestrator.ts",
+  "mandatory_roadmap_examples_verified": [
+    {
+      "user_says": "Make it two",
+      "follow_up_type": "UPDATE_QUANTITY",
+      "expected_behavior": "Update quantity of focused/active cart dish via add_to_cart(mode='set', quantity=2)"
+    },
+    {
+      "user_says": "Remove the starter",
+      "follow_up_type": "REMOVE_CATEGORY_OR_DISH",
+      "expected_behavior": "Match starter dish in active cart via category/name and remove via removeCartItemByDishId()"
+    },
+    {
+      "user_says": "Replace paneer",
+      "follow_up_type": "REPLACE_DISH",
+      "expected_behavior": "Add 'paneer' to excludedDishKeywords, preserve constraints, search & rank replacements"
+    },
+    {
+      "user_says": "Something less spicy",
+      "follow_up_type": "ADJUST_SPICE",
+      "expected_behavior": "Lower maxSpiceLevel (<=2) while preserving prior cuisine, budget, diet & allergens"
+    },
+    {
+      "user_says": "Find another restaurant",
+      "follow_up_type": "CHANGE_RESTAURANT",
+      "expected_behavior": "Append activeRestaurantId to excludedRestaurantIds and search alternative open restaurants"
+    },
+    {
+      "user_says": "Keep it under \u20b9300",
+      "follow_up_type": "REVALIDATE_BUDGET",
+      "expected_behavior": "Revalidate live cart total via validateCartForCheckout(requestedBudget=300) and surface budget-fitting alternatives if over"
+    },
+    {
+      "user_says": "Track my order",
+      "follow_up_type": "TRACK_ACTIVE_ORDER",
+      "expected_behavior": "Resolve activeOrderId from conversation memory / DB and invoke track_order with lifecycle projection"
+    }
+  ],
+  "persistent_conversation_endpoints": [
+    "POST /api/genie/conversations",
+    "GET /api/genie/conversations",
+    "GET /api/genie/conversations/:id"
+  ],
+  "state_persistence_tables": [
+    "conversations",
+    "messages"
+  ]
+}

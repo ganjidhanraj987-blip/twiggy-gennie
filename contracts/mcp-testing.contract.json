@@ -1,0 +1,50 @@
+{
+  "step": "7.4",
+  "phase": "07",
+  "module": "Remote MCP Testing",
+  "independent_of_genie_web_auth": true,
+  "auth_mechanism_required": "Authorization: Bearer <token>",
+  "testing_channels": [
+    {
+      "id": "mcp_inspector",
+      "name": "MCP Inspector",
+      "config_file": "docs/mcp-clients/mcp-inspector.config.json",
+      "npm_script": "pnpm mcp:inspector"
+    },
+    {
+      "id": "claude_desktop",
+      "name": "Claude Desktop",
+      "config_file": "docs/mcp-clients/claude-desktop.config.json",
+      "transport": "streamable-http"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor IDE",
+      "config_file": "docs/mcp-clients/cursor.mcp.json",
+      "transport": "streamableHttp"
+    },
+    {
+      "id": "standalone_test_client",
+      "name": "Standalone External Test Client",
+      "library_file": "apps/mcp-server/src/testing/client.ts",
+      "cli_script": "scripts/mcp-test-client.ts",
+      "npm_script": "pnpm mcp:test-client"
+    },
+    {
+      "id": "automated_integration_tests",
+      "name": "Automated MCP Integration Tests",
+      "test_file": "tests/integration/mcp-integration.test.ts",
+      "npm_script": "pnpm test:mcp"
+    }
+  ],
+  "verified_integration_scenarios": [
+    "public_health_info_and_contracts_discovery_without_web_cookies",
+    "reject_missing_token_with_401_www_authenticate",
+    "reject_browser_cookie_only_and_session_typed_jwt_with_401",
+    "reject_unsupported_put_method_with_405_and_jsonrpc_minus_32005",
+    "live_streamable_http_8_tool_smoke_journey_via_official_mcp_sdk_client",
+    "live_policy_error_propagation_diet_violation_and_high_value_gt_2000",
+    "multi_turn_quantity_zero_removal_over_live_mcp",
+    "simultaneous_two_client_cross_user_isolation_403_forbidden"
+  ]
+}

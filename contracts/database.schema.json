@@ -1,0 +1,233 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "03",
+  "step": "3.3",
+  "title": "18-Table Relational PostgreSQL + Prisma v6 Schema Contract",
+  "generated_at_ist": "2026-12-23T21:18:00+05:30",
+  "engine": "PostgreSQL 16",
+  "orm": "Prisma v6",
+  "schema_path": "packages/database/prisma/schema.prisma",
+  "total_tables": 18,
+  "enums": [
+    "Diet",
+    "VegType",
+    "OrderStatus",
+    "MessageRole",
+    "PreferenceCategory",
+    "PreferenceSource"
+  ],
+  "domains": [
+    {
+      "id": "D1",
+      "name": "Identity, Profiles, Addresses & Saved Preferences",
+      "tables": [
+        "users",
+        "user_profiles",
+        "user_addresses",
+        "user_preferences"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Restaurant Catalogue, Hours & Availability",
+      "tables": [
+        "restaurants",
+        "dishes",
+        "restaurant_hours",
+        "restaurant_status"
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "Carts, Secure Confirmations & Order Lifecycle",
+      "tables": [
+        "carts",
+        "cart_items",
+        "order_confirmations",
+        "orders",
+        "order_items",
+        "order_status_events"
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Genie Conversations & Tool Traces",
+      "tables": [
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "Evaluation Runs & Per-Intent Telemetry",
+      "tables": [
+        "evaluation_runs",
+        "evaluation_results"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "sql_table": "users",
+      "prisma_model": "User",
+      "domain": "D1",
+      "pk": "id (cuid)",
+      "purpose": "Account credentials, email uniqueness, and eval-user flag",
+      "ownership_column": "id"
+    },
+    {
+      "sql_table": "user_profiles",
+      "prisma_model": "UserProfile",
+      "domain": "D1",
+      "pk": "id (cuid)",
+      "purpose": "1:1 diet, canonical allergens[], city, default coordinates & budget",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "user_addresses",
+      "prisma_model": "UserAddress",
+      "domain": "D1",
+      "pk": "id (cuid)",
+      "purpose": "Multi-address delivery locations with lat/lng per user",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "user_preferences",
+      "prisma_model": "UserPreference",
+      "domain": "D1",
+      "pk": "id (cuid)",
+      "purpose": "Explicit user-approved cuisines, dishes, restaurants & spice preferences",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "restaurants",
+      "prisma_model": "Restaurant",
+      "domain": "D2",
+      "pk": "id (R001..R120)",
+      "purpose": "Dataset restaurants with preserved IDs, geo coords & injection flags",
+      "ownership_column": null
+    },
+    {
+      "sql_table": "dishes",
+      "prisma_model": "Dish",
+      "domain": "D2",
+      "pk": "id (D0001..D3000)",
+      "purpose": "3,000 menu items (25/restaurant) with vegType, jainFriendly, spiceLevel 0..5, allergens[]",
+      "ownership_column": null
+    },
+    {
+      "sql_table": "restaurant_hours",
+      "prisma_model": "RestaurantHours",
+      "domain": "D2",
+      "pk": "id (cuid)",
+      "purpose": "Per-day opening schedule supporting 12 overnight (18:00-02:00) stores",
+      "ownership_column": null
+    },
+    {
+      "sql_table": "restaurant_status",
+      "prisma_model": "RestaurantStatus",
+      "domain": "D2",
+      "pk": "id (cuid)",
+      "purpose": "1:1 operational availability & order-acceptance state per restaurant",
+      "ownership_column": null
+    },
+    {
+      "sql_table": "carts",
+      "prisma_model": "Cart",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "1:1 user-scoped single-restaurant cart with optimistic version counter",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "cart_items",
+      "prisma_model": "CartItem",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "Explicit junction table between carts and dishes (unique [cart_id, dish_id])",
+      "ownership_column": "cart.user_id"
+    },
+    {
+      "sql_table": "order_confirmations",
+      "prisma_model": "OrderConfirmation",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "Backend-issued expiring single-use preview confirmations bound to cartVersion + cartHash",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "orders",
+      "prisma_model": "Order",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "Immutable placed orders with @unique confirmation_id idempotency lock",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "order_items",
+      "prisma_model": "OrderItem",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "Explicit junction with immutable price, name, vegType & allergen snapshots",
+      "ownership_column": "order.user_id"
+    },
+    {
+      "sql_table": "order_status_events",
+      "prisma_model": "OrderStatusEvent",
+      "domain": "D3",
+      "pk": "id (cuid)",
+      "purpose": "Persisted lifecycle audit trail (PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED / CANCELLED)",
+      "ownership_column": "order.user_id"
+    },
+    {
+      "sql_table": "conversations",
+      "prisma_model": "Conversation",
+      "domain": "D4",
+      "pk": "id (cuid)",
+      "purpose": "User-scoped Genie chat sessions across web, voice & MCP",
+      "ownership_column": "user_id"
+    },
+    {
+      "sql_table": "messages",
+      "prisma_model": "Message",
+      "domain": "D4",
+      "pk": "id (cuid)",
+      "purpose": "Multi-turn conversation messages with structured JSON tool calls, results & token usage",
+      "ownership_column": "conversation.user_id"
+    },
+    {
+      "sql_table": "evaluation_runs",
+      "prisma_model": "EvaluationRun",
+      "domain": "D5",
+      "pk": "id (cuid)",
+      "purpose": "Reproducible M6 evaluation batch metadata (success %, violations, latency, cost)",
+      "ownership_column": null
+    },
+    {
+      "sql_table": "evaluation_results",
+      "prisma_model": "EvaluationResult",
+      "domain": "D5",
+      "pk": "id (cuid)",
+      "purpose": "Per-intent & per-adversarial-scenario trace, verdict, and root-cause record",
+      "ownership_column": null
+    }
+  ],
+  "critical_relationships": [
+    "users (1) -- (1) user_profiles [Cascade]",
+    "users (1) -- (N) user_addresses [Cascade]",
+    "users (1) -- (N) user_preferences [Cascade]",
+    "users (1) -- (1) carts [Cascade]",
+    "users (1) -- (N) order_confirmations [Cascade]",
+    "users (1) -- (N) orders [Cascade]",
+    "users (1) -- (N) conversations [Cascade]",
+    "restaurants (1) -- (N) dishes [Cascade, exact 1:25 in dataset]",
+    "restaurants (1) -- (N) restaurant_hours [Cascade, 1:7 days]",
+    "restaurants (1) -- (1) restaurant_status [Cascade]",
+    "carts (1) -- (N) cart_items (N) -- (1) dishes [Restrict dish delete]",
+    "order_confirmations (1) -- (0..1) orders [Unique confirmation_id lock]",
+    "orders (1) -- (N) order_items (N) -- (1) dishes [Immutable snapshots]",
+    "orders (1) -- (N) order_status_events [Cascade]",
+    "conversations (1) -- (N) messages [Cascade]",
+    "evaluation_runs (1) -- (N) evaluation_results [Cascade]"
+  ]
+}

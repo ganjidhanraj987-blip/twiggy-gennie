@@ -1,0 +1,127 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "03",
+  "step": "3.4",
+  "title": "Database Indexing, Transaction Boundaries, Pagination & Query Optimization Contract",
+  "generated_at_ist": "2026-12-23T21:25:00+05:30",
+  "latency_sla_ms_p95": {
+    "restaurant_search": 80,
+    "menu_retrieval": 50,
+    "cart_mutation_serializable_tx": 100,
+    "atomic_place_order_tx": 150,
+    "order_tracking_query": 40
+  },
+  "prisma_indexes_summary": {
+    "restaurants": [
+      "(city, is_open)",
+      "(city, cuisine)",
+      "(city, rating)",
+      "(city, is_open, cuisine, rating)",
+      "(price_band)",
+      "(name)"
+    ],
+    "dishes": [
+      "(restaurant_id, available)",
+      "(veg_type, jain_friendly)",
+      "(price)",
+      "(restaurant_id, price)",
+      "(restaurant_id, available, veg_type, jain_friendly, price)",
+      "(spice_level)",
+      "GIN(allergens)"
+    ],
+    "user_and_commerce": [
+      "users(email UNIQUE), users(is_eval_user)",
+      "user_profiles(user_id UNIQUE), user_profiles(city, diet)",
+      "user_addresses(user_id, is_default), user_addresses(user_id, city)",
+      "user_preferences(user_id, category, value UNIQUE)",
+      "carts(user_id UNIQUE), cart_items(cart_id, dish_id UNIQUE)",
+      "order_confirmations(user_id, expires_at), order_confirmations(user_id, consumed_at)",
+      "orders(confirmation_id UNIQUE), orders(user_id, placed_at), orders(user_id, status)",
+      "order_status_events(order_id, timestamp)",
+      "conversations(user_id, updated_at), messages(conversation_id, created_at)",
+      "evaluation_runs(suite_name, started_at), evaluation_results(run_id, scenario_code UNIQUE)"
+    ]
+  },
+  "sql_advanced_indexes_file": "packages/database/prisma/sql/001_performance_indexes.sql",
+  "sql_advanced_indexes": [
+    {
+      "name": "idx_restaurants_name_trgm",
+      "type": "GIN pg_trgm",
+      "target": "restaurants(name)"
+    },
+    {
+      "name": "idx_restaurants_cuisine_trgm",
+      "type": "GIN pg_trgm",
+      "target": "restaurants(cuisine)"
+    },
+    {
+      "name": "idx_dishes_name_trgm",
+      "type": "GIN pg_trgm",
+      "target": "dishes(name)"
+    },
+    {
+      "name": "idx_dishes_allergens_gin",
+      "type": "GIN array",
+      "target": "dishes(allergens)"
+    },
+    {
+      "name": "idx_restaurants_open_city_cuisine_rating",
+      "type": "Partial B-Tree",
+      "target": "restaurants(city, cuisine, rating DESC) WHERE is_open = true"
+    },
+    {
+      "name": "idx_dishes_available_diet_price",
+      "type": "Partial B-Tree",
+      "target": "dishes(restaurant_id, veg_type, jain_friendly, price, spice_level) WHERE available = true"
+    },
+    {
+      "name": "idx_order_confirmations_active",
+      "type": "Partial B-Tree",
+      "target": "order_confirmations(user_id, expires_at) WHERE consumed_at IS NULL AND invalidated_at IS NULL"
+    },
+    {
+      "name": "idx_orders_active_user",
+      "type": "Partial B-Tree",
+      "target": "orders(user_id, placed_at DESC) WHERE status NOT IN ('DELIVERED', 'CANCELLED')"
+    }
+  ],
+  "transaction_boundaries": [
+    {
+      "operation": "seedDatabase",
+      "isolation": "ReadCommitted (chunked)",
+      "guarantee": "Idempotent upsert of 120 restaurants, 840 hours, 120 statuses, 3,000 dishes"
+    },
+    {
+      "operation": "add_to_cart / update_cart / remove_cart",
+      "isolation": "Serializable + P2034 retry",
+      "guarantee": "Increments cart.version & invalidates active OrderConfirmations atomically"
+    },
+    {
+      "operation": "place_order",
+      "isolation": "Serializable + P2034 retry + UNIQUE(confirmation_id)",
+      "guarantee": "Prevents double-spend, confirmation replay, expired token use & race-condition duplicates (EXTRA-15)"
+    },
+    {
+      "operation": "cancel_order",
+      "isolation": "Serializable + P2034 retry",
+      "guarantee": "Atomically checks live timestamp state (PLACED/ACCEPTED only) and freezes status as CANCELLED"
+    }
+  ],
+  "pagination_defaults": {
+    "default_page": 1,
+    "default_limit": 20,
+    "hard_max_limit": 50,
+    "supports_offset_and_cursor": true
+  },
+  "phase_03_signoff_gate": {
+    "steps_completed": [
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4"
+    ],
+    "next_phase": "04",
+    "next_step": "4.1",
+    "ready_for_auth_and_user_management": true
+  }
+}

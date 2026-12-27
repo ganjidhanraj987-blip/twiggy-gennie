@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+coverage/
+dataset/raw/
+contracts/
+STEP_MANIFEST.json
+pnpm-lock.yaml

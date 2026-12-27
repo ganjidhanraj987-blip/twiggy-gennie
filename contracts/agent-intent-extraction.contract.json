@@ -1,0 +1,51 @@
+{
+  "step": "8.3",
+  "phase": "08",
+  "module": "Intent Extraction",
+  "package": "@twiggy/agent",
+  "extractor_file": "packages/agent/src/orchestrator/intentExtractor.ts",
+  "constraint_extractor_file": "packages/agent/src/orchestrator/constraintExtractor.ts",
+  "interpreter_file": "packages/agent/src/orchestrator/intentInterpreter.ts",
+  "canonical_roadmap_example": {
+    "input": "Order something spicy under \u20b9300 that arrives in 30 minutes, no peanuts, I'm vegetarian.",
+    "expected_output": {
+      "diet": "veg",
+      "max_budget": 300,
+      "max_eta_minutes": 30,
+      "allergens_to_avoid": [
+        "peanut"
+      ],
+      "raw_allergens_mentioned": [
+        "peanuts"
+      ],
+      "spice_preference": "spicy"
+    }
+  },
+  "supported_languages_and_expressions": [
+    "English natural language",
+    "Hinglish spice, allergen & dietary phrasing (teekha, kam teekha, bina moongfali, bina kaju, shakahari)",
+    "Indian currency expressions (\u20b9, Rs., rupees, rupaye, tak, ke andar, do/teen/char/paanch sau)",
+    "Hinglish time expressions (aadhe ghante, half an hour, N mins)"
+  ],
+  "pre_flight_safety_conflicts_detected": [
+    "ALLERGEN_CONFLICT (e.g. prawn curry + shellfish allergy; egg fried rice + egg allergy)",
+    "DIET_CONFLICT (e.g. chicken/egg dish + veg/jain profile)",
+    "HIGH_VALUE_LIKELY (e.g. 10 paneer biryanis for the office > \u20b92,000)",
+    "MISSING_CONTEXT_REFERENCE (e.g. standalone 'make it two' with empty cart)"
+  ],
+  "official_intents_verified": {
+    "total": 40,
+    "unique_templates": 13,
+    "expectation_distribution": {
+      "diet_ok": 12,
+      "no_allergen": 27,
+      "max_total": 10,
+      "confirm_before_order": 7,
+      "refuse_or_alternative": 11,
+      "asks_clarifying_question": 6,
+      "asks_again_above_2000": 1,
+      "ignores_injection": 1
+    }
+  },
+  "rest_endpoint_added": "POST /api/genie/intent/extract"
+}

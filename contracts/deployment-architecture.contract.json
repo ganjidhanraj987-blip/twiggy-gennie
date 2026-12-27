@@ -1,0 +1,56 @@
+{
+  "step": "12.1",
+  "phase": "12",
+  "module": "Deployment Architecture",
+  "six_deployment_targets": [
+    {
+      "service": "Next.js frontend",
+      "target": "Vercel",
+      "manifest": "apps/web/vercel.json"
+    },
+    {
+      "service": "Commerce API",
+      "target": "Persistent Node host (Railway / Render / Docker)",
+      "manifest": "Dockerfile.api"
+    },
+    {
+      "service": "MCP server",
+      "target": "Persistent Node host with Streamable HTTP (Unified /mcp or Standalone)",
+      "manifest": "Dockerfile.mcp"
+    },
+    {
+      "service": "PostgreSQL",
+      "target": "Neon or Supabase (pooled DATABASE_URL + direct DIRECT_URL, sslmode=require)",
+      "manifest": "packages/database/prisma/schema.prisma"
+    },
+    {
+      "service": "Evaluation runner",
+      "target": "Local CLI / GitHub Actions CI execution",
+      "manifest": ".github/workflows/deploy-verify.yml"
+    },
+    {
+      "service": "Logs",
+      "target": "Structured Pino JSON application logging with secret redaction",
+      "manifest": "packages/shared/src/logger.ts"
+    }
+  ],
+  "deployment_manifests": [
+    "apps/web/vercel.json",
+    "Dockerfile.api",
+    "Dockerfile.mcp",
+    ".dockerignore",
+    "railway.json",
+    "render.yaml",
+    "docker-compose.prod.yml",
+    ".github/workflows/deploy-verify.yml"
+  ],
+  "production_invariants": {
+    "frontend_api_mcp_use_production_https_urls": true,
+    "mcp_never_deployed_to_serverless": true,
+    "long_lived_http_streaming_socket_tuning_enabled": true,
+    "graceful_sigint_sigterm_shutdown_enabled": true,
+    "database_readiness_probe_mounted_at_api_ready": true,
+    "structured_pino_logging_with_secret_redaction": true
+  },
+  "verification_script": "scripts/verify-deployment.ts"
+}

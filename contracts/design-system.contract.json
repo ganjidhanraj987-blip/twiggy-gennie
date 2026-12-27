@@ -1,0 +1,121 @@
+{
+  "step": "9.1",
+  "phase": "09",
+  "module": "Premium Design System",
+  "package": "@twiggy/web",
+  "brand_colors": {
+    "forest": "#14532D",
+    "fresh": "#15803D",
+    "mint": "#DCFCE7",
+    "cream": "#FAF8F5",
+    "charcoal": "#0F172A",
+    "white": "#FFFFFF",
+    "citrus": "#D97706",
+    "coral": "#DC2626"
+  },
+  "typography": {
+    "primary_stack": "Geist / Inter",
+    "mono_stack": "JetBrains Mono / Geist Mono",
+    "tabular_numerals_enforced": true,
+    "icons": "lucide-react"
+  },
+  "interface_characteristics": {
+    "border_radius_range_px": [
+      12,
+      20
+    ],
+    "spacing_base_px": 4,
+    "restrained_shadows": [
+      "surface",
+      "card",
+      "elevated",
+      "popover"
+    ],
+    "wcag_2_1_aa_contrast_verified": true,
+    "prefers_reduced_motion_respected": true,
+    "grounded_cuisine_photography_themes": 10
+  },
+  "wcag_contrast_audit": [
+    {
+      "label": "Charcoal on Cream",
+      "fg": "#0F172A",
+      "bg": "#FAF8F5",
+      "ratio": 16.84,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "Charcoal on White",
+      "fg": "#0F172A",
+      "bg": "#FFFFFF",
+      "ratio": 17.85,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "Muted on White",
+      "fg": "#475569",
+      "bg": "#FFFFFF",
+      "ratio": 7.58,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "White on Forest",
+      "fg": "#FFFFFF",
+      "bg": "#14532D",
+      "ratio": 9.11,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "Forest on Mint",
+      "fg": "#14532D",
+      "bg": "#DCFCE7",
+      "ratio": 8.3,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "Forest on Cream",
+      "fg": "#14532D",
+      "bg": "#FAF8F5",
+      "ratio": 8.59,
+      "passesAA": true,
+      "passesAAA": true
+    },
+    {
+      "label": "Fresh on White",
+      "fg": "#15803D",
+      "bg": "#FFFFFF",
+      "ratio": 5.02,
+      "passesAA": true,
+      "passesAAA": false
+    },
+    {
+      "label": "Warning on Citrus",
+      "fg": "#92400E",
+      "bg": "#FFFBEB",
+      "ratio": 6.84,
+      "passesAA": true,
+      "passesAAA": false
+    },
+    {
+      "label": "Danger on Coral",
+      "fg": "#991B1B",
+      "bg": "#FEF2F2",
+      "ratio": 7.6,
+      "passesAA": true,
+      "passesAAA": true
+    }
+  ],
+  "showcase_route": "/design-system",
+  "modules": [
+    "apps/web/src/design-system/tokens.ts",
+    "apps/web/src/design-system/typography.ts",
+    "apps/web/src/design-system/motion.ts",
+    "apps/web/src/design-system/accessibility.ts",
+    "apps/web/src/design-system/foodPhotography.ts",
+    "apps/web/src/design-system/index.ts"
+  ]
+}

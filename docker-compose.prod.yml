@@ -1,0 +1,32 @@
+# Local production-parity stack: PostgreSQL 16 + Persistent Node Commerce API & /mcp
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: twiggy_prod_sim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-twiggy_local_prod_sim_pass}
+      POSTGRES_DB: twiggy_prod_sim
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy_prod_sim -d twiggy_prod_sim"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env.production.example
+    environment:
+      DATABASE_URL: postgresql://twiggy_prod_sim:${POSTGRES_PASSWORD:-twiggy_local_prod_sim_pass}@postgres:5432/twiggy_prod_sim
+      DIRECT_URL: postgresql://twiggy_prod_sim:${POSTGRES_PASSWORD:-twiggy_local_prod_sim_pass}@postgres:5432/twiggy_prod_sim

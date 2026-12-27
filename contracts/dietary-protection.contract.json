@@ -1,0 +1,37 @@
+{
+  "step": "6.2",
+  "module": "Dietary Protection",
+  "package": "@twiggy/policy-engine",
+  "validator_file": "packages/policy-engine/src/validators/dietary.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/002_dietary_protection.sql",
+  "strictness_hierarchy": [
+    "jain",
+    "veg",
+    "eggetarian",
+    "nonveg"
+  ],
+  "veg_equals_jain": false,
+  "dataset_verified_eligibility_counts": {
+    "total_dishes": 3000,
+    "jain": 768,
+    "veg": 2032,
+    "eggetarian": 2225,
+    "nonveg": 3000,
+    "generic_veg_blocked_for_jain": 1264,
+    "egg_dishes_blocked_for_veg": 193,
+    "nonveg_dishes_blocked_for_eggetarian": 775
+  },
+  "rest_endpoints_added": [
+    "GET /api/policy/dietary/matrix",
+    "POST /api/policy/dietary/check",
+    "POST /api/cart/prune-incompatible"
+  ],
+  "security_guarantees": [
+    "jain_requires_explicit_jain_friendly_true_and_veg_type_veg",
+    "profile_diet_can_never_be_relaxed_by_query_or_request_parameter",
+    "per_order_stricter_narrowing_supported_nonveg_to_jain",
+    "cart_quantity_mutation_revalidates_diet_after_profile_switch",
+    "fail_closed_on_missing_or_contradictory_dietary_metadata",
+    "database_check_constraints_prevent_corrupt_jain_or_veg_egg_rows"
+  ]
+}

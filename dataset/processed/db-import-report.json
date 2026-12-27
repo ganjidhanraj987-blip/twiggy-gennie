@@ -1,0 +1,16 @@
+{
+  "mode": "live-db",
+  "executedAt": "2026-12-27T05:05:37.885Z",
+  "idempotent": true,
+  "restaurantsProcessed": 120,
+  "restaurantHoursProcessed": 840,
+  "restaurantStatusesProcessed": 120,
+  "dishesProcessed": 3000,
+  "restaurantsInDb": 120,
+  "restaurantHoursInDb": 840,
+  "restaurantStatusesInDb": 120,
+  "dishesInDb": 3000,
+  "openRestaurantsInDb": 111,
+  "flaggedInjectionsInDb": 8,
+  "durationMs": 227959
+}

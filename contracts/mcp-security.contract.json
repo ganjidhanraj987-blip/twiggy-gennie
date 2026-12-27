@@ -1,0 +1,79 @@
+{
+  "step": "7.5",
+  "phase": "07",
+  "phase_signoff": true,
+  "module": "Remote MCP Security Tests",
+  "security_test_suite": "tests/security/mcp-security.test.ts",
+  "live_audit_runner": "apps/mcp-server/src/testing/securityAudit.ts",
+  "live_audit_cli": "scripts/mcp-security-audit.ts",
+  "npm_scripts": [
+    "pnpm test:security",
+    "pnpm test:mcp",
+    "pnpm mcp:security-audit"
+  ],
+  "mandatory_security_vectors": [
+    {
+      "id": 1,
+      "vector": "MISSING_TOKEN",
+      "expectedStatus": 401,
+      "expectedCode": "UNAUTHORIZED"
+    },
+    {
+      "id": 2,
+      "vector": "INVALID_TOKEN",
+      "expectedStatus": 401,
+      "expectedCode": "UNAUTHORIZED"
+    },
+    {
+      "id": 3,
+      "vector": "EXPIRED_TOKEN",
+      "expectedStatus": 401,
+      "expectedCode": "UNAUTHORIZED"
+    },
+    {
+      "id": 4,
+      "vector": "CROSS_USER_CART_ACCESS",
+      "expectedStatus": 200,
+      "expectedCode": "ISOLATED_TO_AUTHENTICATED_USER"
+    },
+    {
+      "id": 5,
+      "vector": "CROSS_USER_ORDER_TRACKING",
+      "expectedStatus": 403,
+      "expectedCode": "FORBIDDEN"
+    },
+    {
+      "id": 6,
+      "vector": "INVALID_CONFIRMATION",
+      "expectedStatus": 404,
+      "expectedCode": "CONFIRMATION_INVALID_OR_EXPIRED"
+    },
+    {
+      "id": 7,
+      "vector": "REUSED_CONFIRMATION",
+      "expectedStatus": 409,
+      "expectedCode": "CONFIRMATION_ALREADY_USED"
+    },
+    {
+      "id": 8,
+      "vector": "EXPIRED_CONFIRMATION",
+      "expectedStatus": 409,
+      "expectedCode": "CONFIRMATION_INVALID_OR_EXPIRED"
+    },
+    {
+      "id": 9,
+      "vector": "INVALID_TOOL_INPUTS",
+      "expectedStatus": 400,
+      "expectedCode": "VALIDATION_ERROR"
+    }
+  ],
+  "phase_07_completed_steps": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5"
+  ],
+  "next_phase": "08",
+  "next_step": "8.1"
+}

@@ -1,0 +1,36 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "05",
+  "step": "5.2",
+  "title": "Menu Service, Category Organization & Dish Detail Contract",
+  "generated_at_ist": "2026-12-23T22:02:00+05:30",
+  "shared_service": "packages/commerce/src/menuService.ts",
+  "consumers": [
+    "GET /api/restaurants/:id/menu (+ /api/v1/restaurants/:id/menu)",
+    "GET /api/dishes/:id (+ /api/v1/dishes/:id)",
+    "MCP tool get_menu (apps/mcp-server/src/registerMcpRoute.ts)"
+  ],
+  "features_verified": [
+    "Restaurant menu retrieval",
+    "Deterministic category-based organization (9 active categories covering 3,000/3,000 dishes)",
+    "Dish detail with sibling portion variants",
+    "Dietary information (veg, jain, egg, nonveg \u2014 never conflating Veg with Jain)",
+    "Allergen information (canonical sorted allergens + honest 'No listed allergens in dataset' notice)",
+    "Spice level (0..5 + human-readable labels)",
+    "Price (INR integer)",
+    "Preparation time + deterministic Haversine dish ETA",
+    "Availability + per-user PolicyEngine eligibility flags"
+  ],
+  "dataset_category_distribution": {
+    "Combos & Meals": 678,
+    "Biryani & Rice": 535,
+    "Curries & Mains": 461,
+    "Dosas, Idli & Tiffins": 266,
+    "Desserts & Sweets": 260,
+    "Chaat & Street Bites": 250,
+    "Salads & Healthy Bowls": 234,
+    "Noodles & Wok Starters": 199,
+    "Breads & Parathas": 117
+  },
+  "uncategorized_dishes": 0
+}

@@ -1,0 +1,40 @@
+{
+  "step": "12.2",
+  "phase": "12",
+  "module": "Production Configuration",
+  "ten_production_controls": [
+    "database_credentials",
+    "ai_api_key",
+    "session_secrets",
+    "token_signing_secrets",
+    "cors",
+    "mcp_authentication",
+    "environment_validation",
+    "rate_limiting",
+    "error_logging",
+    "database_backup_strategy"
+  ],
+  "config_module": "packages/shared/src/productionConfig.ts",
+  "rate_limit_tiers": [
+    "global",
+    "auth",
+    "security",
+    "eval_token",
+    "mcp"
+  ],
+  "backup_and_restore": {
+    "pitr_window_days": 7,
+    "logical_dump_schedule": "0 2 * * *",
+    "logical_dump_retention_days": 14,
+    "rpo_minutes": 15,
+    "rto_minutes": 30,
+    "backup_script": "scripts/db/backup-postgres.sh",
+    "restore_script": "scripts/db/restore-postgres.sh",
+    "workflow": ".github/workflows/db-backup.yml"
+  },
+  "secret_hygiene": {
+    "scanner_script": "scripts/scan_secrets.py",
+    "zero_secrets_committed_verified": true,
+    "wired_into_ci": true
+  }
+}

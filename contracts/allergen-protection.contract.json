@@ -1,0 +1,52 @@
+{
+  "step": "6.3",
+  "module": "Allergen Protection",
+  "package": "@twiggy/policy-engine",
+  "validator_file": "packages/policy-engine/src/validators/allergens.ts",
+  "database_invariants_sql": "packages/database/prisma/sql/003_allergen_protection.sql",
+  "canonical_allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy",
+    "tree_nut"
+  ],
+  "missing_data_treated_as_safe": false,
+  "fail_closed_on_missing_metadata": true,
+  "never_claims_allergen_free_for_unverified_empty": true,
+  "dataset_verified_allergen_counts": {
+    "total_dishes": 3000,
+    "dishes_with_listed_allergens": 2125,
+    "dishes_with_no_listed_allergens_unverified": 875,
+    "by_allergen": {
+      "dairy": 860,
+      "gluten": 732,
+      "soy": 375,
+      "peanut": 372,
+      "tree_nut": 348,
+      "egg": 255,
+      "shellfish": 191
+    },
+    "by_allergen_count_per_dish": {
+      "0": 875,
+      "1": 1180,
+      "2": 882,
+      "3": 63
+    }
+  },
+  "rest_endpoints_added": [
+    "GET /api/policy/allergens/catalog",
+    "POST /api/policy/allergens/check"
+  ],
+  "security_guarantees": [
+    "checks_allergens_before_cart_add_and_quantity_mutation",
+    "rejects_single_and_multi_allergen_conflicts_with_explicit_ALLERGEN_CONFLICT",
+    "missing_null_or_undefined_allergen_metadata_fails_closed_with_POLICY_ALLERGEN_DATA_MISSING",
+    "unverified_empty_allergens_never_labeled_allergen_free_and_supports_strict_fail_closed_mode",
+    "additive_union_prevents_query_or_prompt_from_dropping_saved_profile_allergens",
+    "checkout_preview_and_place_order_revalidate_live_db_allergens_and_propagate_explicit_policy_error",
+    "prune_incompatible_cart_removes_both_dietary_and_allergen_conflicts_atomically"
+  ]
+}

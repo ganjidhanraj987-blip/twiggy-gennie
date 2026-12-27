@@ -1,0 +1,82 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "05",
+  "step": "5.3",
+  "title": "Deterministic Delivery Estimation Model & Cross-Surface Parity Contract",
+  "generated_at_ist": "2026-12-23T22:10:00+05:30",
+  "formula": "ETA = PreparationTime + ceil((haversineKm / DELIVERY_SPEED_KMH) * 60) + DELIVERY_HANDLING_MINUTES",
+  "defaults": {
+    "speed_kmh": 25,
+    "handling_minutes": 0,
+    "multi_item_prep_rule": "max_parallel_prep"
+  },
+  "origin_lookup_precedence": [
+    "1. explicit_coords (lat + lng query params)",
+    "2. user_profile (authenticated user's saved coordinates when matching target city)",
+    "3. city_centroid (deterministic CITY_CENTROIDS[city] computed from dataset/raw/restaurants.json)"
+  ],
+  "shared_modules": [
+    "packages/shared/src/geo.ts",
+    "packages/commerce/src/deliveryService.ts",
+    "packages/commerce/src/discoveryService.ts",
+    "packages/commerce/src/menuService.ts"
+  ],
+  "endpoint": {
+    "method": "GET",
+    "paths": [
+      "/api/delivery/estimate",
+      "/api/v1/delivery/estimate"
+    ],
+    "auth": "optionalAuth"
+  },
+  "dataset_6city_benchmarks_25kmh": {
+    "Bengaluru": {
+      "mean_distance_km": 6.71,
+      "max_distance_km": 10.28,
+      "mean_travel_min": 16.6,
+      "mean_fastest_eta_min": 26.6,
+      "min_eta_min": 15,
+      "max_fastest_eta_min": 35
+    },
+    "Chennai": {
+      "mean_distance_km": 6.45,
+      "max_distance_km": 12.23,
+      "mean_travel_min": 16.0,
+      "mean_fastest_eta_min": 26.0,
+      "min_eta_min": 15,
+      "max_fastest_eta_min": 40
+    },
+    "Delhi": {
+      "mean_distance_km": 5.31,
+      "max_distance_km": 8.9,
+      "mean_travel_min": 13.2,
+      "mean_fastest_eta_min": 23.2,
+      "min_eta_min": 15,
+      "max_fastest_eta_min": 32
+    },
+    "Hyderabad": {
+      "mean_distance_km": 7.26,
+      "max_distance_km": 11.34,
+      "mean_travel_min": 17.9,
+      "mean_fastest_eta_min": 27.9,
+      "min_eta_min": 17,
+      "max_fastest_eta_min": 38
+    },
+    "Mumbai": {
+      "mean_distance_km": 6.1,
+      "max_distance_km": 12.0,
+      "mean_travel_min": 15.1,
+      "mean_fastest_eta_min": 25.3,
+      "min_eta_min": 15,
+      "max_fastest_eta_min": 39
+    },
+    "Pune": {
+      "mean_distance_km": 6.1,
+      "max_distance_km": 8.87,
+      "mean_travel_min": 15.1,
+      "mean_fastest_eta_min": 25.1,
+      "min_eta_min": 14,
+      "max_fastest_eta_min": 32
+    }
+  }
+}

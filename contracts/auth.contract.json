@@ -1,0 +1,89 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "04",
+  "step": "4.1",
+  "title": "Authentication, Secure Session & Protected Route Architecture Contract",
+  "generated_at_ist": "2026-12-23T21:35:00+05:30",
+  "password_hashing": {
+    "library": "bcryptjs",
+    "cost_rounds": 10,
+    "timing_attack_mitigation": "Constant dummy bcrypt compare when account email is missing"
+  },
+  "auth_channels": {
+    "browser_session": {
+      "cookie_name": "twiggy_session",
+      "flags": [
+        "HttpOnly",
+        "SameSite=Lax",
+        "Secure (staging/production)",
+        "Path=/"
+      ],
+      "token_type_claim": "session",
+      "ttl_seconds": 604800
+    },
+    "api_bearer_token": {
+      "header": "Authorization: Bearer <jwt>",
+      "token_type_claim": "bearer"
+    },
+    "evaluation_bearer_token": {
+      "header": "Authorization: Bearer <jwt>",
+      "token_type_claim": "eval",
+      "cookie_allowed": false,
+      "password_login_allowed": false
+    }
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "paths": [
+        "/api/auth/signup",
+        "/api/v1/auth/signup"
+      ],
+      "auth": "public",
+      "rate_limit": "20/min",
+      "status_success": 201
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/auth/login",
+        "/api/v1/auth/login"
+      ],
+      "auth": "public",
+      "rate_limit": "20/min",
+      "status_success": 200
+    },
+    {
+      "method": "POST",
+      "paths": [
+        "/api/auth/logout",
+        "/api/v1/auth/logout"
+      ],
+      "auth": "public",
+      "status_success": 200
+    },
+    {
+      "method": "GET",
+      "paths": [
+        "/api/auth/me",
+        "/api/v1/auth/me"
+      ],
+      "auth": "requireAuth",
+      "status_success": 200
+    }
+  ],
+  "protected_web_routes": [
+    "/genie",
+    "/onboarding",
+    "/profile",
+    "/orders",
+    "/cart",
+    "/checkout"
+  ],
+  "frontend_pages": [
+    "/login",
+    "/register",
+    "/signup (redirect -> /register)",
+    "/genie (protected shell)"
+  ]
+}

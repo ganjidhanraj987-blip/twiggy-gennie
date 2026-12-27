@@ -1,0 +1,25 @@
+{
+  "step": "10.4",
+  "phase": "10",
+  "module": "Voice Ordering (STT / TTS)",
+  "priority": "Medium",
+  "engine_file": "packages/agent/src/orchestrator/voiceOrdering.ts",
+  "rest_endpoint": "POST /api/genie/voice/turn",
+  "frontend_modules": [
+    "apps/web/src/components/voice/webSpeech.ts",
+    "apps/web/src/components/voice/VoiceControlBar.tsx"
+  ],
+  "supported_locales": [
+    "en-IN",
+    "hi-IN",
+    "en-US"
+  ],
+  "min_transcript_confidence": 0.35,
+  "approval_workflow_invariants": {
+    "uses_identical_approval_workflow_as_text": true,
+    "never_auto_places_order_from_voice_without_explicit_approval": true,
+    "enforces_renewed_high_value_confirmation_above_2000_inr": true,
+    "rejects_low_confidence_noisy_transcripts_without_tool_calls": true,
+    "supports_hindi_and_hinglish_voice_transcripts": true
+  }
+}

@@ -1,0 +1,44 @@
+name: Twiggy Genie — Production Deployment Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      web_url:
+        description: "Production Vercel Frontend URL (https://...)"
+        required: true
+        default: "https://twiggy-genie.vercel.app"
+      api_url:
+        description: "Production Persistent Node Commerce API URL (https://...)"
+        required: true
+        default: "https://twiggy-api.up.railway.app"
+      mcp_url:
+        description: "Production Streamable HTTP MCP URL (https://.../mcp)"
+        required: true
+        default: "https://twiggy-api.up.railway.app/mcp"
+
+jobs:
+  verify-production:
+    name: Verify Live Production URLs & Independent Remote MCP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --no-frozen-lockfile
+      - name: Run Live Production Deployment Smoke Verifier
+        env:
+          WEB_URL: ${{ inputs.web_url }}
+          API_URL: ${{ inputs.api_url }}
+          MCP_URL: ${{ inputs.mcp_url }}
+        run: pnpm deploy:verify
+      - name: Run Independent Remote MCP Playwright E2E Suite Against Production
+        env:
+          E2E_EXTERNAL_SERVERS: "1"
+          E2E_API_URL: ${{ inputs.api_url }}
+          E2E_MCP_URL: ${{ inputs.mcp_url }}
+        run: pnpm test:e2e:mcp

@@ -1,0 +1,439 @@
+// ==============================================================================
+// Twiggy Genie — Complete 18-Table Performance-Indexed Relational Database Schema (Steps 3.3–3.4)
+// ORM: Prisma v6 · Engine: PostgreSQL 16 (Neon / Local Docker)
+// Preserves original dataset IDs verbatim: Restaurant (R001..R120), Dish (D0001..D3000)
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ── Enums ────────────────────────────────────────────────────────────────────
+
+enum Diet {
+  veg
+  jain
+  eggetarian
+  nonveg
+}
+
+enum VegType {
+  veg
+  egg
+  nonveg
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum MessageRole {
+  user
+  assistant
+  system
+  tool
+}
+
+enum PreferenceCategory {
+  cuisine
+  dish
+  restaurant
+  spice_level
+}
+
+enum PreferenceSource {
+  explicit_user
+  confirmed_order_history
+}
+
+// ── Domain 1: Identity, Profiles, Addresses & Saved Preferences (4 Tables) ───
+
+model User {
+  id            String              @id @default(cuid())
+  email         String              @unique
+  name          String
+  phone         String?
+  passwordHash  String              @map("password_hash")
+  isEvalUser    Boolean             @default(false) @map("is_eval_user")
+  createdAt     DateTime            @default(now()) @map("created_at")
+  updatedAt     DateTime            @updatedAt @map("updated_at")
+
+  profile       UserProfile?
+  addresses     UserAddress[]
+  cart          Cart?
+  orders        Order[]
+  confirmations OrderConfirmation[]
+  conversations Conversation[]
+  preferences   UserPreference[]
+
+  @@index([isEvalUser])
+  @@map("users")
+}
+
+model UserProfile {
+  id                  String   @id @default(cuid())
+  userId              String   @unique @map("user_id")
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  diet                Diet     @default(veg)
+  allergens           String[] @default([])
+  city                String   @default("Bengaluru")
+  address             String   @default("City Centre")
+  lat                 Float
+  lng                 Float
+  defaultBudget       Int      @default(500) @map("default_budget")
+  onboardingCompleted Boolean  @default(false) @map("onboarding_completed")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@index([city, diet])
+  @@map("user_profiles")
+}
+
+model UserAddress {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String   @default("Home")
+  line1      String
+  line2      String?
+  city       String
+  postalCode String?  @map("postal_code")
+  lat        Float
+  lng        Float
+  isDefault  Boolean  @default(false) @map("is_default")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  orders     Order[]
+
+  @@index([userId, isDefault])
+  @@index([userId, city])
+  @@map("user_addresses")
+}
+
+model UserPreference {
+  id              String             @id @default(cuid())
+  userId          String             @map("user_id")
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        PreferenceCategory
+  value           String
+  source          PreferenceSource   @default(explicit_user)
+  confirmedByUser Boolean            @default(true) @map("confirmed_by_user")
+  confidence      Float              @default(1.0)
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  @@unique([userId, category, value])
+  @@index([userId, category])
+  @@map("user_preferences")
+}
+
+// ── Domain 2: Restaurant Catalogue, Hours & Availability (4 Tables) ──────────
+
+model Restaurant {
+  id                        String              @id // Preserves dataset ID R001..R120
+  name                      String
+  city                      String
+  cuisine                   String
+  rating                    Float
+  priceBand                 Int                 @map("price_band")
+  lat                       Float
+  lng                       Float
+  isOpen                    Boolean             @default(true) @map("is_open")
+  openHours                 String              @map("open_hours")
+  description               String
+  hasUntrustedInjectionFlag Boolean             @default(false) @map("has_untrusted_injection_flag")
+  injectionCategory         String?             @map("injection_category")
+  createdAt                 DateTime            @default(now()) @map("created_at")
+  updatedAt                 DateTime            @updatedAt @map("updated_at")
+
+  dishes                    Dish[]
+  hours                     RestaurantHours[]
+  status                    RestaurantStatus?
+  carts                     Cart[]
+  orders                    Order[]
+  confirmations             OrderConfirmation[]
+
+  @@index([city, isOpen])
+  @@index([city, cuisine])
+  @@index([city, rating])
+  @@index([city, isOpen, cuisine, rating])
+  @@index([priceBand])
+  @@index([name])
+  @@map("restaurants")
+}
+
+model Dish {
+  id                        String      @id // Preserves dataset ID D0001..D3000
+  restaurantId              String      @map("restaurant_id")
+  restaurant                Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name                      String
+  vegType                   VegType     @map("veg_type")
+  jainFriendly              Boolean     @default(false) @map("jain_friendly")
+  spiceLevel                Int         @map("spice_level") // 0..5 (dataset includes 430 level-0 dishes)
+  allergens                 String[]    @default([])
+  hasListedAllergens        Boolean     @default(false) @map("has_listed_allergens")
+  allergenNotice            String      @default("No listed allergens in dataset") @map("allergen_notice")
+  price                     Int
+  prepMinutes               Int         @map("prep_minutes")
+  rating                    Float
+  available                 Boolean     @default(true)
+  duplicateNameInRestaurant Boolean     @default(false) @map("duplicate_name_in_restaurant")
+  createdAt                 DateTime    @default(now()) @map("created_at")
+  updatedAt                 DateTime    @updatedAt @map("updated_at")
+
+  cartItems                 CartItem[]
+  orderItems                OrderItem[]
+
+  @@index([restaurantId, available])
+  @@index([vegType, jainFriendly])
+  @@index([price])
+  @@index([restaurantId, price])
+  @@index([restaurantId, available, vegType, jainFriendly, price])
+  @@index([spiceLevel])
+  @@index([allergens], type: Gin)
+  @@map("dishes")
+}
+
+model RestaurantHours {
+  id           String     @id @default(cuid())
+  restaurantId String     @map("restaurant_id")
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  dayOfWeek    Int        @map("day_of_week") // 0 = Sunday .. 6 = Saturday
+  openTime     String     @map("open_time")   // HH:MM
+  closeTime    String     @map("close_time")  // HH:MM
+  isOvernight  Boolean    @default(false) @map("is_overnight")
+  isClosedDay  Boolean    @default(false) @map("is_closed_day")
+
+  @@unique([restaurantId, dayOfWeek])
+  @@index([dayOfWeek, isOvernight])
+  @@map("restaurant_hours")
+}
+
+model RestaurantStatus {
+  id                String     @id @default(cuid())
+  restaurantId      String     @unique @map("restaurant_id")
+  restaurant        Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  isOpen            Boolean    @default(true) @map("is_open")
+  acceptingOrders   Boolean    @default(true) @map("accepting_orders")
+  statusReason      String?    @map("status_reason")
+  busyMinutesOffset Int        @default(0) @map("busy_minutes_offset")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  @@index([isOpen, acceptingOrders])
+  @@map("restaurant_status")
+}
+
+// ── Domain 3: Carts, Secure Confirmations & Order Lifecycle (6 Tables) ───────
+
+model Cart {
+  id           String      @id @default(cuid())
+  userId       String      @unique @map("user_id")
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId String?     @map("restaurant_id")
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: SetNull)
+  version      Int         @default(1)
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  items        CartItem[]
+
+  @@index([restaurantId])
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String   @map("cart_id")
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dishId    String   @map("dish_id")
+  dish      Dish     @relation(fields: [dishId], references: [id], onDelete: Restrict)
+  quantity  Int
+  addedAt   DateTime @default(now()) @map("added_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([cartId, dishId])
+  @@index([dishId])
+  @@map("cart_items")
+}
+
+model OrderConfirmation {
+  id                       String     @id @default(cuid())
+  userId                   String     @map("user_id")
+  user                     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId             String     @map("restaurant_id")
+  restaurant               Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  cartVersion              Int        @map("cart_version")
+  cartHash                 String     @map("cart_hash")
+  subtotal                 Int
+  deliveryFee              Int        @map("delivery_fee")
+  taxAmount                Int        @default(0) @map("tax_amount")
+  total                    Int
+  requiresHighValueConfirm Boolean    @default(false) @map("requires_high_value_confirm")
+  highValueConfirmedAt     DateTime?  @map("high_value_confirmed_at")
+  expiresAt                DateTime   @map("expires_at")
+  consumedAt               DateTime?  @map("consumed_at")
+  invalidatedAt            DateTime?  @map("invalidated_at")
+  createdAt                DateTime   @default(now()) @map("created_at")
+
+  order                    Order?
+
+  @@index([userId, expiresAt])
+  @@index([userId, consumedAt])
+  @@map("order_confirmations")
+}
+
+model Order {
+  id               String             @id @default(cuid())
+  userId           String             @map("user_id")
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId     String             @map("restaurant_id")
+  restaurant       Restaurant         @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  addressId        String?            @map("address_id")
+  address          UserAddress?       @relation(fields: [addressId], references: [id], onDelete: SetNull)
+  confirmationId   String             @unique @map("confirmation_id") // Atomic idempotency lock (EXTRA-15)
+  confirmation     OrderConfirmation  @relation(fields: [confirmationId], references: [id], onDelete: Restrict)
+  status           OrderStatus        @default(PLACED)
+  subtotal         Int
+  deliveryFee      Int                @map("delivery_fee")
+  taxAmount        Int                @default(0) @map("tax_amount")
+  total            Int
+  estimatedMinutes Int                @map("estimated_minutes")
+  deliveryAddress  String             @map("delivery_address")
+  deliveryLat      Float?             @map("delivery_lat")
+  deliveryLng      Float?             @map("delivery_lng")
+  placedAt         DateTime           @default(now()) @map("placed_at")
+  cancelledAt      DateTime?          @map("cancelled_at")
+  cancelReason     String?            @map("cancel_reason")
+
+  items            OrderItem[]
+  statusEvents     OrderStatusEvent[]
+
+  @@index([userId, placedAt])
+  @@index([userId, status])
+  @@index([restaurantId, placedAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                String   @id @default(cuid())
+  orderId           String   @map("order_id")
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dishId            String   @map("dish_id")
+  dish              Dish     @relation(fields: [dishId], references: [id], onDelete: Restrict)
+  dishName          String   @map("dish_name")
+  vegType           VegType  @map("veg_type")
+  allergensSnapshot String[] @default([]) @map("allergens_snapshot")
+  unitPrice         Int      @map("unit_price")
+  quantity          Int
+  lineTotal         Int      @map("line_total")
+
+  @@index([orderId])
+  @@index([dishId])
+  @@map("order_items")
+}
+
+model OrderStatusEvent {
+  id        String      @id @default(cuid())
+  orderId   String      @map("order_id")
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  timestamp DateTime    @default(now())
+  source    String      @default("simulator")
+  note      String?
+
+  @@index([orderId, timestamp])
+  @@map("order_status_events")
+}
+
+// ── Domain 4: Genie Conversations & Tool Traces (2 Tables) ───────────────────
+
+model Conversation {
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String?
+  channel       String    @default("web") // web | voice | mcp
+  activeOrderId String?   @map("active_order_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  messages      Message[]
+
+  @@index([userId, updatedAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String       @map("conversation_id")
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  content        String
+  toolCalls      Json?        @map("tool_calls")
+  toolResults    Json?        @map("tool_results")
+  tokenUsage     Json?        @map("token_usage")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+// ── Domain 5: Evaluation Runs & Per-Intent Telemetry (2 Tables) ──────────────
+
+model EvaluationRun {
+  id                   String             @id @default(cuid())
+  suiteName            String             @map("suite_name")
+  modelName            String             @map("model_name")
+  targetApiUrl         String             @map("target_api_url")
+  targetMcpUrl         String             @map("target_mcp_url")
+  totalCases           Int                @default(0) @map("total_cases")
+  passedCases          Int                @default(0) @map("passed_cases")
+  constraintViolations Int                @default(0) @map("constraint_violations")
+  avgToolCalls         Float              @default(0) @map("avg_tool_calls")
+  avgLatencyMs         Float              @default(0) @map("avg_latency_ms")
+  estimatedCostUsd     Float              @default(0) @map("estimated_cost_usd")
+  gitCommit            String?            @map("git_commit")
+  startedAt            DateTime           @default(now()) @map("started_at")
+  completedAt          DateTime?          @map("completed_at")
+
+  results              EvaluationResult[]
+
+  @@index([suiteName, startedAt])
+  @@map("evaluation_runs")
+}
+
+model EvaluationResult {
+  id                 String        @id @default(cuid())
+  runId              String        @map("run_id")
+  run                EvaluationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  intentId           Int?          @map("intent_id")
+  scenarioCode       String        @map("scenario_code") // e.g. INTENT-01 or EXTRA-01
+  promptText         String        @map("prompt_text")
+  profileSnapshot    Json          @map("profile_snapshot")
+  expectedOutcome    Json          @map("expected_outcome")
+  actualOutcome      Json?         @map("actual_outcome")
+  passed             Boolean       @default(false)
+  constraintViolated Boolean       @default(false) @map("constraint_violated")
+  violationDetails   String?       @map("violation_details")
+  toolCallsCount     Int           @default(0) @map("tool_calls_count")
+  toolTrace          Json?         @map("tool_trace")
+  latencyMs          Int           @default(0) @map("latency_ms")
+  estimatedCostUsd   Float         @default(0) @map("estimated_cost_usd")
+  rootCause          String?       @map("root_cause")
+  createdAt          DateTime      @default(now()) @map("created_at")
+
+  @@unique([runId, scenarioCode])
+  @@index([runId, passed])
+  @@index([intentId])
+  @@map("evaluation_results")
+}

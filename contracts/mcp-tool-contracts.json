@@ -1,0 +1,504 @@
+{
+  "step": "7.3",
+  "phase": "07",
+  "schemaVersion": "2026-01",
+  "serverName": "twiggy-genie-mcp",
+  "serverVersion": "1.0.0",
+  "protocolVersion": "2025-03-26",
+  "endpoint": "/mcp",
+  "contractsEndpoint": "/mcp/contracts",
+  "toolCount": 8,
+  "envelopeSpec": {
+    "successFields": [
+      "ok",
+      "tool",
+      "data",
+      "_security?",
+      "meta"
+    ],
+    "errorFields": [
+      "ok",
+      "tool",
+      "error{code,message,statusCode,correlationId,details}",
+      "meta"
+    ],
+    "metaFields": [
+      "requestId",
+      "userId",
+      "tokenType",
+      "durationMs",
+      "serverName",
+      "serverVersion",
+      "protocolVersion",
+      "timestamp"
+    ]
+  },
+  "tools": [
+    {
+      "order": 1,
+      "toolName": "search_restaurants",
+      "title": "Search Restaurants",
+      "category": "Discovery",
+      "description": "Discover restaurants using city, cuisine, budget, rating, diet, allergen, spice, open-status & deterministic ETA filters.",
+      "requiredParameters": [],
+      "optionalParameters": [
+        "city",
+        "query",
+        "cuisine",
+        "diet",
+        "vegOnly",
+        "excludeAllergens",
+        "maxBudget",
+        "maxPrice",
+        "maxPriceBand",
+        "maxEtaMinutes",
+        "minRating",
+        "minSpiceLevel",
+        "maxSpiceLevel",
+        "openOnly",
+        "sortBy",
+        "page",
+        "limit"
+      ],
+      "outputRequiredFields": [
+        "restaurants",
+        "pagination",
+        "_trustLevel"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "AUTHENTICATED_USER",
+        "crossUserAccessError": "401 UNAUTHORIZED (missing/invalid/cookie token)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "resolveEffectiveDiet()",
+          "validateDietaryCompatibility()",
+          "resolveEffectiveAllergens()",
+          "validateAllergens()",
+          "sanitizeUntrustedDescription()",
+          "sanitizeUntrustedDishName()"
+        ],
+        "untrustedCatalogFraming": true,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": null
+      }
+    },
+    {
+      "order": 2,
+      "toolName": "get_menu",
+      "title": "Get Restaurant Menu",
+      "category": "Discovery",
+      "description": "Retrieve category-organized restaurant menu with dishes, prices, dietary badges, honest allergen notices, spice levels, prep times & per-user policy eligibility.",
+      "requiredParameters": [
+        "restaurantId"
+      ],
+      "optionalParameters": [
+        "category",
+        "query",
+        "diet",
+        "vegOnly",
+        "excludeAllergens",
+        "maxPrice",
+        "minSpiceLevel",
+        "maxSpiceLevel",
+        "availableOnly",
+        "eligibleOnly"
+      ],
+      "outputRequiredFields": [
+        "restaurant",
+        "categories",
+        "_trustLevel"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "NOT_FOUND"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "AUTHENTICATED_USER",
+        "crossUserAccessError": "401 UNAUTHORIZED (missing/invalid/cookie token)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "validateRestaurantAvailability()",
+          "validateDishAvailability()",
+          "resolveEffectiveDiet()",
+          "validateDietaryCompatibility()",
+          "resolveEffectiveAllergens()",
+          "validateAllergens()",
+          "sanitizeUntrustedDescription()",
+          "sanitizeUntrustedDishName()"
+        ],
+        "untrustedCatalogFraming": true,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": null
+      }
+    },
+    {
+      "order": 3,
+      "toolName": "add_to_cart",
+      "title": "Add or Update Cart Item",
+      "category": "Cart",
+      "description": "Add, increment, set quantity, or remove (quantity=0) a dish in the authenticated user's cart after centralized backend PolicyEngine validation.",
+      "requiredParameters": [
+        "dishId"
+      ],
+      "optionalParameters": [
+        "quantity",
+        "mode",
+        "replaceCartOnRestaurantMismatch"
+      ],
+      "outputRequiredFields": [
+        "action",
+        "cart"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "NOT_FOUND",
+        "DIET_VIOLATION",
+        "ALLERGEN_CONFLICT",
+        "POLICY_ALLERGEN_DATA_MISSING",
+        "RESTAURANT_CLOSED",
+        "DISH_UNAVAILABLE",
+        "DIFFERENT_RESTAURANT_CONFLICT"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "AUTHENTICATED_USER",
+        "crossUserAccessError": "401 UNAUTHORIZED (missing/invalid/cookie token)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "assertDishAllowedForUser()",
+          "validateRestaurantAvailability()",
+          "validateDishAvailability()",
+          "validateDietaryCompatibility()",
+          "validateAllergens()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": null
+      }
+    },
+    {
+      "order": 4,
+      "toolName": "view_cart",
+      "title": "View Active Cart",
+      "category": "Cart",
+      "description": "Retrieve the authenticated user's active cart, line items, server-calculated subtotal/delivery/GST totals, Haversine ETA, cartHash & policy validation issues.",
+      "requiredParameters": [],
+      "optionalParameters": [
+        "requestedBudget",
+        "requestedAllergens",
+        "failClosedOnUnverifiedEmpty"
+      ],
+      "outputRequiredFields": [
+        "id",
+        "userId",
+        "version",
+        "cartHash",
+        "restaurant",
+        "items",
+        "pricing",
+        "isValidForCheckout",
+        "issues"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "RESOURCE_OWNER_STRICT",
+        "crossUserAccessError": "403 FORBIDDEN (resource belongs to another authenticated user)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "validateOrderConstraints()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": 2000
+      }
+    },
+    {
+      "order": 5,
+      "toolName": "preview_order",
+      "title": "Preview Order & Issue Confirmation ID",
+      "category": "Checkout",
+      "description": "Revalidate the authenticated user's live cart via PolicyEngine and mint an expiring (300s), single-use, user-bound confirmationId.",
+      "requiredParameters": [],
+      "optionalParameters": [
+        "addressId",
+        "requestedBudget",
+        "budgetOverrideConfirmed",
+        "strictDefaultBudget",
+        "requestedAllergens",
+        "failClosedOnUnverifiedEmpty"
+      ],
+      "outputRequiredFields": [
+        "confirmationId",
+        "expiresAt",
+        "expiresInSeconds",
+        "cartVersion",
+        "cartHash",
+        "restaurant",
+        "deliveryAddress",
+        "items",
+        "pricing",
+        "requiresHighValueConfirm",
+        "warnings"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "EMPTY_CART",
+        "DIET_VIOLATION",
+        "ALLERGEN_CONFLICT",
+        "POLICY_ALLERGEN_DATA_MISSING",
+        "POLICY_BUDGET_EXCEEDED",
+        "RESTAURANT_CLOSED",
+        "DISH_UNAVAILABLE"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "RESOURCE_OWNER_STRICT",
+        "crossUserAccessError": "403 FORBIDDEN (resource belongs to another authenticated user)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "validateOrderConstraints()",
+          "validateDietaryCompatibility()",
+          "validateAllergens()",
+          "validateBudget()",
+          "validateRestaurantAvailability()",
+          "validateDishAvailability()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": 2000
+      }
+    },
+    {
+      "order": 6,
+      "toolName": "place_order",
+      "title": "Place Order with Confirmation ID",
+      "category": "Checkout",
+      "description": "Atomically place an order inside a Serializable transaction using a valid, unexpired, unused confirmationId issued by preview_order.",
+      "requiredParameters": [
+        "confirmationId"
+      ],
+      "optionalParameters": [
+        "addressId",
+        "highValueConfirmed",
+        "requestedBudget",
+        "budgetOverrideConfirmed"
+      ],
+      "outputRequiredFields": [
+        "id",
+        "userId",
+        "confirmationId",
+        "status",
+        "isCancellable",
+        "restaurant",
+        "total",
+        "items",
+        "statusEvents"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "FORBIDDEN",
+        "EMPTY_CART",
+        "CONFIRMATION_INVALID_OR_EXPIRED",
+        "CONFIRMATION_ALREADY_USED",
+        "CART_MODIFIED_AFTER_PREVIEW",
+        "HIGH_VALUE_CONFIRMATION_REQUIRED",
+        "POLICY_BUDGET_EXCEEDED",
+        "DIET_VIOLATION",
+        "ALLERGEN_CONFLICT",
+        "RESTAURANT_CLOSED",
+        "DISH_UNAVAILABLE"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "RESOURCE_OWNER_STRICT",
+        "crossUserAccessError": "403 FORBIDDEN (resource belongs to another authenticated user)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "assertOrderAllowedForUser()",
+          "verifyConfirmationRecord()",
+          "verifyCartHashMatch()",
+          "validateDietaryCompatibility()",
+          "validateAllergens()",
+          "validateBudget()",
+          "validateRestaurantAvailability()",
+          "validateDishAvailability()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": true,
+        "enforcesHighValueThresholdInr": 2000
+      }
+    },
+    {
+      "order": 7,
+      "toolName": "track_order",
+      "title": "Track Order Status & Lifecycle History",
+      "category": "Orders",
+      "description": "Retrieve an authenticated user's order status, price snapshots, persistent lifecycle event history & deterministic next-stage schedule.",
+      "requiredParameters": [
+        "orderId"
+      ],
+      "optionalParameters": [
+        "includeLifecycleProjection"
+      ],
+      "outputRequiredFields": [
+        "id",
+        "userId",
+        "status",
+        "isCancellable",
+        "restaurant",
+        "total",
+        "items",
+        "statusEvents"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "FORBIDDEN",
+        "NOT_FOUND"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "RESOURCE_OWNER_STRICT",
+        "crossUserAccessError": "403 FORBIDDEN (resource belongs to another authenticated user)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "syncOrderLifecycleInDb()",
+          "computeMissingLifecycleEvents()",
+          "assertValidOrderTransition()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": null
+      }
+    },
+    {
+      "order": 8,
+      "toolName": "cancel_order",
+      "title": "Cancel Eligible Order",
+      "category": "Orders",
+      "description": "Cancel an eligible order belonging to the authenticated user strictly while in PLACED or ACCEPTED lifecycle states.",
+      "requiredParameters": [
+        "orderId"
+      ],
+      "optionalParameters": [
+        "reason"
+      ],
+      "outputRequiredFields": [
+        "id",
+        "userId",
+        "status",
+        "isCancellable",
+        "cancelledAt",
+        "cancelReason",
+        "statusEvents"
+      ],
+      "possibleErrorCodes": [
+        "UNAUTHORIZED",
+        "VALIDATION_ERROR",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "CANCELLATION_WINDOW_EXPIRED"
+      ],
+      "authorization": {
+        "required": true,
+        "scheme": "Bearer",
+        "algorithm": "HS256",
+        "acceptedTokenTypes": [
+          "eval",
+          "bearer"
+        ],
+        "rejectsBrowserSessionCookies": true,
+        "ownershipScope": "RESOURCE_OWNER_STRICT",
+        "crossUserAccessError": "403 FORBIDDEN (resource belongs to another authenticated user)"
+      },
+      "policyValidation": {
+        "enforcedInBackendCode": true,
+        "policyEngineValidators": [
+          "computeMissingLifecycleEvents()",
+          "isOrderCancellable()",
+          "assertValidOrderTransition()"
+        ],
+        "untrustedCatalogFraming": false,
+        "requiresBackendConfirmationId": false,
+        "enforcesHighValueThresholdInr": null
+      }
+    }
+  ]
+}

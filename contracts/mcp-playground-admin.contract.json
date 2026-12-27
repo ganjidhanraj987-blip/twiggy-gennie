@@ -1,0 +1,35 @@
+{
+  "milestone": "chat_4",
+  "module": "Interactive Dark MCP Inspector Playground (/developer) + Role-Gated WeEats Admin Console (/admin)",
+  "mcp_playground": {
+    "component": "apps/web/src/components/developer/McpToolPlayground.tsx",
+    "route": "/developer",
+    "tools_executable_live": 8,
+    "supports_1_click_eval_token_minting": true,
+    "supports_streamable_http_sse_and_json_responses": true,
+    "tracks_latency_avg_and_p95": true
+  },
+  "admin_console": {
+    "route": "/admin",
+    "page_file": "apps/web/src/app/admin/page.tsx",
+    "shell_component": "apps/web/src/components/admin/AdminDashboardShell.tsx",
+    "backend_routes_file": "apps/api/src/routes/admin.ts",
+    "endpoints": [
+      "GET /api/admin/overview",
+      "PATCH /api/admin/restaurants/:id/status",
+      "PATCH /api/admin/dishes/:id/availability",
+      "GET /api/admin/images",
+      "GET /api/admin/audit-logs"
+    ],
+    "security_guard": "isAuthorizedAdminRequest (rejects eval tokens & unauthenticated callers with 403 FORBIDDEN; timing-safe x-twiggy-ops-key check)",
+    "sections": [
+      "overview",
+      "restaurants",
+      "orders",
+      "images",
+      "audit"
+    ]
+  },
+  "openapi_operations_total": 79,
+  "next_chat": "chat_5"
+}

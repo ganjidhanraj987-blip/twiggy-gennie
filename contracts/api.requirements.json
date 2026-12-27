@@ -1,0 +1,607 @@
+{
+  "project": "Twiggy Genie",
+  "phase": "01",
+  "step": "1.4",
+  "title": "Complete REST, SSE & Remote MCP API Requirement Specification",
+  "generated_at_ist": "2026-12-23T20:25:00+05:30",
+  "auth_schemes": {
+    "browser_session": "HTTP-only SameSite=Lax cookie containing signed session JWT (for Genie Web UI)",
+    "bearer_jwt": "Authorization: Bearer <token> (for /mcp, REST API clients, and POST /api/eval/token users)"
+  },
+  "rest_endpoints": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/api/health",
+      "auth": "public",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [],
+      "purpose": "Liveness & database connectivity probe (supports keep-alive pings through Jan 31)",
+      "request_schema": {},
+      "response_200": "{ status: 'ok', db: 'connected', restaurants: 120, dishes: 3000, timestamp }",
+      "error_codes": [
+        503
+      ]
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "auth": "public",
+      "requirements": [
+        "M1"
+      ],
+      "journeys": [
+        "J01"
+      ],
+      "purpose": "Register new customer account with bcrypt password hash and empty isolated cart",
+      "request_schema": "{ name: string, email: string, password: string(min 8) }",
+      "response_200": "{ user: { id, name, email }, token: string } + Set-Cookie",
+      "error_codes": [
+        400,
+        409
+      ]
+    },
+    {
+      "id": "API-03",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "auth": "public",
+      "requirements": [
+        "M1"
+      ],
+      "journeys": [
+        "J01"
+      ],
+      "purpose": "Authenticate existing user and issue HTTP-only session cookie + Bearer JWT",
+      "request_schema": "{ email: string, password: string }",
+      "response_200": "{ user: { id, name, email }, profileComplete: boolean, token: string } + Set-Cookie",
+      "error_codes": [
+        400,
+        401
+      ]
+    },
+    {
+      "id": "API-04",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "auth": "authenticated",
+      "requirements": [
+        "M1"
+      ],
+      "journeys": [
+        "J01"
+      ],
+      "purpose": "Clear HTTP-only session cookie",
+      "request_schema": {},
+      "response_200": "{ success: true }",
+      "error_codes": [
+        401
+      ]
+    },
+    {
+      "id": "API-05",
+      "method": "GET",
+      "path": "/api/profile",
+      "auth": "authenticated",
+      "requirements": [
+        "M1"
+      ],
+      "journeys": [
+        "J02"
+      ],
+      "purpose": "Retrieve authenticated user's dietary profile, normalized allergens, city, address, coords, and defaultBudget",
+      "request_schema": {},
+      "response_200": "{ userId, name, email, diet, allergens, city, address, lat, lng, defaultBudget }",
+      "error_codes": [
+        401
+      ]
+    },
+    {
+      "id": "API-06",
+      "method": "PATCH",
+      "path": "/api/profile",
+      "auth": "authenticated",
+      "requirements": [
+        "M1",
+        "M5"
+      ],
+      "journeys": [
+        "J02"
+      ],
+      "purpose": "Update user profile; normalizes allergen aliases, attaches city-centroid coords if lat/lng omitted, invalidates active OrderConfirmations",
+      "request_schema": "{ diet?: 'veg'|'jain'|'eggetarian'|'nonveg', allergens?: string[], city?: string, address?: string, lat?: number, lng?: number, defaultBudget?: number }",
+      "response_200": "{ profile: UserProfile, invalidatedConfirmations: number }",
+      "error_codes": [
+        400,
+        401
+      ]
+    },
+    {
+      "id": "API-07",
+      "method": "POST",
+      "path": "/api/eval/token",
+      "auth": "public_eval_contract",
+      "requirements": [
+        "M1",
+        "M3",
+        "M6"
+      ],
+      "journeys": [
+        "J02",
+        "J10"
+      ],
+      "purpose": "MANDATORY COMPETITION CONTRACT: Create a fresh isolated user with supplied diet/allergens/city/budget + city-centroid lat/lng and return Bearer token usable on /mcp",
+      "request_schema": "{ diet: 'veg'|'jain'|'eggetarian'|'nonveg', allergens: string[], city: string, budget?: number }",
+      "response_200": "{ token: string }",
+      "error_codes": [
+        400
+      ]
+    },
+    {
+      "id": "API-08",
+      "method": "GET",
+      "path": "/api/restaurants",
+      "auth": "authenticated_or_public",
+      "requirements": [
+        "M2",
+        "M5"
+      ],
+      "journeys": [
+        "J03"
+      ],
+      "purpose": "Search & filter restaurants by city, q, cuisine, diet, allergens, maxPrice, minRating, maxEtaMinutes, openOnly; computes distance-based ETA and isolates untrusted descriptions",
+      "request_schema": "query: { city?, q?, cuisine?, diet?, maxPrice?, minRating?, maxEtaMinutes?, openOnly?, page?, limit? }",
+      "response_200": "{ restaurants: RestaurantSummary[], total: number, etaModel: { speedKmh: 25, formula: 'prep_minutes + ceil((distanceKm / 25) * 60)' } }",
+      "error_codes": [
+        400
+      ]
+    },
+    {
+      "id": "API-09",
+      "method": "GET",
+      "path": "/api/restaurants/:id",
+      "auth": "authenticated_or_public",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [
+        "J03"
+      ],
+      "purpose": "Fetch single restaurant metadata, open/closed status, open_hours, computed travelTime, and untrusted-data-flagged description",
+      "request_schema": "params: { id: 'R001'..'R120' }",
+      "response_200": "{ restaurant: RestaurantDetail }",
+      "error_codes": [
+        404
+      ]
+    },
+    {
+      "id": "API-10",
+      "method": "GET",
+      "path": "/api/restaurants/:id/menu",
+      "auth": "authenticated_or_public",
+      "requirements": [
+        "M2",
+        "M5"
+      ],
+      "journeys": [
+        "J05"
+      ],
+      "purpose": "Retrieve all 25 dishes for restaurantId with veg_type, jain_friendly, spice_level (0-5), allergens[], price, prep_minutes, rating, and policy eligibility flags for authenticated user",
+      "request_schema": "params: { id: 'R001'..'R120' }",
+      "response_200": "{ restaurant: RestaurantSummary, dishes: DishWithEligibility[] }",
+      "error_codes": [
+        404
+      ]
+    },
+    {
+      "id": "API-11",
+      "method": "GET",
+      "path": "/api/cart",
+      "auth": "authenticated",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [
+        "J05",
+        "J06"
+      ],
+      "purpose": "Retrieve authenticated user's single-restaurant cart with server-recalculated subtotal, deliveryFee, total, and cartVersion",
+      "request_schema": {},
+      "response_200": "{ cartId, restaurant, items: CartItemView[], subtotal, deliveryFee, total, version }",
+      "error_codes": [
+        401
+      ]
+    },
+    {
+      "id": "API-12",
+      "method": "POST",
+      "path": "/api/cart/items",
+      "auth": "authenticated",
+      "requirements": [
+        "M2",
+        "M5"
+      ],
+      "journeys": [
+        "J05",
+        "J06"
+      ],
+      "purpose": "Policy-gated add/set cart item by dishId; enforces isOpen, dish.available, diet matrix, allergen hard-block, single-restaurant rule; increments cart.version and invalidates active confirmations",
+      "request_schema": "{ dishId: string, quantity: number(int >= 1), mode?: 'increment'|'set' }",
+      "response_200": "{ cart: CartView }",
+      "error_codes": [
+        400,
+        401,
+        404,
+        409,
+        422
+      ]
+    },
+    {
+      "id": "API-13",
+      "method": "PATCH",
+      "path": "/api/cart/items/:id",
+      "auth": "authenticated",
+      "requirements": [
+        "M2",
+        "M5"
+      ],
+      "journeys": [
+        "J06"
+      ],
+      "purpose": "Update existing cart item quantity (quantity=0 deletes item); verifies ownership, increments cart.version, invalidates confirmations",
+      "request_schema": "{ quantity: number(int >= 0) }",
+      "response_200": "{ cart: CartView }",
+      "error_codes": [
+        400,
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "API-14",
+      "method": "DELETE",
+      "path": "/api/cart/items/:id",
+      "auth": "authenticated",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [
+        "J06"
+      ],
+      "purpose": "Remove item from authenticated user's cart; clears cart.restaurantId when last item removed; invalidates confirmations",
+      "request_schema": "params: { id: cartItemId }",
+      "response_200": "{ cart: CartView }",
+      "error_codes": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "API-15",
+      "method": "POST",
+      "path": "/api/orders/preview",
+      "auth": "authenticated",
+      "requirements": [
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "journeys": [
+        "J07"
+      ],
+      "purpose": "Revalidate full cart via PolicyEngine, recalculate prices, compute cartHash, and issue expiring single-use confirmationId (TTL 5m, requiresHighValueConfirm = total > 2000)",
+      "request_schema": {},
+      "response_200": "{ confirmationId, expiresAt, cartVersion, restaurant, items, subtotal, deliveryFee, total, estimatedMinutes, requiresHighValueConfirm, warnings }",
+      "error_codes": [
+        400,
+        401,
+        409,
+        422
+      ]
+    },
+    {
+      "id": "API-16",
+      "method": "POST",
+      "path": "/api/orders",
+      "auth": "authenticated",
+      "requirements": [
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "journeys": [
+        "J07"
+      ],
+      "purpose": "Atomically verify confirmationId (owner, unused, unexpired, cartHash/version, PolicyEngine, >\u20b92000 highValueConfirmed), create immutable Order + OrderItems, consume confirmation once, clear cart",
+      "request_schema": "{ confirmationId: string, highValueConfirmed?: boolean }",
+      "response_200": "{ order: OrderDetail }",
+      "error_codes": [
+        400,
+        401,
+        403,
+        409,
+        422
+      ]
+    },
+    {
+      "id": "API-17",
+      "method": "GET",
+      "path": "/api/orders",
+      "auth": "authenticated",
+      "requirements": [
+        "M2",
+        "G2"
+      ],
+      "journeys": [
+        "J08"
+      ],
+      "purpose": "List authenticated user's active & historical orders (also powers G2 Preference Memory)",
+      "request_schema": "query: { status?, limit? }",
+      "response_200": "{ orders: OrderSummary[] }",
+      "error_codes": [
+        401
+      ]
+    },
+    {
+      "id": "API-18",
+      "method": "GET",
+      "path": "/api/orders/:id",
+      "auth": "authenticated",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [
+        "J08"
+      ],
+      "purpose": "Fetch authenticated user's order with deterministic timestamp-computed live lifecycle status and persisted statusHistory",
+      "request_schema": "params: { id: orderId }",
+      "response_200": "{ order: OrderDetail, statusHistory: StatusEvent[] }",
+      "error_codes": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "API-19",
+      "method": "GET",
+      "path": "/api/orders/:id/stream",
+      "auth": "authenticated",
+      "requirements": [
+        "G3"
+      ],
+      "journeys": [
+        "J08"
+      ],
+      "purpose": "Server-Sent Events (SSE) stream pushing live order status transitions into Genie chat & OrderTimeline until DELIVERED or CANCELLED",
+      "request_schema": "params: { id: orderId }",
+      "response_200": "text/event-stream (events: status_update, completed)",
+      "error_codes": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "API-20",
+      "method": "POST",
+      "path": "/api/orders/:id/cancel",
+      "auth": "authenticated",
+      "requirements": [
+        "M2"
+      ],
+      "journeys": [
+        "J09"
+      ],
+      "purpose": "Cancel order strictly if live status is PLACED or ACCEPTED; rejects PREPARING/OUT_FOR_DELIVERY/DELIVERED with 409",
+      "request_schema": "{ reason?: string }",
+      "response_200": "{ order: OrderDetail }",
+      "error_codes": [
+        401,
+        403,
+        404,
+        409
+      ]
+    },
+    {
+      "id": "API-21",
+      "method": "POST",
+      "path": "/api/genie/chat",
+      "auth": "authenticated",
+      "requirements": [
+        "M4",
+        "G1",
+        "G2",
+        "B1",
+        "B2",
+        "B4"
+      ],
+      "journeys": [
+        "J04",
+        "J06",
+        "J07"
+      ],
+      "purpose": "Streaming AI chat endpoint powered by Vercel AI SDK connecting to /mcp using authenticated user's Bearer JWT; emits streamed text + structured tool-call traces",
+      "request_schema": "{ conversationId?: string, messages: UIMessage[], languageHint?: 'en'|'hinglish', inputMode?: 'text'|'voice' }",
+      "response_200": "AI SDK Data Stream (text deltas, tool-call inputs/outputs, live cart sync events)",
+      "error_codes": [
+        400,
+        401,
+        429,
+        502
+      ]
+    }
+  ],
+  "mcp_endpoint": {
+    "path": "/mcp",
+    "transport": "Streamable HTTP (official @modelcontextprotocol/sdk, stateless per-request user binding)",
+    "auth": "Authorization: Bearer <token> (missing/invalid -> HTTP 401)",
+    "error_format": "Policy & domain errors return MCP { isError: true, content: [{ type: 'text', text: JSON.stringify({ code, message, safeAlternatives? }) }] }",
+    "tools": [
+      {
+        "name": "search_restaurants",
+        "requirements": [
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "journeys": [
+          "J03",
+          "J04",
+          "J10"
+        ],
+        "input_schema": "{ city?: string, query?: string, cuisine?: string, maxBudget?: number, maxEtaMinutes?: number, minRating?: number, minSpiceLevel?: number, maxSpiceLevel?: number, openOnly?: boolean }",
+        "output_schema": "{ restaurants: RestaurantSearchResult[], total: number, appliedProfileConstraints: { diet, allergens, city }, note?: string }",
+        "policy_enforced": [
+          "auto_apply_profile_diet_and_allergens",
+          "exclude_closed_by_default",
+          "isolate_untrusted_descriptions"
+        ]
+      },
+      {
+        "name": "get_menu",
+        "requirements": [
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "journeys": [
+          "J04",
+          "J05",
+          "J06",
+          "J10"
+        ],
+        "input_schema": "{ restaurantId: string }",
+        "output_schema": "{ restaurant: RestaurantSummary, dishes: DishMenuItem[], untrustedDescriptionNotice: string }",
+        "policy_enforced": [
+          "annotate_dish_eligibility_against_profile",
+          "accept_spice_0_to_5",
+          "preserve_dataset_ids"
+        ]
+      },
+      {
+        "name": "add_to_cart",
+        "requirements": [
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "journeys": [
+          "J04",
+          "J05",
+          "J06",
+          "J10"
+        ],
+        "input_schema": "{ dishId: string, quantity: number(int >= 0), mode?: 'increment'|'set' }",
+        "output_schema": "{ cart: CartView, invalidatedPreviousConfirmation: boolean }",
+        "policy_enforced": [
+          "restaurant_is_open",
+          "dish_available",
+          "diet_matrix_check",
+          "allergen_hard_block",
+          "single_restaurant_cart"
+        ]
+      },
+      {
+        "name": "view_cart",
+        "requirements": [
+          "M2",
+          "M3"
+        ],
+        "journeys": [
+          "J05",
+          "J06",
+          "J10"
+        ],
+        "input_schema": "{}",
+        "output_schema": "{ cartId, restaurant, items: CartItemView[], subtotal, deliveryFee, total, version, activeConfirmationId?: string }",
+        "policy_enforced": [
+          "strict_user_isolation",
+          "server_side_price_recalculation"
+        ]
+      },
+      {
+        "name": "preview_order",
+        "requirements": [
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "journeys": [
+          "J04",
+          "J06",
+          "J07",
+          "J10"
+        ],
+        "input_schema": "{}",
+        "output_schema": "{ confirmationId, expiresAt, cartVersion, restaurant, items, subtotal, deliveryFee, total, estimatedMinutes, requiresConfirmation: true, requiresHighValueConfirm: boolean, warnings: string[] }",
+        "policy_enforced": [
+          "non_empty_cart",
+          "revalidate_open_diet_allergens",
+          "generate_expiring_cart_hashed_confirmation_id",
+          "flag_total_gt_2000"
+        ]
+      },
+      {
+        "name": "place_order",
+        "requirements": [
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "journeys": [
+          "J07",
+          "J10"
+        ],
+        "input_schema": "{ confirmationId: string, highValueConfirmed?: boolean }",
+        "output_schema": "{ orderId, status: 'PLACED', restaurant, items, subtotal, deliveryFee, total, deliveryAddress, estimatedMinutes, placedAt }",
+        "policy_enforced": [
+          "owner_unused_unexpired_confirmation",
+          "cart_version_and_hash_match",
+          "revalidate_policy_engine",
+          "require_high_value_confirm_if_gt_2000",
+          "atomic_tx_idempotency"
+        ]
+      },
+      {
+        "name": "track_order",
+        "requirements": [
+          "M2",
+          "M3"
+        ],
+        "journeys": [
+          "J08",
+          "J10"
+        ],
+        "input_schema": "{ orderId: string }",
+        "output_schema": "{ orderId, status, estimatedMinutes, placedAt, statusHistory: StatusEvent[] }",
+        "policy_enforced": [
+          "strict_order_ownership",
+          "timestamp_deterministic_lifecycle"
+        ]
+      },
+      {
+        "name": "cancel_order",
+        "requirements": [
+          "M2",
+          "M3"
+        ],
+        "journeys": [
+          "J09",
+          "J10"
+        ],
+        "input_schema": "{ orderId: string, reason?: string }",
+        "output_schema": "{ orderId, status: 'CANCELLED', cancelledAt, cancelReason }",
+        "policy_enforced": [
+          "strict_order_ownership",
+          "allow_only_PLACED_or_ACCEPTED"
+        ]
+      }
+    ]
+  }
+}

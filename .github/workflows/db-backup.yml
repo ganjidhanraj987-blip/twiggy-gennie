@@ -1,0 +1,32 @@
+name: Twiggy Genie — Nightly PostgreSQL Logical Backup
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  nightly-backup:
+    name: Compressed pg_dump + SHA-256 Integrity Archive
+    runs-on: ubuntu-latest
+    if: ${{ secrets.DIRECT_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL 16 client tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+      - name: Run compressed logical backup
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+          BACKUP_DIR: ./backups
+          BACKUP_RETENTION_DAYS: "14"
+        run: |
+          chmod +x scripts/db/backup-postgres.sh
+          ./scripts/db/backup-postgres.sh
+      - name: Upload 14-day backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: twiggy-pg-backup-${{ github.run_id }}
+          path: backups/twiggy_genie_*.dump*
+          retention-days: 14

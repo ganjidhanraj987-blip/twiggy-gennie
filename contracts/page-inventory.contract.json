@@ -1,0 +1,93 @@
+{
+  "step": "9.3",
+  "phase": "09",
+  "module": "Complete Page Inventory",
+  "package": "@twiggy/web",
+  "registry_module": "apps/web/src/app/pageInventory.ts",
+  "custom_not_found_route": "apps/web/src/app/not-found.tsx",
+  "total_navigation_areas": 8,
+  "total_screen_targets_covered": 41,
+  "dedicated_app_router_pages": 19,
+  "navigation_areas": [
+    {
+      "code": "A",
+      "name": "Public Website",
+      "primary_route": "/",
+      "screen_count": 7,
+      "route_files": [
+        "apps/web/src/app/page.tsx",
+        "apps/web/src/app/login/page.tsx",
+        "apps/web/src/app/register/page.tsx",
+        "apps/web/src/app/signup/page.tsx"
+      ]
+    },
+    {
+      "code": "B",
+      "name": "Onboarding and Account",
+      "primary_route": "/profile",
+      "screen_count": 6,
+      "route_files": [
+        "apps/web/src/app/onboarding/page.tsx",
+        "apps/web/src/app/profile/page.tsx"
+      ]
+    },
+    {
+      "code": "C",
+      "name": "Genie AI Workspace",
+      "primary_route": "/genie",
+      "screen_count": 7,
+      "route_files": [
+        "apps/web/src/app/genie/page.tsx"
+      ]
+    },
+    {
+      "code": "D",
+      "name": "Restaurant and Food Discovery",
+      "primary_route": "/restaurants",
+      "screen_count": 5,
+      "route_files": [
+        "apps/web/src/app/restaurants/page.tsx",
+        "apps/web/src/app/restaurants/[id]/page.tsx",
+        "apps/web/src/app/search/page.tsx"
+      ]
+    },
+    {
+      "code": "E",
+      "name": "Shopping and Checkout",
+      "primary_route": "/cart",
+      "screen_count": 4,
+      "route_files": [
+        "apps/web/src/app/cart/page.tsx",
+        "apps/web/src/app/checkout/page.tsx"
+      ]
+    },
+    {
+      "code": "F",
+      "name": "Orders",
+      "primary_route": "/orders",
+      "screen_count": 4,
+      "route_files": [
+        "apps/web/src/app/orders/page.tsx",
+        "apps/web/src/app/orders/[id]/page.tsx"
+      ]
+    },
+    {
+      "code": "G",
+      "name": "Developer Centre",
+      "primary_route": "/developer",
+      "screen_count": 4,
+      "route_files": [
+        "apps/web/src/app/developer/page.tsx"
+      ]
+    },
+    {
+      "code": "H",
+      "name": "Internal Evaluation Dashboard",
+      "primary_route": "/evaluation",
+      "screen_count": 4,
+      "route_files": [
+        "apps/web/src/app/evaluation/page.tsx"
+      ]
+    }
+  ]
+}
